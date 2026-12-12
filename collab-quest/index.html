@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коллаб-квест</title>
+<meta name="claude:search" content="Пиксельное мини-приложение в стиле 32-битных игр: журнал квестов с галочками, база компаний для коллабораций с контактами и статусами писем, разбор конкурентов и тактика выхода на бренды. Похоже на игровой журнал заданий и мини-CRM для дизайнера игрушек и упаковки. Pixel art quest log and outreach tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+ --sky:#8fd6ff;--sky2:#c9ecff;--ink:#2a1f3d;--mute:#5d5175;--pearl:#fffafd;--pearl2:#f4ecfa;--pearl3:#e2d4f0;
+ --grass:#4fb848;--grass2:#2f8a35;--sun:#ffd83d;--sun2:#f5a623;--pink:#ff86b8;--mint:#7ff0d2;--coral:#ff6b5e;--shade:rgba(42,31,61,.28);
+ --fp:"Press Start 2P","Courier New",monospace;--fb:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+ --bd:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.5 var(--fb);overflow-x:clip}
+a{color:#1d5fa8;text-underline-offset:3px}
+a:hover{color:var(--ink)}
+h1,h2,h3{font-family:var(--fp);font-weight:400;margin:0}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:4px dashed var(--sun2);outline-offset:5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.spr{display:block;width:100%;height:100%}
+
+.box{background:var(--pearl);box-shadow:var(--bd),inset 0 -4px 0 0 var(--pearl3),inset 4px 4px 0 0 #fff,8px 8px 0 0 var(--shade);margin:4px}
+.btn{font:13px/1.3 var(--fp);background:var(--pearl);border:0;min-height:44px;padding:12px 14px;margin:4px;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--bd),inset -4px -4px 0 0 var(--pearl3)}
+.btn:hover{background:#fff}
+.btn:active{transform:translateY(2px);box-shadow:var(--bd),inset 4px 4px 0 0 var(--pearl3)}
+.btn.sun{background:var(--sun);box-shadow:var(--bd),inset -4px -4px 0 0 var(--sun2)}
+.btn.sm{min-width:44px;padding:0 10px}
+.btn.ic{width:44px;padding:0}
+.btn.ic svg{width:20px;height:20px}
+.in{font:17px/1.3 var(--fb);background:#fff;border:0;border-radius:0;min-height:44px;padding:9px 12px;margin:4px;box-shadow:var(--bd),inset 4px 4px 0 0 var(--pearl2)}
+input.in,select.in{font-size:17px}
+select.in{appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z' fill='%232a1f3d'/%3E%3C/svg%3E") no-repeat right 12px center/14px 8px;cursor:pointer}
+textarea.in{width:calc(100% - 8px);min-height:64px;resize:vertical;font-size:16px}
+
+claude-header{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;padding:8px max(16px,4vw);background:var(--pearl);position:sticky;top:0;z-index:20;box-shadow:0 4px 0 0 var(--ink);
+ --claude-color:var(--ink);--claude-background:var(--pearl);--claude-radius:0;--claude-height:44px;--claude-font-family:"Pixelify Sans",sans-serif}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:13px/1 var(--fp);min-height:44px}
+.logo i{width:30px;height:30px;display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:2px 6px;flex:1}
+.tabs a{font:13px/1.3 var(--fp);color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:10px 12px;margin:4px}
+.tabs a:hover{background:var(--pearl2)}
+.tabs a[aria-current=page]{background:var(--sun);box-shadow:var(--bd),inset -4px -4px 0 0 var(--sun2)}
+
+.hero{position:relative;height:clamp(250px,40vh,400px);background:var(--sky2);overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+.hud{position:absolute;left:max(16px,4vw);bottom:22px;width:min(560px,56%);padding:20px 22px 18px}
+.hud h1{font-size:clamp(22px,3.6vw,38px);line-height:1.2}
+.hud .sub{margin-top:10px;font-size:18px;color:var(--mute)}
+.xp{display:flex;gap:4px;margin:14px 0 8px;height:22px}
+.xp i{flex:1;background:var(--pearl2);box-shadow:inset 0 0 0 3px var(--ink)}
+.xp i.on{background:var(--grass);box-shadow:inset 0 0 0 3px var(--ink),inset -3px -6px 0 0 var(--grass2)}
+.hud .stats{font-size:17px}
+.hud .stats b{font-family:var(--fp);font-size:14px;margin-right:2px}
+
+main{max-width:1240px;margin:0 auto;padding:30px max(16px,4vw) 56px}
+.view[hidden]{display:none}
+.panel{padding:20px 22px;margin-bottom:26px}
+.panel h2{font-size:clamp(18px,2.4vw,24px);line-height:1.3;margin-bottom:10px}
+.lead{color:var(--mute);max-width:70ch}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.grow{flex:1 1 220px}
+.note{font-size:15px;color:var(--mute);margin-top:8px}
+.note:empty{display:none}
+
+.grp{margin-top:22px}
+.grp h3{font-size:14px;line-height:1.4;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 0}
+.grp h3 small{font:600 16px/1 var(--fb);color:var(--mute)}
+.q{display:grid;grid-template-columns:52px 1fr auto;gap:10px 14px;align-items:start;padding:12px 2px;border-top:4px dotted var(--pearl3);position:relative}
+.chk{width:44px;height:44px;margin:4px;border:0;background:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:var(--bd),inset 3px 3px 0 0 var(--pearl2)}
+.chk svg{width:26px;height:26px;visibility:hidden}
+.chk[aria-pressed=true]{background:var(--grass);box-shadow:var(--bd),inset -3px -3px 0 0 var(--grass2)}
+.chk[aria-pressed=true] svg{visibility:visible}
+.qt{font-size:19px;font-weight:600;line-height:1.35;padding-top:8px;overflow-wrap:anywhere}
+.done .qt{text-decoration:line-through;text-decoration-thickness:3px;color:var(--mute)}
+.qm{font-size:15px;color:var(--mute);margin-top:2px}
+.qm .by{background:var(--mint);color:var(--ink);padding:0 6px;margin-right:6px}
+.qn{font-size:16px;margin-top:4px;color:var(--ink);overflow-wrap:anywhere}
+.qa{display:flex;gap:2px}
+.qe{display:grid;gap:6px}
+.qe .row{margin-top:0}
+.qm:empty,.qn:empty{display:none}
+.q.editing .qa,.q.editing .chk{visibility:hidden}
+.loading{color:var(--mute);padding:16px 4px}
+.xpop{position:absolute;left:44px;top:0;font:13px/1 var(--fp);color:var(--grass2);pointer-events:none;animation:up .9s steps(6) forwards}
+@keyframes up{to{transform:translateY(-26px);opacity:0}}
+.empty{display:flex;gap:18px;align-items:center;padding:20px 4px;color:var(--mute);max-width:60ch}
+.empty i{width:56px;height:56px;flex:none}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:10px}
+.chip{font:600 16px/1.2 var(--fb);background:#fff;border:0;min-height:44px;padding:8px 12px;margin:4px;cursor:pointer;box-shadow:var(--bd)}
+.chip[aria-pressed=true]{background:var(--sun)}
+.count{margin-top:10px;font-size:16px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:26px 22px;align-items:start}
+.card{padding:18px 18px 16px;display:grid;gap:10px}
+.card.t1{background:#fffbe6;box-shadow:var(--bd),inset 0 -4px 0 0 #f7e7a8,inset 4px 4px 0 0 #fff,8px 8px 0 0 var(--shade)}
+.ch{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.ch h3{font-size:15px;line-height:1.45;flex:1 1 100%}
+.tag{font-size:14px;line-height:1.2;padding:4px 8px;background:var(--pearl2);box-shadow:inset 0 0 0 2px var(--pearl3)}
+.tag.star{display:inline-flex;gap:6px;align-items:center;background:var(--sun);box-shadow:inset 0 0 0 2px var(--sun2)}
+.tag.star i{width:14px;height:14px}
+.tag.mine{background:var(--mint)}
+.what{font-size:16px}
+.fm{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:14px;padding:3px 8px;background:#e6f6ff;box-shadow:inset 0 0 0 2px #9fd3f5}
+.role{font-size:16px}
+.role b,.card details b{font-weight:700}
+.card details{font-size:16px}
+.card summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+.card details p{margin-top:6px}
+.cts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cts li{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center;padding:6px 0;border-top:3px dotted var(--pearl3)}
+.ck{grid-column:1/3;font-size:14px;color:var(--mute)}
+.cv{font-weight:600;overflow-wrap:anywhere}
+.cl{grid-column:1/3;font-size:14px;color:var(--mute)}
+.cl a{color:var(--mute)}
+.ok,.nc,.press,.call{padding:0 5px;margin-left:4px;color:var(--ink)}
+.ok{background:#c9f5c1}.press{background:#e6f6ff}.call{background:#ffe3f0}.nc{background:#ffd9c9}
+.noct{font-size:15px;color:var(--mute)}
+.st{display:grid;gap:4px;padding-top:6px;border-top:4px solid var(--pearl3)}
+.st label{font-size:14px;color:var(--mute)}
+.st .row{margin-top:0}
+.st .upd{font-size:14px;color:var(--mute)}
+.add summary{cursor:pointer;font:14px/1.4 var(--fp);min-height:44px;display:flex;align-items:center}
+.add form{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+
+.bars{display:grid;gap:8px;margin-top:14px;max-width:760px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) 1fr 2.4em;gap:12px;align-items:center;background:none;border:0;padding:6px 4px;min-height:44px;cursor:pointer;text-align:left;font:600 16px/1.25 var(--fb)}
+.bar .bt{height:20px;background:var(--pearl2);box-shadow:inset 0 0 0 3px var(--ink);display:block}
+.bar .bt i{display:block;height:100%;background:var(--pink);box-shadow:inset 0 0 0 3px var(--ink),inset -3px -5px 0 0 #e0609a}
+.bar b{font:13px/1 var(--fp)}
+.bar[aria-pressed=true]{background:var(--sun)}
+.rv .rk{font-size:14px;color:var(--mute)}
+.rv .les{background:#e9fbf5;box-shadow:inset 4px 0 0 0 var(--grass);padding:8px 10px;font-size:16px}
+.rv .src{font-size:14px}
+
+.path{list-style:none;margin:16px 0 0;padding:0}
+.path li{display:grid;grid-template-columns:40px 1fr;gap:4px 16px;padding-bottom:22px;position:relative}
+.path li::before{content:"";position:absolute;left:18px;top:44px;bottom:2px;border-left:4px dotted var(--grass2)}
+.path li:last-child::before{display:none}
+.path i{width:36px;height:44px}
+.path h3{font-size:14px;line-height:1.5;padding-top:10px}
+.path ul{grid-column:2;margin:6px 0 0;padding-left:20px;display:grid;gap:6px;max-width:76ch}
+.pitch pre{white-space:pre-wrap;font:16px/1.5 var(--fb);background:#fff;padding:14px;margin:10px 0 0;box-shadow:inset 0 0 0 3px var(--pearl3);overflow-x:auto}
+.two{grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}
+
+footer{background:var(--grass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath d='M5 4h1v1H5zM4 5h3v1H4zM5 6h1v1H5z' fill='%23ffd83d'/%3E%3Cpath d='M5 5h1v1H5z' fill='%23ff9f1c'/%3E%3Cpath d='M17 15h1v1h-1zM16 16h3v1h-3zM17 17h1v1h-1z' fill='%23fffafd'/%3E%3Cpath d='M11 10h1v2h-1zM20 4h1v2h-1zM2 17h1v2H2z' fill='%232f8a35'/%3E%3C/svg%3E") repeat 0 0/48px 48px;box-shadow:inset 0 4px 0 0 var(--ink);padding:26px max(16px,4vw) 34px}
+footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;padding:8px 12px;font-size:15px;box-shadow:var(--bd)}
+
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;display:flex;gap:10px;align-items:center;padding:8px 10px 8px 16px;max-width:calc(100% - 40px);font-size:16px}
+#toast[hidden]{display:none}
+
+@media (max-width:640px){
+ claude-header{flex-wrap:nowrap;gap:4px;padding:6px 8px}
+ .logo span{display:none}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs a{flex:none;padding:10px 8px;margin:4px 3px;white-space:nowrap}
+ .filters{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ .filters #cq{grid-column:1/3}
+ .filters select.in{font-size:16px;padding-left:10px;padding-right:28px;background-position:right 8px center}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+ .chips::-webkit-scrollbar{display:none}
+ .chip{flex:none}
+ .hero{height:auto;display:flex;flex-direction:column}
+ #scene{position:relative;height:190px}
+ .hud{position:relative;left:auto;bottom:auto;width:auto;margin:-14px 16px 22px;padding:16px}
+ .bar{grid-template-columns:1fr 2.4em}
+ .bar .bt{grid-column:1/3;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){.xpop{display:none}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<claude-header>
+ <a class="logo" href="#quests" aria-label="Коллаб-квест"><i id="logo"></i><span>Коллаб-квест</span></a>
+ <nav class="tabs" aria-label="Разделы">
+  <a href="#quests" data-tab="quests">Квесты</a>
+  <a href="#companies" data-tab="companies">Компании</a>
+  <a href="#rivals" data-tab="rivals">Соперники</a>
+  <a href="#tactics" data-tab="tactics">Тактика</a>
+ </nav>
+</claude-header>
+
+<header class="hero">
+ <canvas id="scene" aria-hidden="true"></canvas>
+ <div class="hud box">
+  <h1>Коллаб-квест</h1>
+  <p class="sub">Квесты, компании с контактами, соперники и тактика — в одном журнале.</p>
+  <div class="xp" id="xp" role="img" aria-label="Прогресс квестов"></div>
+  <p class="stats" id="stats">Загружаю квесты…</p>
+ </div>
+</header>
+
+<main>
+ <section class="view" id="v-quests" aria-labelledby="h-q">
+  <div class="panel box">
+   <h2 id="h-q">Квесты</h2>
+   <p class="lead">Отмечай, что сделано в чате. Что делаем вместе — галочку ставлю и я.</p>
+   <form class="row" id="qform" autocomplete="off">
+    <label class="sr" for="qt">Новый квест</label>
+    <input class="in grow" id="qt" maxlength="200" placeholder="Новый квест…">
+    <label class="sr" for="qg">Раздел</label>
+    <input class="in" id="qg" list="groups" maxlength="60" placeholder="Раздел">
+    <datalist id="groups"></datalist>
+    <button class="btn sun" type="submit">Добавить</button>
+   </form>
+   <p class="note" id="qnote"></p>
+   <div id="qlist"></div>
+  </div>
+ </section>
+
+ <section class="view" id="v-companies" aria-labelledby="h-c" hidden>
+  <div class="panel box">
+   <h2 id="h-c">Компании и контакты</h2>
+   <p class="lead" id="clead">Загружаю список…</p>
+   <div class="filters">
+    <label class="sr" for="cq">Поиск</label>
+    <input class="in grow" id="cq" type="search" placeholder="Поиск по брендам и контактам">
+    <label class="sr" for="cm">Рынок</label>
+    <select class="in" id="cm"><option value="">Все рынки</option><option value="world">Мир</option><option value="ru">Россия</option></select>
+    <label class="sr" for="cf">Формат</label>
+    <select class="in" id="cf"><option value="">Все форматы</option></select>
+    <label class="sr" for="cs">Статус</label>
+    <select class="in" id="cs"><option value="">Все статусы</option></select>
+    <button class="btn" type="button" id="creset">Сбросить</button>
+   </div>
+   <div class="chips" id="csec" role="group" aria-label="Сфера"></div>
+   <p class="count" id="ccount"></p>
+   <p class="note" id="cnote"></p>
+  </div>
+  <div class="grid" id="clist"></div>
+  <details class="panel box add" id="cadd" style="margin-top:30px">
+   <summary>Добавить свою компанию</summary>
+   <form id="aform" autocomplete="off">
+    <label class="sr" for="an">Название</label><input class="in grow" id="an" maxlength="80" placeholder="Название" required>
+    <label class="sr" for="as">Сфера</label><select class="in" id="as"></select>
+    <label class="sr" for="am">Рынок</label><select class="in" id="am"><option value="world">Мир</option><option value="ru">Россия</option></select>
+    <label class="sr" for="ac">Контакт</label><input class="in grow" id="ac" maxlength="200" placeholder="Почта или ссылка https://…">
+    <label class="sr" for="aw">Что это</label><input class="in grow" id="aw" maxlength="300" placeholder="Что это за компания и что им предложить">
+    <button class="btn sun" type="submit">Добавить</button>
+   </form>
+  </details>
+ </section>
+
+ <section class="view" id="v-rivals" aria-labelledby="h-r" hidden>
+  <div class="panel box">
+   <h2 id="h-r">Соперники</h2>
+   <p class="lead">Кто уже делает то, что хочешь ты, и каким путём туда попал. Нажми на путь, чтобы оставить только его.</p>
+   <div class="bars" id="routes"></div>
+  </div>
+  <div class="grid" id="rlist"></div>
+ </section>
+
+ <section class="view" id="v-tactics" aria-labelledby="h-t" hidden>
+  <div class="panel box">
+   <h2 id="h-t">Тактика</h2>
+   <p class="lead">Как подойти к брендам: от выбора входа до письма.</p>
+   <ol class="path" id="steps"></ol>
+  </div>
+  <div class="grid two" id="pitches"></div>
+ </section>
+</main>
+
+<footer><p id="foot">Контакты проверены по официальным сайтам. Квесты и статусы сохраняются в этой странице.</p></footer>
+<div id="toast" class="box" role="status" aria-live="polite" hidden></div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const https = u => /^https:\/\/[^\s"'<>]+$/i.test(String(u ?? '')) ? String(u) : '';
+const isMail = v => /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(String(v ?? ''));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const asSet = p => { p.isSet = true; return p; };
+const HARD = ['invalid_argument','resource_exhausted','quota_exceeded','revoked','not_granted','capability_disabled','capability_removed','transform_error'];
+
+const SECT = [['toys','Арт-тойс'],['ip','Персонажи'],['food','Фастфуд и кафе'],['sweets','Сладости'],['ice','Мороженое'],['cereal','Хлопья'],['tech','Tech'],['agency','Агентства'],['event','Выставки']];
+const SECTN = Object.fromEntries(SECT);
+const FMT = {collab:'Коллаб / своя IP', project:'Проект через агентство', job:'Вакансия', call:'Конкурс и выставки'};
+const ST = [['new','Новая'],['plan','Хочу написать'],['sent','Отправлено'],['reply','Ответили'],['call','Созвон'],['work','В работе'],['no','Отказ']];
+const STN = Object.fromEntries(ST);
+const KIND = {mail:'Почта', site:'Сайт', form:'Форма', jobs:'Вакансии', tg:'Telegram', tel:'Телефон'};
+const CHK = {ok:'проверено на сайте', press:'из СМИ или релиза', call:'из анонса', nc:'сайт не открылся — проверь'};
+const ROUTE = [['ip','Своя IP и персонаж'],['call','Конкурс и open call'],['agency','Через агентство'],['license','Лицензия IP-владельца'],['star','Коллаб звезды или бренда'],['job','Штат компании']];
+const ROUTEN = Object.fromEntries(ROUTE);
+const TABS = ['quests','companies','rivals','tactics'];
+
+const PAL = {k:'#2a1f3d',w:'#fffafd',s:'#e2d4f0',y:'#ffd83d',o:'#f5a623',g:'#4fb848',G:'#2f8a35',p:'#ff86b8',c:'#7ff0d2',r:'#ff6b5e',b:'#5fc1ff'};
+const SPR = {
+ tick:['........kk','.......kyk','......kyyk','k....kyyk.','kk..kyyk..','kyk.kyk...','kyykyk....','.kyyk.....','..kk......'],
+ star:['....k....','...kyk...','...kyk...','kkkyyykkk','kyyyyyyyk','.kyyyyyk.','..kyyyk..','.kyykyyk.','.kyk.kyk.','.kk...kk.'],
+ pen:['......kk.','.....kyyk','....kyyk.','...kyyk..','..kyyk...','.kwyk....','kwwk.....','kkk......'],
+ del:['kk...kk','krk.krk','.krkrk.','..krk..','.krkrk.','krk.krk','kk...kk'],
+ copy:['kkkkkk..','kwwwwk..','kwkkkkkk','kwkwwwwk','kwkwwwwk','kkkwwwwk','..kwwwwk','..kkkkkk'],
+ flag:['kkkkkk..','kyyyyyk.','kyyyyyyk','kyyyyyk.','kkkkkk..','k.......','k.......','k.......','k.......','kk......'],
+ box:['.kkkkkkkkkk.','kppppppppppk','kpyppppppypk','kkkkkkkkkkkk','kwwwwwwwwwsk','kwwwkkkwwwsk','kwwkwwwkwwsk','kwwwwwwkwwsk','kwwwwwkwwwsk','kwwwwkwwwwsk','kwwwwwwwwwsk','kwwwwkwwwwsk','kkkkkkkkkkkk'],
+ bean:['......gg........','.....gGGg.......','......kGk.......','....kkkkkkk.....','...kwwwwwwwk....','..kwwcwwwwwwk...','..kwcwwwwwwwk...','.kwwwwwwwwwwwk..','.kwwkwwwwwkwwk..','.kwwkwwwwwkwwk..','.kwpwwwkwwwpwk..','.kwwwwwwwwwwsk..','..kwwwwwwwwsk...','...kkwwwwskk....','....kwwwwsk.....','...kwwkkwwsk....','...kkk..kkk.....']
+};
+function svg(name){
+ const rows = SPR[name], w = Math.max(...rows.map(r => r.length)), h = rows.length; let o = '';
+ rows.forEach((row, y) => { let x = 0; while (x < row.length) { const ch = row[x]; if (ch === '.') { x++; continue; } let n = 1; while (row[x + n] === ch) n++; o += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${PAL[ch]}"/>`; x += n; } });
+ return `<svg class="spr" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${o}</svg>`;
+}
+
+const S = {data:null, db:null, quests:new Map(), status:new Map(), mine:new Map(),
+ ready:{quests:false, status:false, mine:false}, loaded:{quests:false, status:false, mine:false}, ro:false, live:false};
+const ui = {tab:'quests', q:'', m:'', f:'', st:'', sec:'', route:''};
+
+/* ---------- small helpers ---------- */
+let toastT = 0;
+function toast(msg, undo){
+ const t = $('#toast'); clearTimeout(toastT);
+ t.innerHTML = `<span>${esc(msg)}</span>` + (undo ? '<button class="btn sm" type="button" id="undo">Вернуть</button>' : '');
+ t.hidden = false;
+ if (undo) $('#undo').onclick = () => { t.hidden = true; undo(); };
+ toastT = setTimeout(() => { t.hidden = true; }, undo ? 7000 : 2600);
+}
+async function copy(text){
+ try { await navigator.clipboard.writeText(text); toast('Скопировано: ' + text.slice(0, 60)); }
+ catch (e) { toast('Не скопировалось — выдели текст и скопируй вручную'); }
+}
+const fmtDate = ms => Number.isFinite(+ms) && +ms > 0 ? new Date(+ms).toLocaleDateString('ru-RU', {day:'numeric', month:'short'}) : '';
+function setNote(id, text){ const n = $('#' + id); if (n) n.textContent = text; }
+const noteFor = name => name === 'quests' ? 'qnote' : 'cnote';
+
+/* ---------- storage ---------- */
+const chains = new Map();
+function save(path, fn){
+ if (!S.db) { toast('Сохранение работает, когда страница открыта на claude.ai'); return Promise.resolve(false); }
+ if (S.ro) { toast('Этот просмотр только для чтения'); return Promise.resolve(false); }
+ const attempt = n => {
+  const p = fn(S.db.doc(path)); const isSet = !!p.isSet;
+  return p.then(() => true, e => {
+   const code = e && e.code;
+   if (!HARD.includes(code) && n === 0) return wait(400 + Math.random() * 800).then(() => attempt(1));
+   if (code === 'invalid_argument' && isSet) { S.ro = true; setNote('qnote', 'Этот просмотр только для чтения — галочки и статусы не сохранятся.'); toast('Этот просмотр только для чтения'); }
+   else if (code === 'quota_exceeded') toast('Место в хранилище закончилось — удали лишние квесты или компании');
+   else toast('Не сохранилось — попробуй ещё раз');
+   return false;
+  });
+ };
+ const p = (chains.get(path) || Promise.resolve(true)).then(() => attempt(0)).catch(() => { toast('Не сохранилось — попробуй ещё раз'); return false; });
+ chains.set(path, p);
+ return p;
+}
+function listen(name, tries = 0){
+ const nid = noteFor(name);
+ const timer = setTimeout(() => { if (!S.loaded[name]) setNote(nid, S[name].size ? 'Хранилище не отвечает — показана сохранённая копия, она может быть устаревшей.' : 'Данные ещё не дошли — страница подождёт.'); }, 10000);
+ S.db.collection(name).onSnapshot(snap => {
+  if (!snap.metadata.fromCache && !S.loaded[name]) { S.loaded[name] = true; S.ready[name] = true; clearTimeout(timer); setNote(nid, ''); }
+  const m = new Map(); for (const d of snap.docs) { const v = d.data(); if (v) m.set(d.id, v); }
+  S[name] = m;
+  if (m.size) S.ready[name] = true;
+  if (name === 'quests') renderQuests(); else syncCompanies();
+  renderHud();
+ }, err => {
+  clearTimeout(timer);
+  const code = err && err.code;
+  if (!HARD.includes(code) && tries < 2) { setTimeout(() => listen(name, tries + 1), 2500 + Math.random() * 2500); return; }
+  S.ready[name] = true;
+  setNote(nid, 'Данные сейчас недоступны — изменения не сохранятся.');
+  if (name === 'quests') renderQuests(); else syncCompanies();
+  renderHud();
+ });
+}
+function connect(){
+ const cl = window.claude;
+ const off = msg => { S.live = false; for (const k in S.ready) S.ready[k] = true; setNote('qnote', msg); renderQuests(); renderHud(); };
+ if (!cl || typeof cl.use !== 'function') { off('Галочки и статусы сохраняются, когда страница открыта на claude.ai.'); return; }
+ const slow = setTimeout(() => { if (!S.db) setNote('qnote', 'Хранилище пока не ответило — страница подождёт.'); }, 10000);
+ Promise.resolve(cl.use('db')).then(d => {
+  clearTimeout(slow);
+  if (!d) { off('Галочки и статусы сейчас не сохраняются — открой страницу на claude.ai, войдя в аккаунт.'); return; }
+  S.db = d; S.live = true; setNote('qnote', '');
+  listen('quests'); listen('status'); listen('mine');
+ }, () => { clearTimeout(slow); off('Хранилище не подключилось — обнови страницу позже.'); });
+}
+
+/* ---------- HUD ---------- */
+function renderHud(){
+ const qs = [...S.quests.values()], total = qs.length, done = qs.filter(q => q.done).length;
+ const n = Math.min(Math.max(total, 1), 24), on = total ? Math.round(done / total * n) : 0;
+ const xp = $('#xp');
+ xp.innerHTML = Array.from({length:n}, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('');
+ xp.setAttribute('aria-label', `Квестов выполнено: ${done} из ${total}`);
+ const sts = [...S.status.values()].map(s => s && s.st);
+ const sent = sts.filter(s => STN[s] && s !== 'new' && s !== 'plan').length;
+ const reply = sts.filter(s => s === 'reply' || s === 'call' || s === 'work').length;
+ const st = $('#stats');
+ if (!S.live && S.ready.quests) st.textContent = 'Галочки и статусы сохраняются, когда страница открыта на claude.ai.';
+ else if (!S.ready.quests) st.textContent = 'Загружаю квесты…';
+ else st.innerHTML = `<b>${done}/${total}</b> квестов · писем отправлено: <b>${sent}</b> · ответов: <b>${reply}</b>`;
+}
+
+/* ---------- quests ---------- */
+let editing = '';
+const rowEls = new Map(), grpEls = new Map();
+const sortedQuests = () => [...S.quests.entries()].sort((a, b) => (Number(a[1].o) || 0) - (Number(b[1].o) || 0) || (Number(a[1].c) || 0) - (Number(b[1].c) || 0));
+function placeChildren(parent, nodes){
+ nodes.forEach((n, i) => { if (parent.children[i] !== n) parent.insertBefore(n, parent.children[i] || null); });
+ while (parent.children.length > nodes.length) parent.lastElementChild.remove();
+}
+function rowNode(id){
+ let el = rowEls.get(id);
+ if (el) return el;
+ el = document.createElement('div'); el.className = 'q'; el.dataset.id = id;
+ el.innerHTML = `<button class="chk" type="button" data-act="tick" aria-pressed="false">${svg('tick')}</button>
+  <div class="qb"></div>
+  <div class="qa"><button class="btn ic" type="button" data-act="edit">${svg('pen')}</button><button class="btn ic" type="button" data-act="del">${svg('del')}</button></div>`;
+ rowEls.set(id, el);
+ return el;
+}
+function patchRow(el, q){
+ const t = String(q.t ?? '');
+ el.classList.toggle('done', !!q.done);
+ const chk = el.querySelector('.chk');
+ chk.setAttribute('aria-pressed', q.done ? 'true' : 'false');
+ chk.setAttribute('aria-label', (q.done ? 'Снять галочку: ' : 'Отметить выполненным: ') + t);
+ el.querySelector('[data-act="edit"]').setAttribute('aria-label', 'Изменить: ' + t);
+ el.querySelector('[data-act="del"]').setAttribute('aria-label', 'Удалить: ' + t);
+ if (editing === el.dataset.id) return;
+ const qb = el.querySelector('.qb');
+ if (!qb.querySelector('.qt')) qb.innerHTML = '<p class="qt"></p><p class="qm"></p><p class="qn"></p>';
+ qb.querySelector('.qt').textContent = t;
+ qb.querySelector('.qm').innerHTML = q.done ? (q.by === 'Claude' ? '<span class="by">с Claude</span>' : '') + esc(fmtDate(q.at)) : '';
+ qb.querySelector('.qn').textContent = q.n ? String(q.n) : '';
+}
+function renderQuests(){
+ const list = $('#qlist');
+ const items = sortedQuests();
+ const groups = new Map();
+ for (const [id, q] of items) { const g = String(q.g ?? '').trim() || 'Без раздела'; if (!groups.has(g)) groups.set(g, []); groups.get(g).push([id, q]); }
+ $('#groups').innerHTML = [...groups.keys()].map(g => `<option value="${esc(g)}"></option>`).join('');
+ if (!items.length) {
+  grpEls.clear(); rowEls.clear(); editing = '';
+  const msg = !S.ready.quests ? '' : (S.live ? 'Квестов пока нет. Добавь первый — и отмечай галочкой, когда готово.' : 'Квесты появятся, когда страница откроется на claude.ai.');
+  list.innerHTML = msg ? `<div class="empty"><i>${svg('box')}</i><p>${msg}</p></div>` : '<p class="loading">Загружаю квесты…</p>';
+  return;
+ }
+ const seen = new Set(), gnodes = [];
+ for (const [g, arr] of groups) {
+  let ge = grpEls.get(g);
+  if (!ge) { ge = document.createElement('div'); ge.className = 'grp'; ge.innerHTML = '<h3><span></span><small></small></h3><div class="gl"></div>'; grpEls.set(g, ge); }
+  ge.querySelector('h3 span').textContent = g;
+  ge.querySelector('h3 small').textContent = `${arr.filter(x => x[1].done).length} из ${arr.length}`;
+  placeChildren(ge.querySelector('.gl'), arr.map(([id, q]) => { seen.add(id); const el = rowNode(id); patchRow(el, q); return el; }));
+  gnodes.push(ge);
+ }
+ for (const [id, el] of rowEls) if (!seen.has(id)) { el.remove(); rowEls.delete(id); if (editing === id) editing = ''; }
+ for (const [g, el] of grpEls) if (!groups.has(g)) { el.remove(); grpEls.delete(g); }
+ placeChildren(list, gnodes);
+}
+function startEdit(id){
+ if (editing && editing !== id) stopEdit(editing, false);
+ const el = rowEls.get(id), q = S.quests.get(id); if (!el || !q) return;
+ editing = id; el.classList.add('editing');
+ el.querySelector('.qb').innerHTML = `<form class="qe">
+  <label class="sr" for="et">Квест</label><input class="in" id="et" maxlength="200" value="${esc(q.t)}">
+  <label class="sr" for="en">Заметка</label><input class="in" id="en" maxlength="400" value="${esc(q.n || '')}" placeholder="Заметка">
+  <label class="sr" for="eg">Раздел</label><input class="in" id="eg" list="groups" maxlength="60" value="${esc(q.g || '')}" placeholder="Раздел">
+  <div class="row"><button class="btn sun" type="submit">Сохранить</button><button class="btn" type="button" data-act="cancel">Отмена</button></div></form>`;
+ $('#et').focus();
+}
+function stopEdit(id, refocus){
+ const el = rowEls.get(id); editing = '';
+ if (!el) return;
+ el.classList.remove('editing');
+ const q = S.quests.get(id); if (q) patchRow(el, q);
+ if (refocus) el.querySelector('[data-act="edit"]').focus();
+}
+$('#qlist').addEventListener('click', e => {
+ const b = e.target.closest('[data-act]'); if (!b) return;
+ const row = b.closest('.q'); const id = row && row.dataset.id; const q = id && S.quests.get(id); if (!q) return;
+ const act = b.dataset.act;
+ if (act === 'tick') {
+  const done = !q.done;
+  save('quests/' + id, r => r.update(done ? {done:true, at:Date.now(), by:'я'} : {done:false, at:null, by:''}));
+  if (done && !calm.matches) { const s = document.createElement('span'); s.className = 'xpop'; s.setAttribute('aria-hidden', 'true'); s.textContent = '+10 XP'; row.appendChild(s); setTimeout(() => s.remove(), 950); }
+ } else if (act === 'edit') startEdit(id);
+ else if (act === 'cancel') stopEdit(id, true);
+ else if (act === 'del') {
+  const keep = {...q};
+  save('quests/' + id, r => r.delete()).then(ok => { if (ok) toast('Квест удалён', () => save('quests/' + id, r => asSet(r.set(keep)))); });
+ }
+});
+$('#qlist').addEventListener('submit', e => {
+ e.preventDefault();
+ const row = e.target.closest('.q'); const id = row && row.dataset.id; const q = id && S.quests.get(id); if (!q) return;
+ const t = $('#et').value.trim(), n = $('#en').value.trim(), g = $('#eg').value.trim();
+ if (!t) { toast('Название не может быть пустым'); $('#et').focus(); return; }
+ editing = ''; row.classList.remove('editing');
+ patchRow(row, {...q, t, n, g});
+ row.querySelector('[data-act="edit"]').focus();
+ save('quests/' + id, r => r.update({t, n, g}));
+});
+$('#qlist').addEventListener('keydown', e => { if (e.key === 'Escape' && editing) { e.preventDefault(); stopEdit(editing, true); } });
+$('#qform').addEventListener('submit', e => {
+ e.preventDefault();
+ const t = $('#qt').value.trim(); if (!t) { $('#qt').focus(); return; }
+ const g = $('#qg').value.trim() || 'Без раздела';
+ const o = Math.max(0, ...[...S.quests.values()].map(q => Number(q.o) || 0)) + 1;
+ const id = 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+ $('#qt').value = '';
+ save('quests/' + id, r => asSet(r.set({t, g, n:'', done:false, by:'', at:null, o, c:Date.now()})))
+  .then(ok => { if (!ok && !$('#qt').value) $('#qt').value = t; });
+});
+
+/* ---------- companies ---------- */
+const cardCache = new Map(), noteTimers = new Map(), pendingNotes = new Map(), made = new Set();
+let deferOrder = false;
+function allCompanies(){
+ const base = S.data ? S.data.companies : [];
+ const mine = [...S.mine.entries()].map(([id, d]) => ({...d, id, t:0, mine:true, n:String(d.n || 'Без названия'), fmt:[], vs:'', who:'', how:'', role:'',
+  ct:Array.isArray(d.ct) ? d.ct.filter(x => x && typeof x === 'object') : []}));
+ return mine.concat(base);
+}
+function statusOf(id){ const s = S.status.get(id); return (s && STN[s.st]) ? s.st : 'new'; }
+function matches(c){
+ if (ui.m && c.m !== ui.m) return false;
+ if (ui.sec && c.s !== ui.sec) return false;
+ if (ui.f && !(c.fmt || []).includes(ui.f)) return false;
+ if (ui.st && statusOf(c.id) !== ui.st) return false;
+ if (ui.q) {
+  const hay = [c.n, c.c, c.what, c.role, c.who, c.how, c.vs, SECTN[c.s], ...(c.ct || []).map(x => x.v + ' ' + x.l)].join(' ').toLowerCase();
+  if (!ui.q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w))) return false;
+ }
+ return true;
+}
+function ctRow(x){
+ const kind = KIND[x.k] || 'Контакт', v = String(x.v ?? '');
+ const plain = x.k === 'mail' || x.k === 'tel';
+ let val;
+ if (plain) val = `<span class="cv" translate="no">${esc(v)}</span>`;
+ else if (https(v)) { const s = v.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, ''); val = `<a class="cv" href="${esc(v)}" target="_blank" rel="noopener">${esc(s.length > 64 ? s.slice(0, 62) + '…' : s)}</a>`; }
+ else val = `<span class="cv">${esc(v)}</span>`;
+ const cp = plain ? `<button class="btn ic" type="button" data-copy="${esc(v)}" aria-label="Скопировать: ${esc(v)}">${svg('copy')}</button>` : '<span></span>';
+ const src = https(x.src) ? ` · <a href="${esc(x.src)}" target="_blank" rel="noopener">источник</a>` : '';
+ const chk = CHK[x.chk] ? ` <span class="${esc(x.chk)}">${CHK[x.chk]}</span>` : '';
+ return `<li><span class="ck">${kind}</span>${val}${cp}<span class="cl">${esc(x.l || '')}${src}${chk}</span></li>`;
+}
+function cardHtml(c){
+ const s = S.status.get(c.id) || {};
+ const st = statusOf(c.id);
+ const note = pendingNotes.has(c.id) ? pendingNotes.get(c.id) : (s.note || '');
+ const tags = [c.t === 1 ? `<span class="tag star"><i>${svg('star')}</i>из твоего списка</span>` : '', c.mine ? '<span class="tag mine">добавлено тобой</span>' : '',
+  c.c ? `<span class="tag">${esc(c.c)}</span>` : '', `<span class="tag">${esc(SECTN[c.s] || 'Другое')}</span>`, c.vs ? `<span class="tag">конкурент: ${esc(c.vs)}</span>` : ''].join('');
+ const fm = (c.fmt || []).map(f => FMT[f] ? `<span class="pill">${FMT[f]}</span>` : '').join('');
+ const cts = (c.ct || []).length ? `<ul class="cts">${c.ct.map(ctRow).join('')}</ul>` : '<p class="noct">Проверенного контакта нет — см. «Как зайти».</p>';
+ const more = (c.who || c.how) ? `<details><summary>Кто уже работает и как зайти</summary>${c.who && c.who !== '—' ? `<p><b>Кто:</b> ${esc(c.who)}</p>` : ''}${c.how ? `<p><b>Как зайти:</b> ${esc(c.how)}</p>` : ''}</details>` : '';
+ const opts = ST.map(([k, l]) => `<option value="${k}"${k === st ? ' selected' : ''}>${l}</option>`).join('');
+ const id = esc(c.id);
+ return `<div class="ch"><h3>${esc(c.n)}</h3>${tags}</div>
+  ${c.what ? `<p class="what">${esc(c.what)}</p>` : ''}
+  ${fm ? `<p class="fm">${fm}</p>` : ''}
+  ${c.role ? `<p class="role"><b>В каком плане:</b> ${esc(c.role)}</p>` : ''}
+  ${cts}${more}
+  <div class="st"><div class="row"><label for="st-${id}">Статус</label><select class="in" id="st-${id}" data-f="st">${opts}</select>${c.mine ? `<button class="btn ic" type="button" data-act="rm" aria-label="Удалить ${esc(c.n)}">${svg('del')}</button>` : ''}</div>
+  <label for="nt-${id}">Заметка</label><textarea class="in" id="nt-${id}" data-f="note" maxlength="2000" placeholder="Кому, когда, что ответили">${esc(note)}</textarea>
+  ${s.upd ? `<span class="upd">Обновлено ${esc(fmtDate(s.upd))}</span>` : ''}</div>`;
+}
+function syncCompanies(){
+ if (!S.data) return;
+ const list = $('#clist');
+ const all = allCompanies();
+ const rank = s => { const i = SECT.findIndex(x => x[0] === s); return i < 0 ? 99 : i; };
+ const order = all.filter(matches).sort((a, b) => (a.t ?? 2) - (b.t ?? 2) || rank(a.s) - rank(b.s) || String(a.n).localeCompare(String(b.n), 'ru'));
+ const ae = document.activeElement;
+ const focused = list.contains(ae) ? ae.closest('.card') : null;
+ const seen = new Set();
+ for (const c of all) {
+  seen.add(c.id);
+  const sig = JSON.stringify([c, S.status.get(c.id) || null]);
+  const el = cardCache.get(c.id);
+  if (el && el.sig === sig) continue;
+  if (el && el.node === focused) { el.node.dataset.stale = '1'; continue; }
+  const node = el ? el.node : document.createElement('article');
+  node.className = 'card box' + (c.t === 1 ? ' t1' : '');
+  node.dataset.id = c.id; node.dataset.stale = '';
+  node.innerHTML = cardHtml(c);
+  cardCache.set(c.id, {node, sig});
+ }
+ for (const [id, el] of cardCache) if (!seen.has(id)) { if (el.node !== focused) { el.node.remove(); cardCache.delete(id); } }
+ if (focused) deferOrder = true;
+ else {
+  deferOrder = false;
+  if (order.length) placeChildren(list, order.map(c => cardCache.get(c.id).node));
+  else list.replaceChildren(Object.assign(document.createElement('p'), {className:'empty', textContent:'Под эти фильтры ничего нет — нажми «Сбросить».'}));
+ }
+ const shown = order.length, total = all.length;
+ $('#ccount').textContent = shown === total ? `Показаны все: ${total}` : `Показано ${shown} из ${total}`;
+}
+function saveField(id, patch){
+ if (S.db && !S.loaded.status) { toast('Статусы ещё загружаются — попробуй через пару секунд'); return Promise.resolve(false); }
+ return save('status/' + id, r => {
+  const body = {...patch, upd:Date.now()};
+  if (S.status.has(id) || made.has(id)) return r.update(body);
+  return asSet(r.set({st:'new', note:'', ...body}).then(() => { made.add(id); }));
+ });
+}
+function flushNote(id){
+ clearTimeout(noteTimers.get(id)); noteTimers.delete(id);
+ if (!pendingNotes.has(id)) return;
+ const v = pendingNotes.get(id);
+ if (v === ((S.status.get(id) || {}).note || '')) { pendingNotes.delete(id); return; }
+ saveField(id, {note:v}).then(ok => { if (ok && pendingNotes.get(id) === v) pendingNotes.delete(id); });
+}
+$('#clist').addEventListener('change', e => {
+ const f = e.target.closest('[data-f="st"]'); if (!f) return;
+ const id = f.closest('.card').dataset.id;
+ if (f.value === statusOf(id)) return;
+ saveField(id, {st:f.value}).then(ok => { if (!ok) f.value = statusOf(id); });
+});
+$('#clist').addEventListener('input', e => {
+ const f = e.target.closest('[data-f="note"]'); if (!f) return;
+ const id = f.closest('.card').dataset.id;
+ pendingNotes.set(id, f.value);
+ clearTimeout(noteTimers.get(id));
+ noteTimers.set(id, setTimeout(() => flushNote(id), 900));
+});
+$('#clist').addEventListener('focusout', e => {
+ const f = e.target.closest && e.target.closest('[data-f="note"]');
+ if (f) flushNote(f.closest('.card').dataset.id);
+ setTimeout(() => {
+  const ae = document.activeElement;
+  const fc = $('#clist').contains(ae) ? ae.closest('.card') : null;
+  let stale = false;
+  for (const el of cardCache.values()) if (el.node.dataset.stale && el.node !== fc) { el.sig = ''; stale = true; }
+  if (stale || (deferOrder && !fc)) syncCompanies();
+ }, 0);
+});
+$('#clist').addEventListener('click', e => {
+ const cp = e.target.closest('[data-copy]'); if (cp) { copy(cp.dataset.copy); return; }
+ const rm = e.target.closest('[data-act="rm"]'); if (!rm) return;
+ const id = rm.closest('.card').dataset.id; const keep = S.mine.get(id); if (!keep) return;
+ save('mine/' + id, r => r.delete()).then(ok => { if (ok) toast('Компания удалена', () => save('mine/' + id, r => asSet(r.set({...keep})))); });
+});
+function renderChips(){
+ $('#csec').innerHTML = [['', 'Все сферы'], ...SECT].map(([k, l]) => `<button class="chip" type="button" data-sec="${k}" aria-pressed="${ui.sec === k}">${l}</button>`).join('');
+}
+function filtersFromUi(){ $('#cq').value = ui.q; $('#cm').value = ui.m; $('#cf').value = ui.f; $('#cs').value = ui.st; renderChips(); }
+$('#csec').addEventListener('click', e => {
+ const b = e.target.closest('[data-sec]'); if (!b) return;
+ ui.sec = b.dataset.sec;
+ $('#csec').querySelectorAll('[data-sec]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.sec === ui.sec)));
+ syncCompanies();
+});
+let qTimer = 0;
+$('#cq').addEventListener('input', e => { clearTimeout(qTimer); qTimer = setTimeout(() => { ui.q = e.target.value.trim(); syncCompanies(); }, 160); });
+$('#cm').addEventListener('change', e => { ui.m = e.target.value; syncCompanies(); });
+$('#cf').addEventListener('change', e => { ui.f = e.target.value; syncCompanies(); });
+$('#cs').addEventListener('change', e => { ui.st = e.target.value; syncCompanies(); });
+$('#creset').addEventListener('click', () => { Object.assign(ui, {q:'', m:'', f:'', st:'', sec:''}); filtersFromUi(); syncCompanies(); });
+$('#aform').addEventListener('submit', e => {
+ e.preventDefault();
+ const n = $('#an').value.trim(); if (!n) { $('#an').focus(); return; }
+ const v = $('#ac').value.trim();
+ const ct = v ? [{k:isMail(v) ? 'mail' : 'site', v, l:'добавлено тобой', src:'', chk:''}] : [];
+ const id = 'my-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+ save('mine/' + id, r => asSet(r.set({n, s:$('#as').value, m:$('#am').value, what:$('#aw').value.trim(), ct, created:Date.now()})))
+  .then(ok => { if (ok) { e.target.reset(); toast('Компания добавлена'); } });
+});
+
+/* ---------- rivals & tactics ---------- */
+function renderRivals(){
+ if (!S.data) return;
+ const rv = S.data.rivals, cnt = {};
+ for (const r of rv) cnt[r.r] = (cnt[r.r] || 0) + 1;
+ const max = Math.max(1, ...Object.values(cnt));
+ $('#routes').innerHTML = ROUTE.filter(([k]) => cnt[k]).sort((a, b) => cnt[b[0]] - cnt[a[0]]).map(([k, l]) =>
+  `<button class="bar" type="button" data-route="${k}" aria-pressed="${ui.route === k}"><span>${l}</span><span class="bt"><i style="width:${Math.round(cnt[k] / max * 100)}%"></i></span><b>${cnt[k]}</b></button>`).join('');
+ renderRivalCards(rv);
+}
+$('#routes').addEventListener('click', e => {
+ const b = e.target.closest('[data-route]'); if (!b) return;
+ ui.route = ui.route === b.dataset.route ? '' : b.dataset.route;
+ $('#routes').querySelectorAll('[data-route]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.route === ui.route)));
+ renderRivalCards(S.data.rivals);
+});
+function renderRivalCards(rv){
+ $('#rlist').innerHTML = rv.filter(r => !ui.route || r.r === ui.route).map(r => `<article class="card box rv">
+  <div class="ch"><h3>${esc(r.n)}</h3><span class="tag">${esc(r.k)}</span><span class="tag">${esc(ROUTEN[r.r] || '')}</span></div>
+  <p class="rk">С кем: ${esc(r.w)}</p><p>${esc(r.did)}</p><p class="les"><b>Урок для тебя:</b> ${esc(r.les)}</p>
+  ${https(r.src) ? `<p class="src"><a href="${esc(r.src)}" target="_blank" rel="noopener">Источник</a></p>` : ''}</article>`).join('');
+}
+function renderTactics(){
+ if (!S.data) return;
+ $('#steps').innerHTML = S.data.steps.map(s => `<li><i>${svg('flag')}</i><h3>${esc(s.t)}</h3><ul>${s.b.map(x => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('');
+ $('#pitches').innerHTML = S.data.pitches.map(p => `<article class="card box pitch"><div class="ch"><h3>${esc(p.t)}</h3></div>
+  <p><button class="btn sun" type="button" data-copy-pitch="${esc(p.id)}">Скопировать письмо</button></p><pre>${esc(p.b)}</pre></article>`).join('');
+}
+$('#pitches').addEventListener('click', e => {
+ const b = e.target.closest('[data-copy-pitch]'); if (!b || !S.data) return;
+ const p = S.data.pitches.find(x => x.id === b.dataset.copyPitch); if (p) copy(p.b);
+});
+
+/* ---------- routing ---------- */
+function route(){
+ const h = location.hash.slice(1);
+ const prevTab = ui.tab;
+ ui.tab = TABS.includes(h) ? h : 'quests';
+ for (const t of TABS) $('#v-' + t).hidden = t !== ui.tab;
+ document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.tab === ui.tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+ if (prevTab !== ui.tab) {
+  const top = $('main').getBoundingClientRect().top + scrollY - ($('claude-header').offsetHeight || 0);
+  if (scrollY > top) scrollTo(0, top);
+ }
+}
+addEventListener('hashchange', route);
+
+/* ---------- pixel scene ---------- */
+const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const hexCache = new Map();
+const hex = h => { let c = hexCache.get(h); if (!c) { c = [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)]; hexCache.set(h, c); } return c; };
+function rng(seed){ return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+let sc = null;
+function buildScene(){
+ const cv = $('#scene'); const W0 = cv.clientWidth, H0 = cv.clientHeight; if (!W0 || !H0) return;
+ const P = W0 < 560 ? 3 : 4, W = Math.ceil(W0 / P), H = Math.ceil(H0 / P);
+ const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+ const bg = mk(), fg = mk(), bx = bg.getContext('2d'), fx = fg.getContext('2d');
+ const bi = bx.createImageData(W, H), fi = fx.createImageData(W, H);
+ const put = (img, x, y, col) => { if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 4, c = hex(col); img.data[i] = c[0]; img.data[i+1] = c[1]; img.data[i+2] = c[2]; img.data[i+3] = 255; };
+ const R = rng(7);
+ const hz = Math.round(H * 0.55), lakeB = Math.round(H * 0.72);
+ const SKY = ['#56b9f6','#68c2f9','#7ccbfb','#92d5fd','#a8defe','#bfe8ff','#d6f1ff'];
+ for (let y = 0; y < hz; y++) { const t = y / hz * (SKY.length - 1), i = Math.floor(t), f = t - i;
+  for (let x = 0; x < W; x++) put(bi, x, y, f > BAYER[(y & 3) * 4 + (x & 3)] / 16 ? SKY[Math.min(i + 1, SKY.length - 1)] : SKY[i]); }
+ const sx = Math.round(W * 0.78), sy = Math.round(hz * 0.34), sr = Math.max(5, Math.round(H * 0.085));
+ for (let y = -sr - 3; y <= sr + 3; y++) for (let x = -sr - 3; x <= sr + 3; x++) { const d = Math.hypot(x, y);
+  if (d <= sr) put(bi, sx + x, sy + y, d < sr - 2 ? '#fff6c2' : '#ffe27a');
+  else if (d <= sr + 3 && BAYER[((sy + y) & 3) * 4 + ((sx + x) & 3)] < 5) put(bi, sx + x, sy + y, '#eaf8ff'); }
+ for (let x = 0; x < W; x++) {
+  const h1 = Math.round(6 + 3 * Math.sin(x * 0.045) + 2 * Math.sin(x * 0.11 + 1.3));
+  const h2 = Math.round(3 + 2 * Math.sin(x * 0.07 + 2.1) + 1.5 * Math.sin(x * 0.19));
+  for (let y = hz - h1; y < hz; y++) put(fi, x, y, y === hz - h1 ? '#c4ead9' : '#a6dcc4');
+  for (let y = hz - h2; y < hz; y++) put(fi, x, y, y === hz - h2 ? '#9fd8a8' : '#86cc94');
+ }
+ for (let y = hz; y < lakeB; y++) { const t = (y - hz) / (lakeB - hz);
+  for (let x = 0; x < W; x++) put(fi, x, y, t > BAYER[(y & 3) * 4 + (x & 3)] / 16 ? '#3f9fe0' : '#5ab8ef'); }
+ for (let n = 0; n < W * (lakeB - hz) / 40; n++) { const x = Math.floor(R() * W), y = hz + 1 + Math.floor(R() * (lakeB - hz - 2)), l = 2 + Math.floor(R() * 4);
+  for (let k = 0; k < l; k++) put(fi, x + k, y, '#c8ecff'); }
+ for (let y = hz + 1; y < lakeB - 1; y += 2) { const w = 2 + Math.floor(R() * 4); for (let k = -w; k <= w; k++) put(fi, sx + k, y, '#fff3a8'); }
+ for (let x = 0; x < W; x++) put(fi, x, lakeB, '#e8f3c8');
+ for (let y = lakeB + 1; y < H; y++) for (let x = 0; x < W; x++) {
+  const t = (y - lakeB) / (H - lakeB);
+  put(fi, x, y, t * 0.8 > BAYER[(y & 3) * 4 + (x & 3)] / 16 ? '#4fb848' : '#63c957'); }
+ for (let n = 0; n < W * (H - lakeB) / 14; n++) { const x = Math.floor(R() * W), y = lakeB + 2 + Math.floor(R() * (H - lakeB - 2));
+  put(fi, x, y, '#3a9a38'); put(fi, x, y - 1, R() < 0.5 ? '#3a9a38' : '#8be06c'); }
+ const flower = (x, y, big) => { if (big) { put(fi, x, y - 1, '#ffd83d'); put(fi, x - 1, y, '#ffd83d'); put(fi, x + 1, y, '#ffd83d'); put(fi, x, y + 1, '#ffd83d'); put(fi, x, y, '#f5a623'); put(fi, x, y + 2, '#2f8a35'); } else put(fi, x, y, '#ffe866'); };
+ for (let n = 0; n < W * (H - lakeB) / 90; n++) { const y = lakeB + 3 + Math.floor(R() * (H - lakeB - 5)); flower(Math.floor(R() * W), y, y > lakeB + (H - lakeB) * 0.35); }
+ const stamp = (rows, ox, oy) => rows.forEach((row, y) => { for (let x = 0; x < row.length; x++) if (row[x] !== '.') put(fi, ox + x, oy + y, PAL[row[x]]); });
+ const gy = H - Math.max(4, Math.round((H - lakeB) * 0.25));
+ const bxp = Math.round(W * 0.84), bw = 11;
+ for (let y = -2; y <= 2; y++) for (let x = -bw; x <= bw; x++) if ((x * x) / (bw * bw) + (y * y) / 4 <= 1) put(fi, bxp + x + 2, gy + 3 + y, '#3a9a38');
+ for (let y = -3; y <= 1; y++) for (let x = -bw; x <= bw; x++) { const e = (x * x) / (bw * bw) + (y * y) / 9; if (e <= 1) put(fi, bxp + x, gy + y, e > 0.72 ? '#2a1f3d' : (y >= 0 ? '#e2d4f0' : (((x + y) & 3) === 0 ? (x < 0 ? '#ffd1e8' : '#c9fff0') : '#fffafd'))); }
+ stamp(SPR.bean, bxp - 8, gy - 18);
+ const boxX = Math.round(W * 0.67);
+ for (let x = -1; x < 13; x++) put(fi, boxX + x + 1, gy + 1, '#3a9a38');
+ stamp(SPR.box, boxX, gy - 12);
+ bx.putImageData(bi, 0, 0); fx.putImageData(fi, 0, 0);
+ const clouds = [], CR = rng(3), nC = Math.max(3, Math.round(W / 90));
+ for (let i = 0; i < nC; i++) {
+  const cw = 18 + Math.floor(CR() * 22), ch = 7 + Math.floor(CR() * 5);
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch; const cx = c.getContext('2d'); const im = cx.createImageData(cw, ch);
+  const blobs = [[cw * 0.3, ch * 0.62, ch * 0.42], [cw * 0.55, ch * 0.45, ch * 0.5], [cw * 0.78, ch * 0.65, ch * 0.36]];
+  for (let y = 0; y < ch - 1; y++) for (let x = 0; x < cw; x++) {
+   if (!blobs.some(([px, py, r]) => Math.hypot(x - px, (y - py) * 1.3) <= r)) continue;
+   const i2 = (y * cw + x) * 4, col = hex(y > ch * 0.66 ? '#d4ecff' : '#ffffff');
+   im.data[i2] = col[0]; im.data[i2+1] = col[1]; im.data[i2+2] = col[2]; im.data[i2+3] = 255;
+  }
+  cx.putImageData(im, 0, 0);
+  clouds.push({c, x: CR() * W, y: 2 + Math.floor(CR() * Math.max(1, hz * 0.5)), v: 0.6 + CR() * 1.4});
+ }
+ cv.width = W; cv.height = H;
+ sc = {ctx: cv.getContext('2d'), bg, fg, clouds, W};
+ drawFrame(0);
+}
+function drawFrame(dt){
+ if (!sc) return; const {ctx, bg, fg, clouds, W} = sc;
+ ctx.imageSmoothingEnabled = false; ctx.drawImage(bg, 0, 0);
+ for (const c of clouds) { c.x += c.v * dt; if (c.x > W) c.x = -c.c.width; ctx.drawImage(c.c, Math.round(c.x), c.y); }
+ ctx.drawImage(fg, 0, 0);
+}
+let last = 0;
+function tick(t){
+ requestAnimationFrame(tick);
+ if (document.hidden || calm.matches) { last = 0; return; }
+ if (t - last < 100) return;
+ const dt = last ? Math.min(0.3, (t - last) / 1000) : 0; last = t; drawFrame(dt);
+}
+let roPending = 0;
+const sceneObserver = new ResizeObserver(() => { cancelAnimationFrame(roPending); roPending = requestAnimationFrame(buildScene); });
+
+/* ---------- start ---------- */
+function start(prev){
+ if (prev && typeof prev === 'object') for (const k of Object.keys(ui)) if (typeof prev[k] === 'string') ui[k] = prev[k];
+ $('#logo').innerHTML = svg('box');
+ $('#cf').innerHTML = '<option value="">Все форматы</option>' + Object.entries(FMT).map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+ $('#cs').innerHTML = '<option value="">Все статусы</option>' + ST.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+ $('#as').innerHTML = SECT.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+ filtersFromUi(); route(); renderHud(); renderQuests();
+ sceneObserver.observe($('#scene')); requestAnimationFrame(tick);
+ fetch('data.json').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(d => {
+  S.data = d;
+  const n = d.companies.length, nc = d.companies.reduce((a, c) => a + (c.ct || []).length, 0);
+  $('#clead').textContent = `${n} компаний, агентств и выставок, ${nc} контактов. Проверено ${d.updated} по официальным сайтам; у каждого контакта есть источник, а где сайт не открылся — пометка.`;
+  $('#foot').textContent = `Данные о компаниях — на ${d.updated}. Квесты и статусы писем сохраняются в этой странице.`;
+  syncCompanies(); renderRivals(); renderTactics();
+ }).catch(() => {
+  const msg = 'Список не загрузился — обнови страницу.';
+  $('#clead').textContent = msg; $('#rlist').textContent = msg; $('#steps').textContent = msg;
+ });
+ connect();
+}
+const hot = window.claude && window.claude.hot;
+if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({...ui}));
+if (hot && typeof hot.ready === 'function') hot.ready(start); else start(hot && hot.data ? hot.data : {});
+}
+</script>
+</body>
+</html>
