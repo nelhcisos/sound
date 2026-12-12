@@ -1163,26 +1163,41 @@
 "vs": "Вкусно — и точка",
 "what": "Сеть пиццерий и кофеен Дринкит.",
 "fmt": [
-"job",
-"project"
+"collab",
+"project",
+"job"
 ],
-"role": "Дизайнер упаковки, мерча, спецпроектов.",
-"who": "—",
-"how": "Пресс-центр и контакты на сайте компании.",
+"role": "Концепт коллаборации: пицца или набор + упаковка + коллекционный мерч; дизайнер упаковки и спецпроектов.",
+"who": "Коллаборации с IP: в ноябре 2026 — аниме «Гачиакута»: пицца «Дзинки», лимонад и коллекционный брелок.",
+"how": "Пиши в пресс-службу с готовым концептом (персонаж/серия + упаковка + мерч) и попроси передать в маркетинг. Общий адрес обратной связи — запасной вариант.",
 "ct": [
 {
-"k": "site",
-"v": "https://dodobrands.io/ru/presshub/",
-"l": "Пресс-центр",
+"k": "mail",
+"v": "press@dodobrands.io",
+"l": "Пресс-служба Dodo Brands",
+"src": "https://dodobrands.io/ru/presshub/",
+"chk": "ok"
+},
+{
+"k": "mail",
+"v": "feedback@dodopizza.com",
+"l": "Обратная связь Додо Пиццы",
 "src": "https://dodobrands.io/ru/contacts/",
 "chk": "ok"
 },
 {
 "k": "site",
-"v": "https://dodobrands.io/ru/contacts/",
-"l": "Контакты",
-"src": "https://dodobrands.io/ru/contacts/",
+"v": "https://dodobrands.io/ru/presshub/",
+"l": "Пресс-центр",
+"src": "https://dodobrands.io/ru/presshub/",
 "chk": "ok"
+},
+{
+"k": "site",
+"v": "https://adindex.ru/news/marketing/2026/11/10/351100.phtml",
+"l": "Новость о коллабе с «Гачиакутой»",
+"src": "https://adindex.ru/news/marketing/2026/11/10/351100.phtml",
+"chk": "press"
 }
 ]
 },
