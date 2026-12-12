@@ -159,6 +159,221 @@
 ]
 },
 {
+"id": "mcd-us",
+"n": "McDonald's США",
+"t": 1,
+"s": "food",
+"m": "world",
+"c": "США",
+"vs": "",
+"what": "Штаб-квартира и крупнейший рынок; отсюда запускают глобальные Happy Meal и коллабы для взрослых.",
+"fmt": [
+"project",
+"collab"
+],
+"role": "Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
+"who": "Cactus Plant Flea Market (2022), Kerwin Frost (2023), глобальная Lil McDonald's (tms, Boxer).",
+"how": "Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's).",
+"ct": [
+{
+"k": "mail",
+"v": "press@us.mcd.com",
+"l": "Корпоративная пресс-служба",
+"src": "https://corporate.mcdonalds.com/corpmcd/contact.html",
+"chk": "ok"
+}
+]
+},
+{
+"id": "mcd-uk",
+"n": "McDonald's Великобритания",
+"t": 1,
+"s": "food",
+"m": "world",
+"c": "Великобритания",
+"vs": "",
+"what": "Один из главных рынков Европы, свои Happy Meal-коллекции и книги вместо игрушек.",
+"fmt": [
+"project",
+"collab"
+],
+"role": "Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
+"who": "Местные Happy Meal с британскими IP; Boxer Brand Design (Лондон) — Lil McDonald's.",
+"how": "Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's).",
+"ct": [
+{
+"k": "mail",
+"v": "pressoffice@uk.mcd.com",
+"l": "Пресс-офис, тел. 0203 892 1000",
+"src": "https://www.mcdonalds.com/gb/en-gb/newsroom.html",
+"chk": "press"
+}
+]
+},
+{
+"id": "mcd-de",
+"n": "McDonald's Германия",
+"t": 1,
+"s": "food",
+"m": "world",
+"c": "Германия",
+"vs": "",
+"what": "Крупнейший рынок McDonald's в Европе, свои сезонные Happy Meal.",
+"fmt": [
+"project",
+"collab"
+],
+"role": "Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
+"who": "Локальные Happy Meal-коллекции с лицензиями.",
+"how": "Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's).",
+"ct": [
+{
+"k": "mail",
+"v": "presse@mcdonalds.de",
+"l": "Пресс-служба, тел. 089/78594-519",
+"src": "https://www.mcdonalds.com/de/de-de/GermanyNewsroom/Pressekontakt.html",
+"chk": "ok"
+},
+{
+"k": "mail",
+"v": "service@mcdonalds.de",
+"l": "Сервис для гостей (запасной)",
+"src": "https://www.mcdonalds.com/de/de-de/GermanyNewsroom/Pressekontakt.html",
+"chk": "ok"
+}
+]
+},
+{
+"id": "mcd-fr",
+"n": "McDonald's Франция",
+"t": 1,
+"s": "food",
+"m": "world",
+"c": "Франция",
+"vs": "",
+"what": "Второй по размеру рынок в мире; «Happy Meal» во Франции — «Happy Meal», сильная культура коллекционирования.",
+"fmt": [
+"project",
+"collab"
+],
+"role": "Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
+"who": "Пресс-релизы McDonald's France ведёт PR-агентство Plead.",
+"how": "Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's). Отдельной почты пресс-службы на сайте нет: в релизах указаны сотрудники агентства Plead (адреса 2019–2023, могли устареть).",
+"ct": [
+{
+"k": "site",
+"v": "https://www.plead.fr/",
+"l": "PR-агентство Plead (ведёт прессу McDonald's France)",
+"src": "https://eu-assets.contentstack.com/v3/assets/blt5004e64d3579c43f/bltbed7553ff8dc5f2a/686285cc7ff9d883e0d358ec/CP_Croquez_Le_Monde.pdf",
+"chk": "press"
+}
+]
+},
+{
+"id": "mcd-ca",
+"n": "McDonald's Канада",
+"t": 1,
+"s": "food",
+"m": "world",
+"c": "Канада",
+"vs": "",
+"what": "Двуязычный рынок (англ./франц.), свои Happy Meal и благотворительные кампании.",
+"fmt": [
+"project",
+"collab"
+],
+"role": "Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
+"who": "Локальные Happy Meal; отдел Corporate Relations.",
+"how": "Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's).",
+"ct": [
+{
+"k": "mail",
+"v": "media.relations@ca.mcd.com",
+"l": "Media Relations (пн–пт, 9–17 EST)",
+"src": "https://www.mcdonalds.com/ca/en-ca/newsroom/media-contacts.html",
+"chk": "press"
+}
+]
+},
+{
+"id": "mcd-au",
+"n": "McDonald's Австралия (Macca's)",
+"t": 1,
+"s": "food",
+"m": "world",
+"c": "Австралия",
+"vs": "",
+"what": "Macca's — сильный локальный бренд, McHappy Day, свои Happy Meal.",
+"fmt": [
+"project",
+"collab"
+],
+"role": "Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
+"who": "Прессу ведёт агентство Mango Communications.",
+"how": "Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's). Своей медиа-почты у Macca's нет: релизы направляют в агентство Mango (данные 2023 года).",
+"ct": [
+{
+"k": "site",
+"v": "https://www.thisismango.com.au/",
+"l": "PR-агентство Mango (ведёт прессу Macca's)",
+"src": "https://mcdonalds.com.au/sites/mcdonalds.com.au/files/Maccas%20Cheesy%20range%20is%20back%20by%20popular%20demand_1.pdf",
+"chk": "press"
+}
+]
+},
+{
+"id": "mcd-nz",
+"n": "McDonald's Новая Зеландия",
+"t": 1,
+"s": "food",
+"m": "world",
+"c": "Новая Зеландия",
+"vs": "",
+"what": "Небольшой рынок — проще достучаться до людей, принимающих решения.",
+"fmt": [
+"project",
+"collab"
+],
+"role": "Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
+"who": "Локальные Happy Meal.",
+"how": "Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's).",
+"ct": [
+{
+"k": "mail",
+"v": "Media@nz.mcd.com",
+"l": "Медиа-запросы, тел. (09) 539 4300",
+"src": "https://www.mcdonalds.com/nz/en-nz/news-competitions/news/media.html",
+"chk": "ok"
+}
+]
+},
+{
+"id": "mcd-jp",
+"n": "McDonald's Япония",
+"t": 1,
+"s": "food",
+"m": "world",
+"c": "Япония",
+"vs": "",
+"what": "Самые коллекционные Happy Meal в мире: Sanrio, Pokémon, «おさるのジョージ» и My Melody & Kuromi (декабрь 2026).",
+"fmt": [
+"project",
+"collab"
+],
+"role": "Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
+"who": "Коллаборации с крупнейшими японскими IP (Sanrio, Pokémon, Doraemon).",
+"how": "Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's). Почты нет — только форма для СМИ на сайте; письмо лучше на японском + английский.",
+"ct": [
+{
+"k": "form",
+"v": "https://www.mcdonalds.co.jp/company/news/",
+"l": "Пресс-центр: «取材・お問い合わせフォーム» (форма для СМИ)",
+"src": "https://www2.jpx.co.jp/disc/27020/140120250605582286.pdf",
+"chk": "press"
+}
+]
+},
+{
 "id": "vkusnoitochka",
 "n": "Вкусно — и точка",
 "t": 1,
@@ -1208,7 +1423,7 @@
 "s": "food",
 "m": "world",
 "c": "США",
-"vs": "McDonald's",
+"vs": "",
 "what": "Сезонные стаканы и мерч-коллекции.",
 "fmt": [
 "project",
