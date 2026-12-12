@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Коллаб-квест</title>
-<meta name="claude:search" content="Пиксельное мини-приложение в стиле 32-битных игр: журнал квестов с галочками, база компаний для коллабораций с контактами и статусами писем, разбор конкурентов и тактика выхода на бренды. Похоже на игровой журнал заданий и мини-CRM для дизайнера игрушек и упаковки. Pixel art quest log and outreach tracker.">
+<meta name="claude:search" content="Пиксельное мини-приложение в стиле 32-битных игр: журнал квестов с галочками, доска портфолио с пометками, фото, референсами и ссылками, база компаний для коллабораций с контактами и статусами писем, разбор конкурентов и тактика. Похоже на игровой журнал заданий, мудборд и мини-CRM для дизайнера игрушек и упаковки. Pixel art quest log, moodboard and outreach tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -158,10 +158,68 @@ footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;pa
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;display:flex;gap:10px;align-items:center;padding:8px 10px 8px 16px;max-width:calc(100% - 40px);font-size:16px}
 #toast[hidden]{display:none}
 
+.composer{display:grid;gap:4px;margin-top:8px}
+.composer .row{margin-top:4px}
+.composer textarea.in{min-height:110px}
+.in.wide{width:calc(100% - 8px)}
+.kinds{border:0;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 6px}
+.kind{cursor:pointer}
+.kind input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.kind span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;margin:4px;font:600 16px/1.2 var(--fb);background:#fff;box-shadow:var(--bd)}
+.kind input:checked+span{background:var(--sun);box-shadow:var(--bd),inset -4px -4px 0 0 var(--sun2)}
+.kind input:focus-visible+span{outline:4px dashed var(--sun2);outline-offset:5px}
+.drop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 4px 4px;padding:10px 12px;border:4px dashed var(--pearl3);background:#fff}
+.drop.over{border-color:var(--grass);background:#effbe9}
+.hint{font-size:15px;color:var(--mute)}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%}
+.thumbs:empty{display:none}
+.tile{display:grid;justify-items:center;width:104px}
+.tile.gone .th{opacity:.3}
+.th{display:block;width:88px;height:88px;margin:4px;padding:0;border:0;background:var(--pearl2);box-shadow:var(--bd);overflow:hidden}
+.th img{display:block;width:100%;height:100%;object-fit:cover}
+.btn.mini{font:600 15px/1 var(--fb);min-height:44px;padding:0 10px}
+.tgl{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-right:8px;cursor:pointer;font-weight:600}
+.tgl input{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin:4px;background:#fff;box-shadow:var(--bd),inset 3px 3px 0 0 var(--pearl2);cursor:pointer;flex:none}
+.tgl input:checked{background:var(--grass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6' shape-rendering='crispEdges'%3E%3Cpath d='M7 0h2v1H7zM6 1h2v1H6zM0 2h2v1H0zM5 2h2v1H5zM1 3h2v1H1zM4 3h2v1H4zM2 4h4v1H2zM3 5h2v1H3z' fill='%23fffafd'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:var(--bd),inset -3px -3px 0 0 var(--grass2)}
+.tgl input:focus-visible{outline:4px dashed var(--sun2);outline-offset:5px}
+.prog{font-size:16px;color:var(--mute)}
+.pbar .chips{margin-top:0}
+.pbar .chips+.chips{margin-top:4px}
+.pbar .row{margin-top:6px}
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.pcard h3{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.cover{display:block;width:100%;padding:0;border:0;cursor:zoom-in;background:var(--pearl2);box-shadow:inset 0 0 0 3px var(--pearl3)}
+.cover img{display:block;width:100%;max-height:340px;object-fit:contain}
+.minis{display:flex;flex-wrap:wrap;gap:2px 6px}
+.minis .th{width:60px;height:60px;cursor:zoom-in}
+.th.more{display:grid;place-items:center;font:13px/1 var(--fp);background:none;box-shadow:none}
+.noimg img{display:none}
+.noimg::after{content:"фото недоступно";display:grid;place-items:center;min-height:84px;padding:4px;font-size:14px;color:var(--mute)}
+.pdate{font-size:14px;color:var(--mute);margin-left:auto}
+.tag.wait{background:var(--sun);box-shadow:inset 0 0 0 2px var(--sun2)}
+.tag.okb{background:#c9f5c1;box-shadow:inset 0 0 0 2px #8fd98a}
+.ptext{white-space:pre-wrap;overflow-wrap:anywhere}
+.plink{overflow-wrap:anywhere;font-weight:600}
+.ai{background:#e9fbf5;box-shadow:inset 4px 0 0 0 var(--grass);padding:10px 12px}
+.aih{font:13px/1.4 var(--fp);margin-bottom:6px}
+.ait{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.pact{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding-top:6px;border-top:4px solid var(--pearl3)}
+.pact .sp{flex:1}
+.qbtn{font:600 16px/1 var(--fb)}
+.qbtn[aria-pressed=true]{background:var(--sun);box-shadow:var(--bd),inset -4px -4px 0 0 var(--sun2)}
+.pedit{display:grid;gap:4px}
+.pedit .row{margin-top:0}
+#lb{border:0;padding:14px;max-width:min(96vw,1100px);max-height:94vh;background:var(--pearl);color:var(--ink);box-shadow:var(--bd),8px 8px 0 0 var(--shade)}
+#lb::backdrop{background:rgba(42,31,61,.7)}
+#lbimg{display:block;max-width:100%;max-height:calc(94vh - 120px);margin:0 auto;object-fit:contain;background:var(--pearl2)}
+.lbbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin-top:10px}
+#lbcap{font:13px/1.3 var(--fp);min-width:6em;text-align:center}
+
 @media (max-width:640px){
  claude-header{flex-wrap:nowrap;gap:4px;padding:6px 8px}
  .logo span{display:none}
- .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:40px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+ .composer .row .in{flex:1 1 100%}
  .tabs::-webkit-scrollbar{display:none}
  .tabs a{flex:none;padding:10px 8px;margin:4px 3px;white-space:nowrap}
  .filters{display:grid;grid-template-columns:1fr 1fr;gap:4px}
@@ -187,6 +245,7 @@ footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;pa
   <a href="#companies" data-tab="companies">Компании</a>
   <a href="#rivals" data-tab="rivals">Соперники</a>
   <a href="#tactics" data-tab="tactics">Тактика</a>
+  <a href="#portfolio" data-tab="portfolio">Портфолио</a>
  </nav>
 </claude-header>
 
@@ -194,7 +253,7 @@ footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;pa
  <canvas id="scene" aria-hidden="true"></canvas>
  <div class="hud box">
   <h1>Коллаб-квест</h1>
-  <p class="sub">Квесты, компании с контактами, соперники и тактика — в одном журнале.</p>
+  <p class="sub">Квесты, портфолио, компании с контактами, соперники и тактика — в одном журнале.</p>
   <div class="xp" id="xp" role="img" aria-label="Прогресс квестов"></div>
   <p class="stats" id="stats">Загружаю квесты…</p>
  </div>
@@ -268,10 +327,55 @@ footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;pa
   </div>
   <div class="grid two" id="pitches"></div>
  </section>
+ <section class="view" id="v-portfolio" aria-labelledby="h-p" hidden>
+  <div class="panel box">
+   <h2 id="h-p">Портфолио</h2>
+   <p class="lead">Пометки, свои фото, референсы и ссылки к кейсам. Отметь «На разбор Claude» и напиши в чате «разбери портфолио» — я посмотрю всё отмеченное и запишу разбор прямо в карточку.</p>
+   <form id="pform" class="composer" autocomplete="off" novalidate>
+    <fieldset class="kinds"><legend class="sr">Тип карточки</legend>
+     <label class="kind"><input type="radio" name="pk" value="note" checked><span>Пометка</span></label>
+     <label class="kind"><input type="radio" name="pk" value="photo"><span>Моё фото</span></label>
+     <label class="kind"><input type="radio" name="pk" value="ref"><span>Референс</span></label>
+     <label class="kind"><input type="radio" name="pk" value="link"><span>Ссылка</span></label>
+    </fieldset>
+    <div class="row">
+     <label class="sr" for="pp">Проект</label><input class="in" id="pp" list="projects" maxlength="60" placeholder="Проект: Happy Meal, Pop Mart…">
+     <label class="sr" for="pt">Заголовок</label><input class="in grow" id="pt" maxlength="120" placeholder="Заголовок (необязательно)">
+    </div>
+    <datalist id="projects"></datalist>
+    <label class="sr" for="px">Пометка</label>
+    <textarea class="in" id="px" maxlength="4000" placeholder="Что это, что нравится, что взять в кейс, вопрос ко мне…"></textarea>
+    <label class="sr" for="pu">Ссылка</label>
+    <input class="in wide" id="pu" type="text" inputmode="url" maxlength="500" placeholder="Ссылка: https://…">
+    <div class="drop" id="pdrop">
+     <button class="btn" type="button" id="ppick" hidden>Добавить фото</button>
+     <input type="file" id="pfile" accept="image/*" multiple hidden>
+     <span class="hint" id="phint">Подключаю загрузку фото…</span>
+     <div class="thumbs" id="pthumbs"></div>
+    </div>
+    <div class="row">
+     <label class="tgl"><input type="checkbox" id="pq" checked><span>На разбор Claude</span></label>
+     <button class="btn sun" type="submit" id="psave">Сохранить</button>
+     <span class="prog" id="pprog" role="status" aria-live="polite"></span>
+    </div>
+   </form>
+   <p class="note" id="pnote"></p>
+  </div>
+  <div class="panel box pbar">
+   <div class="chips" id="pproj" role="group" aria-label="Проект"></div>
+   <div class="chips" id="pkind" role="group" aria-label="Тип"></div>
+   <div class="row"><button class="chip" type="button" id="pwait" aria-pressed="false">Ждут разбора · 0</button><span class="count" id="pcount"></span></div>
+  </div>
+  <div class="grid pgrid" id="plist"></div>
+ </section>
 </main>
 
 <footer><p id="foot">Контакты проверены по официальным сайтам. Квесты и статусы сохраняются в этой странице.</p></footer>
 <div id="toast" class="box" role="status" aria-live="polite" hidden></div>
+<dialog id="lb" aria-label="Просмотр фото">
+ <img id="lbimg" alt="">
+ <div class="lbbar"><button class="btn" type="button" id="lbprev">Назад</button><span id="lbcap"></span><button class="btn" type="button" id="lbnext">Дальше</button><button class="btn sun" type="button" id="lbclose">Закрыть</button></div>
+</dialog>
 
 <script>
 {
@@ -293,7 +397,7 @@ const KIND = {mail:'Почта', site:'Сайт', form:'Форма', jobs:'Ва�
 const CHK = {ok:'проверено на сайте', press:'из СМИ или релиза', call:'из анонса', nc:'сайт не открылся — проверь'};
 const ROUTE = [['ip','Своя IP и персонаж'],['call','Конкурс и open call'],['agency','Через агентство'],['license','Лицензия IP-владельца'],['star','Коллаб звезды или бренда'],['job','Штат компании']];
 const ROUTEN = Object.fromEntries(ROUTE);
-const TABS = ['quests','companies','rivals','tactics'];
+const TABS = ['quests','companies','rivals','tactics','portfolio'];
 
 const PAL = {k:'#2a1f3d',w:'#fffafd',s:'#e2d4f0',y:'#ffd83d',o:'#f5a623',g:'#4fb848',G:'#2f8a35',p:'#ff86b8',c:'#7ff0d2',r:'#ff6b5e',b:'#5fc1ff'};
 const SPR = {
@@ -312,8 +416,8 @@ function svg(name){
  return `<svg class="spr" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${o}</svg>`;
 }
 
-const S = {data:null, db:null, quests:new Map(), status:new Map(), mine:new Map(),
- ready:{quests:false, status:false, mine:false}, loaded:{quests:false, status:false, mine:false}, ro:false, live:false};
+const S = {data:null, db:null, assets:null, quests:new Map(), status:new Map(), mine:new Map(), pf:new Map(),
+ ready:{quests:false, status:false, mine:false, pf:false}, loaded:{quests:false, status:false, mine:false, pf:false}, ro:false, live:false};
 const ui = {tab:'quests', q:'', m:'', f:'', st:'', sec:'', route:''};
 
 /* ---------- small helpers ---------- */
@@ -331,7 +435,8 @@ async function copy(text){
 }
 const fmtDate = ms => Number.isFinite(+ms) && +ms > 0 ? new Date(+ms).toLocaleDateString('ru-RU', {day:'numeric', month:'short'}) : '';
 function setNote(id, text){ const n = $('#' + id); if (n) n.textContent = text; }
-const noteFor = name => name === 'quests' ? 'qnote' : 'cnote';
+const noteFor = name => name === 'quests' ? 'qnote' : name === 'pf' ? 'pnote' : 'cnote';
+const RENDER = {quests:() => renderQuests(), status:() => syncCompanies(), mine:() => syncCompanies(), pf:() => { renderPf(); renderUploadUi(); }};
 
 /* ---------- storage ---------- */
 const chains = new Map();
@@ -361,7 +466,7 @@ function listen(name, tries = 0){
   const m = new Map(); for (const d of snap.docs) { const v = d.data(); if (v) m.set(d.id, v); }
   S[name] = m;
   if (m.size) S.ready[name] = true;
-  if (name === 'quests') renderQuests(); else syncCompanies();
+  RENDER[name]();
   renderHud();
  }, err => {
   clearTimeout(timer);
@@ -369,21 +474,22 @@ function listen(name, tries = 0){
   if (!HARD.includes(code) && tries < 2) { setTimeout(() => listen(name, tries + 1), 2500 + Math.random() * 2500); return; }
   S.ready[name] = true;
   setNote(nid, 'Данные сейчас недоступны — изменения не сохранятся.');
-  if (name === 'quests') renderQuests(); else syncCompanies();
+  RENDER[name]();
   renderHud();
  });
 }
 function connect(){
  const cl = window.claude;
- const off = msg => { S.live = false; for (const k in S.ready) S.ready[k] = true; setNote('qnote', msg); renderQuests(); renderHud(); };
+ const off = msg => { S.live = false; for (const k in S.ready) S.ready[k] = true; setNote('qnote', msg); renderQuests(); renderHud(); renderPf(); renderUploadUi(); };
  if (!cl || typeof cl.use !== 'function') { off('Галочки и статусы сохраняются, когда страница открыта на claude.ai.'); return; }
  const slow = setTimeout(() => { if (!S.db) setNote('qnote', 'Хранилище пока не ответило — страница подождёт.'); }, 10000);
  Promise.resolve(cl.use('db')).then(d => {
   clearTimeout(slow);
   if (!d) { off('Галочки и статусы сейчас не сохраняются — открой страницу на claude.ai, войдя в аккаунт.'); return; }
   S.db = d; S.live = true; setNote('qnote', '');
-  listen('quests'); listen('status'); listen('mine');
+  listen('quests'); listen('status'); listen('mine'); listen('pf');
  }, () => { clearTimeout(slow); off('Хранилище не подключилось — обнови страницу позже.'); });
+ Promise.resolve(cl.use('assets')).then(a => { S.assets = a || null; assetsAsked = true; renderUploadUi(); if (S.pf.size) { for (const el of pfCache.values()) el.sig = ''; renderPf(); } }, () => { assetsAsked = true; renderUploadUi(); });
 }
 
 /* ---------- HUD ---------- */
@@ -703,6 +809,353 @@ $('#pitches').addEventListener('click', e => {
  const p = S.data.pitches.find(x => x.id === b.dataset.copyPitch); if (p) copy(p.b);
 });
 
+/* ---------- portfolio ---------- */
+const PK = {note:'Пометка', photo:'Моё фото', ref:'Референс', link:'Ссылка'};
+const PROJ0 = ['Happy Meal', 'Pop Mart', 'Общее'];
+const IMG_OK = ['image/png','image/jpeg','image/webp','image/gif'];
+const MAX_IMG = 12;
+const pui = {p:'', k:'', wait:false};
+const pfCache = new Map();
+let pfEditing = '', pfBusy = false, kindTouched = false, assetsAsked = false;
+let pending = [], editAdd = [], editDrop = new Set();
+const validId = v => typeof v === 'string' && /^[A-Za-z0-9_-]{6,80}$/.test(v);
+const blobUrl = id => '/_blob/' + encodeURIComponent(id);
+const imgsOf = d => Array.isArray(d.img) ? d.img.filter(validId).slice(0, 40) : [];
+const projOf = d => String(d.p ?? '').trim() || 'Общее';
+const kindOf = d => PK[d.k] ? d.k : 'note';
+const waiting = d => !!d.q && (!d.a || (Number(d.e) || 0) > (Number(d.at) || 0));
+const normUrl = v => { v = String(v || '').trim(); if (!v) return ''; if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return v; if (/^[^\s/]+\.[a-z]{2,}(\/|$)/i.test(v)) return 'https://' + v; return v; };
+const shortUrl = u => { const s = String(u).replace(/^https:\/\/(www\.)?/i, '').replace(/\/$/, ''); return s.length > 60 ? s.slice(0, 58) + '…' : s; };
+const pkVal = () => ($('#pform').querySelector('input[name="pk"]:checked') || {}).value || 'note';
+const setKind = k => { const r = $('#pform').querySelector(`input[name="pk"][value="${k}"]`); if (r) r.checked = true; };
+function projects(){
+ const set = new Set(PROJ0);
+ for (const d of S.pf.values()) set.add(projOf(d));
+ return [...set];
+}
+
+/* images: shrink big ones before upload, keep small ones as they are */
+async function bitmap(file){
+ try { return await createImageBitmap(file, {imageOrientation:'from-image'}); }
+ catch (e) { return await createImageBitmap(file); }
+}
+async function prepImage(file){
+ const type = IMG_OK.includes(file.type) ? file.type : '';
+ if (type === 'image/gif' && file.size <= 8e6) return {blob:file, type};
+ let bmp;
+ try { bmp = await bitmap(file); }
+ catch (e) { if (type) return {blob:file, type}; throw {code:'decode'}; }
+ const big = Math.max(bmp.width, bmp.height);
+ if (type && big <= 2400 && file.size <= 4e6) { if (bmp.close) bmp.close(); return {blob:file, type}; }
+ const sc = Math.min(1, 2400 / big), w = Math.max(1, Math.round(bmp.width * sc)), h = Math.max(1, Math.round(bmp.height * sc));
+ const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+ const cx = cv.getContext('2d');
+ const alpha = type === 'image/png' || type === 'image/webp' || type === 'image/gif';
+ if (!alpha) { cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, w, h); }
+ cx.drawImage(bmp, 0, 0, w, h); if (bmp.close) bmp.close();
+ const want = alpha ? 'image/webp' : 'image/jpeg';
+ const blob = await new Promise(r => cv.toBlob(r, want, 0.88));
+ if (!blob) throw {code:'decode'};
+ return {blob, type: IMG_OK.includes(blob.type) ? blob.type : want};
+}
+async function uploadImage(file){
+ const {blob, type} = await prepImage(file);
+ for (let n = 0; ; n++) {
+  try { const r = await S.assets.upload(blob, {type}); return r.id; }
+  catch (e) { if (e && e.code === 'store_unavailable' && n === 0) { await wait(800 + Math.random() * 700); continue; } throw e; }
+ }
+}
+function uploadError(e, i){
+ const c = e && e.code, at = i != null ? `Фото ${i + 1}: ` : '';
+ if (c === 'too_large') return at + 'больше 32 МБ — уменьши и попробуй снова';
+ if (c === 'unsupported_type') return at + String(e.message || 'такой формат не поддерживается');
+ if (c === 'decode') return at + 'не получилось прочитать — сохрани как JPG или PNG';
+ if (c === 'quota_or_state') return 'Место для фото закончилось — удали старые карточки с фото';
+ if (c === 'rate_limited') return 'Слишком много загрузок подряд — подожди минуту';
+ if (c === 'upstream_auth') return 'Обнови страницу или войди заново';
+ if (c === 'not_granted' || c === 'capability_disabled' || c === 'capability_removed') return 'Загрузка фото сейчас недоступна';
+ return at + 'не загрузилось — попробуй ещё раз';
+}
+const dropAssets = ids => { if (S.assets) ids.forEach(a => S.assets.delete(a).catch(() => {})); };
+async function uploadAll(files, progId){
+ const ids = [];
+ for (let i = 0; i < files.length; i++) {
+  setNote(progId, `Загружаю фото ${i + 1} из ${files.length}…`);
+  try { ids.push(await uploadImage(files[i].file)); }
+  catch (e) { dropAssets(ids); setNote(progId, ''); throw uploadError(e, files.length > 1 ? i : null); }
+ }
+ return ids;
+}
+function renderUploadUi(){
+ const can = !!S.assets;
+ $('#ppick').hidden = !can;
+ $('#phint').textContent = can ? 'или перетащи сюда, или вставь из буфера (Ctrl+V). Большие фото уменьшаются до 2400 px — для разбора этого хватает.'
+  : (!S.live && S.ready.pf ? 'Фото загружаются, когда страница открыта на claude.ai.' : assetsAsked ? 'Загружать фото может только владелец страницы.' : 'Подключаю загрузку фото…');
+}
+
+/* composer */
+function tileHtml(x, attrs){
+ return `<span class="tile"><span class="th"><img src="${esc(x.url)}" alt="${esc(x.file.name || 'фото')}"></span><button class="btn mini" type="button" ${attrs} aria-label="Убрать ${esc(x.file.name || 'фото')}">Убрать</button></span>`;
+}
+function renderPending(){ $('#pthumbs').innerHTML = pending.map((x, i) => tileHtml(x, `data-prm="${i}"`)).join(''); }
+function addPending(files){
+ if (!S.assets) { toast('Загрузка фото сейчас недоступна'); return; }
+ const list = [...files].filter(f => f && (/^image\//.test(f.type) || /\.(png|jpe?g|webp|gif|heic|heif)$/i.test(f.name || '')));
+ if (!list.length) { toast('Можно добавить только картинки'); return; }
+ for (const f of list) {
+  if (pending.length >= MAX_IMG) { toast(`В одну карточку — не больше ${MAX_IMG} фото`); break; }
+  pending.push({file:f, url:URL.createObjectURL(f)});
+ }
+ if (!kindTouched && pkVal() === 'note') setKind('photo');
+ renderPending();
+}
+$('#pform').addEventListener('change', e => { if (e.target.name === 'pk') kindTouched = true; });
+$('#pu').addEventListener('input', e => { if (!kindTouched && pkVal() === 'note' && e.target.value.trim()) setKind('link'); });
+$('#pfile').addEventListener('change', e => { addPending(e.target.files); e.target.value = ''; });
+$('#pform').addEventListener('click', e => {
+ if (e.target.closest('#ppick')) { $('#pfile').click(); return; }
+ const rm = e.target.closest('[data-prm]'); if (!rm) return;
+ const x = pending[Number(rm.dataset.prm)]; if (!x) return;
+ URL.revokeObjectURL(x.url); pending.splice(pending.indexOf(x), 1); renderPending();
+});
+$('#pform').addEventListener('paste', e => {
+ const files = [...((e.clipboardData && e.clipboardData.files) || [])].filter(f => /^image\//.test(f.type));
+ if (files.length) { e.preventDefault(); addPending(files); }
+});
+let dragDepth = 0;
+const hasFiles = e => !!e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+addEventListener('dragenter', e => { if (!hasFiles(e)) return; dragDepth++; if (ui.tab === 'portfolio' && S.assets) $('#pdrop').classList.add('over'); });
+addEventListener('dragleave', e => { if (!hasFiles(e)) return; dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) $('#pdrop').classList.remove('over'); });
+addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+addEventListener('drop', e => {
+ if (!hasFiles(e)) return;
+ e.preventDefault(); dragDepth = 0; $('#pdrop').classList.remove('over');
+ if (ui.tab !== 'portfolio') return;
+ if (pfEditing && e.target.closest && e.target.closest('.pedit')) addEditFiles(e.dataTransfer.files); else addPending(e.dataTransfer.files);
+});
+$('#pform').addEventListener('submit', async e => {
+ e.preventDefault();
+ if (pfBusy) return;
+ const k = pkVal(), p = $('#pp').value.trim() || 'Общее', t = $('#pt').value.trim(), x = $('#px').value.trim(), u = normUrl($('#pu').value), q = $('#pq').checked;
+ if (!t && !x && !u && !pending.length) { toast('Добавь текст, ссылку или фото'); $('#px').focus(); return; }
+ if (!S.db) { toast('Сохранение работает, когда страница открыта на claude.ai'); return; }
+ if (pending.length && !S.assets) { toast('Загрузка фото сейчас недоступна'); return; }
+ pfBusy = true; $('#psave').disabled = true;
+ let ids = [];
+ try { ids = await uploadAll(pending, 'pprog'); }
+ catch (msg) { toast(String(msg)); pfBusy = false; $('#psave').disabled = false; return; }
+ setNote('pprog', 'Сохраняю…');
+ const id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+ const ok = await save('pf/' + id, r => asSet(r.set({k, p, t, x, u, img:ids, q, a:'', at:0, c:Date.now(), e:0})));
+ pfBusy = false; $('#psave').disabled = false; setNote('pprog', '');
+ if (!ok) { dropAssets(ids); return; }
+ try { localStorage.setItem('cq.proj', p); } catch (_) {}
+ pending.forEach(x => URL.revokeObjectURL(x.url)); pending = []; renderPending();
+ $('#pt').value = ''; $('#px').value = ''; $('#pu').value = '';
+ if (!kindTouched) setKind('note');
+ toast(q ? 'Сохранено — ждёт разбора' : 'Сохранено');
+});
+
+/* cards */
+function pfCard(id, d){
+ const imgs = imgsOf(d), k = kindOf(d), title = String(d.t ?? '').trim(), eid = esc(id);
+ const alt = esc(title || PK[k]);
+ const cover = imgs.length ? `<button class="cover" type="button" data-lb="${eid}" data-i="0" aria-label="Открыть фото 1 из ${imgs.length}"><img src="${blobUrl(imgs[0])}" alt="${alt}" loading="lazy"></button>` : '';
+ const minis = imgs.length > 1 ? `<div class="minis">${imgs.slice(1, 7).map((a, i) => `<button class="th" type="button" data-lb="${eid}" data-i="${i + 1}" aria-label="Открыть фото ${i + 2} из ${imgs.length}"><img src="${blobUrl(a)}" alt="" loading="lazy"></button>`).join('')}${imgs.length > 7 ? `<button class="th more" type="button" data-lb="${eid}" data-i="7" aria-label="Открыть остальные фото">+${imgs.length - 7}</button>` : ''}</div>` : '';
+ const url = String(d.u ?? '').trim();
+ const link = url ? `<p class="plink">${https(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(shortUrl(url))}</a>` : esc(url)}</p>` : '';
+ const hasA = !!String(d.a ?? '').trim();
+ const badge = d.q ? (waiting(d) ? `<span class="tag wait">${hasA ? 'изменено после разбора' : 'ждёт разбора'}</span>` : '<span class="tag okb">разобрано</span>') : (hasA ? '<span class="tag okb">разобрано</span>' : '');
+ const ai = hasA ? `<div class="ai"><p class="aih">Разбор Claude${d.at ? ' · ' + esc(fmtDate(d.at)) : ''}</p><p class="ait">${esc(d.a)}</p></div>` : '';
+ return `${cover}${minis}<div class="ch"><span class="tag">${PK[k]}</span><span class="tag">${esc(projOf(d))}</span>${badge}<span class="pdate">${esc(fmtDate(d.c))}</span></div>
+  ${title ? `<h3>${esc(title)}</h3>` : ''}${d.x ? `<p class="ptext">${esc(d.x)}</p>` : ''}${link}${ai}
+  <div class="pact"><button class="btn qbtn" type="button" data-pa="q" aria-pressed="${d.q ? 'true' : 'false'}">На разбор</button><span class="sp"></span>
+  <button class="btn ic" type="button" data-pa="edit" aria-label="Изменить${title ? ': ' + esc(title) : ''}">${svg('pen')}</button><button class="btn ic" type="button" data-pa="del" aria-label="Удалить${title ? ': ' + esc(title) : ''}">${svg('del')}</button></div>`;
+}
+function syncChips(box, items, attr){
+ const byKey = new Map([...box.querySelectorAll(`[data-${attr}]`)].map(b => [b.getAttribute('data-' + attr), b]));
+ placeChildren(box, items.map(it => {
+  let b = byKey.get(it.key);
+  if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-' + attr, it.key); }
+  const txt = it.label + (it.n != null ? ' · ' + it.n : '');
+  if (b.textContent !== txt) b.textContent = txt;
+  b.setAttribute('aria-pressed', String(!!it.on));
+  return b;
+ }));
+}
+function renderPfBar(){
+ const all = [...S.pf.values()], projs = projects();
+ syncChips($('#pproj'), [{key:'', label:'Все проекты', on:!pui.p}].concat(projs.map(p => ({key:p, label:p, n:all.filter(d => projOf(d) === p).length, on:pui.p === p}))), 'pfp');
+ syncChips($('#pkind'), [{key:'', label:'Все типы', on:!pui.k}].concat(Object.entries(PK).map(([k, l]) => ({key:k, label:l, n:all.filter(d => kindOf(d) === k).length, on:pui.k === k}))), 'pfk');
+ const w = $('#pwait'), txt = `Ждут разбора · ${all.filter(waiting).length}`;
+ if (w.textContent !== txt) w.textContent = txt;
+ w.setAttribute('aria-pressed', String(pui.wait));
+ $('#projects').innerHTML = projs.map(p => `<option value="${esc(p)}"></option>`).join('');
+}
+function focusKey(el){
+ if (el.dataset && el.dataset.pa) return `[data-pa="${el.dataset.pa}"]`;
+ if (el.dataset && el.dataset.lb != null) return `[data-lb][data-i="${el.dataset.i}"]`;
+ return null;
+}
+function renderPf(){
+ renderPfBar();
+ const list = $('#plist');
+ const items = [...S.pf.entries()].sort((a, b) => (Number(b[1].c) || 0) - (Number(a[1].c) || 0));
+ const ae = document.activeElement, seen = new Set();
+ for (const [id, d] of items) {
+  seen.add(id);
+  const sig = JSON.stringify(d), el = pfCache.get(id);
+  if (el && el.sig === sig) continue;
+  if (id === pfEditing) continue;
+  const node = el ? el.node : document.createElement('article');
+  const back = el && node.contains(ae) ? focusKey(ae) : null;
+  node.className = 'card box pcard'; node.dataset.id = id;
+  node.innerHTML = pfCard(id, d);
+  pfCache.set(id, {node, sig});
+  if (back) { const t = node.querySelector(back); if (t) t.focus(); }
+ }
+ for (const [id, el] of pfCache) if (!seen.has(id)) { el.node.remove(); pfCache.delete(id); if (pfEditing === id) pfEditing = ''; }
+ const shown = items.filter(([, d]) => (!pui.p || projOf(d) === pui.p) && (!pui.k || kindOf(d) === pui.k) && (!pui.wait || waiting(d)));
+ if (!items.length) list.innerHTML = !S.ready.pf ? '<p class="loading">Загружаю карточки…</p>'
+  : `<div class="empty"><i>${svg('box')}</i><p>${S.live ? 'Здесь пока пусто. Добавь первую пометку, фото, референс или ссылку — и отметь «На разбор Claude», если нужен мой разбор.' : 'Карточки появятся, когда страница откроется на claude.ai.'}</p></div>`;
+ else if (!shown.length) list.innerHTML = '<p class="empty">Под эти фильтры ничего нет.</p>';
+ else placeChildren(list, shown.map(([id]) => pfCache.get(id).node));
+ $('#pcount').textContent = !items.length ? '' : shown.length === items.length ? `Карточек: ${items.length}` : `Показано ${shown.length} из ${items.length}`;
+}
+$('#pproj').addEventListener('click', e => { const b = e.target.closest('[data-pfp]'); if (!b) return; pui.p = b.getAttribute('data-pfp'); renderPf(); });
+$('#pkind').addEventListener('click', e => { const b = e.target.closest('[data-pfk]'); if (!b) return; pui.k = b.getAttribute('data-pfk'); renderPf(); });
+$('#pwait').addEventListener('click', () => { pui.wait = !pui.wait; renderPf(); });
+
+function toggleQ(id, d){
+ const q = !d.q, merged = {...d, q}, el = pfCache.get(id);
+ if (el) { el.node.innerHTML = pfCard(id, merged); el.sig = JSON.stringify(merged); const t = el.node.querySelector('[data-pa="q"]'); if (t) t.focus(); }
+ save('pf/' + id, r => r.update({q})).then(ok => { if (!ok && el) { el.sig = ''; renderPf(); } });
+}
+function removePf(id){
+ const d = S.pf.get(id); if (!d) return;
+ const keep = {...d}, imgs = imgsOf(d);
+ save('pf/' + id, r => r.delete()).then(ok => {
+  if (!ok) return;
+  let undone = false;
+  toast('Карточка удалена', () => { undone = true; save('pf/' + id, r => asSet(r.set(keep))); });
+  if (imgs.length) setTimeout(() => { if (!undone) dropAssets(imgs); }, 8000);
+ });
+}
+function pfEditHtml(id, d){
+ const imgs = imgsOf(d);
+ return `<form class="pedit" data-id="${esc(id)}" novalidate>
+  <div class="row"><label class="sr" for="pek">Тип</label><select class="in" id="pek">${Object.entries(PK).map(([k, l]) => `<option value="${k}"${k === kindOf(d) ? ' selected' : ''}>${l}</option>`).join('')}</select>
+  <label class="sr" for="pep">Проект</label><input class="in grow" id="pep" list="projects" maxlength="60" value="${esc(projOf(d))}"></div>
+  <label class="sr" for="pet">Заголовок</label><input class="in" id="pet" maxlength="120" value="${esc(d.t || '')}" placeholder="Заголовок">
+  <label class="sr" for="pex">Пометка</label><textarea class="in" id="pex" maxlength="4000" placeholder="Пометка">${esc(d.x || '')}</textarea>
+  <label class="sr" for="peu">Ссылка</label><input class="in" id="peu" inputmode="url" maxlength="500" value="${esc(d.u || '')}" placeholder="Ссылка: https://…">
+  ${imgs.length ? `<div class="thumbs">${imgs.map(a => `<span class="tile"><span class="th"><img src="${blobUrl(a)}" alt=""></span><button class="btn mini" type="button" data-pa="dropimg" data-a="${esc(a)}">Удалить</button></span>`).join('')}</div>` : ''}
+  ${S.assets ? `<p><button class="btn" type="button" data-pa="addimg">Добавить фото</button><input type="file" id="pefile" accept="image/*" multiple hidden></p><div class="thumbs" id="peadd"></div>` : ''}
+  <label class="tgl"><input type="checkbox" id="peq"${d.q ? ' checked' : ''}><span>На разбор Claude</span></label>
+  <div class="row"><button class="btn sun" type="submit">Сохранить</button><button class="btn" type="button" data-pa="cancel">Отмена</button><span class="prog" id="peprog" role="status" aria-live="polite"></span></div>
+ </form>`;
+}
+function renderEditAdd(){ const box = $('#peadd'); if (box) box.innerHTML = editAdd.map((x, i) => tileHtml(x, `data-pa="rmadd" data-i="${i}"`)).join(''); }
+function addEditFiles(files){
+ const d = S.pf.get(pfEditing); if (!d || !S.assets) return;
+ const have = imgsOf(d).filter(a => !editDrop.has(a)).length;
+ for (const f of [...files].filter(f => /^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name || ''))) {
+  if (have + editAdd.length >= MAX_IMG) { toast(`В одну карточку — не больше ${MAX_IMG} фото`); break; }
+  editAdd.push({file:f, url:URL.createObjectURL(f)});
+ }
+ renderEditAdd();
+}
+function startPfEdit(id){
+ if (pfEditing && pfEditing !== id) stopPfEdit(pfEditing, false);
+ const el = pfCache.get(id), d = S.pf.get(id); if (!el || !d) return;
+ pfEditing = id; editAdd = []; editDrop = new Set();
+ el.node.classList.add('editing');
+ el.node.innerHTML = pfEditHtml(id, d);
+ $('#pex').focus();
+}
+function stopPfEdit(id, refocus, shown){
+ editAdd.forEach(x => URL.revokeObjectURL(x.url));
+ pfEditing = ''; editAdd = []; editDrop = new Set();
+ const el = pfCache.get(id), d = shown || S.pf.get(id);
+ if (el) {
+  el.node.classList.remove('editing');
+  if (d) { el.node.innerHTML = pfCard(id, d); el.sig = JSON.stringify(d); }
+  if (refocus) { const b = el.node.querySelector('[data-pa="edit"]'); if (b) b.focus(); }
+ }
+ renderPf();
+}
+$('#plist').addEventListener('click', e => {
+ const lb = e.target.closest('[data-lb]'); if (lb) { openLb(lb.dataset.lb, Number(lb.dataset.i) || 0); return; }
+ const b = e.target.closest('[data-pa]'); if (!b) return;
+ const card = b.closest('.pcard'), id = card && card.dataset.id, d = id && S.pf.get(id); if (!d) return;
+ const a = b.dataset.pa;
+ if (a === 'q') toggleQ(id, d);
+ else if (a === 'edit') startPfEdit(id);
+ else if (a === 'del') removePf(id);
+ else if (a === 'cancel') stopPfEdit(id, true);
+ else if (a === 'addimg') { const f = $('#pefile'); if (f) f.click(); }
+ else if (a === 'rmadd') { const x = editAdd[Number(b.dataset.i)]; if (x) { URL.revokeObjectURL(x.url); editAdd.splice(editAdd.indexOf(x), 1); renderEditAdd(); } }
+ else if (a === 'dropimg') {
+  const k = b.dataset.a, on = !editDrop.has(k);
+  if (on) editDrop.add(k); else editDrop.delete(k);
+  b.textContent = on ? 'Оставить' : 'Удалить';
+  b.closest('.tile').classList.toggle('gone', on);
+ }
+});
+$('#plist').addEventListener('change', e => { if (e.target.id === 'pefile') { addEditFiles(e.target.files); e.target.value = ''; } });
+$('#plist').addEventListener('keydown', e => { if (e.key === 'Escape' && pfEditing) { e.preventDefault(); stopPfEdit(pfEditing, true); } });
+$('#plist').addEventListener('submit', async e => {
+ e.preventDefault();
+ const form = e.target.closest('.pedit'); if (!form || pfBusy) return;
+ const id = form.dataset.id, d = S.pf.get(id);
+ if (!d) { toast('Эта карточка уже удалена'); stopPfEdit(id, false); return; }
+ const k = $('#pek').value, p = $('#pep').value.trim() || 'Общее', t = $('#pet').value.trim(), x = $('#pex').value.trim(), u = normUrl($('#peu').value), q = $('#peq').checked;
+ const btn = form.querySelector('button[type="submit"]');
+ pfBusy = true; btn.disabled = true;
+ let ids = [];
+ try { ids = await uploadAll(editAdd, 'peprog'); }
+ catch (msg) { toast(String(msg)); pfBusy = false; btn.disabled = false; return; }
+ const img = imgsOf(d).filter(a => !editDrop.has(a)).concat(ids);
+ const changed = k !== kindOf(d) || p !== projOf(d) || t !== String(d.t || '') || x !== String(d.x || '') || u !== String(d.u || '') || img.join() !== imgsOf(d).join();
+ const patch = changed ? {k, p, t, x, u, q, img, e:Date.now()} : {q};
+ setNote('peprog', 'Сохраняю…');
+ const ok = await save('pf/' + id, r => r.update(patch));
+ pfBusy = false;
+ if (!ok) { dropAssets(ids); btn.disabled = false; setNote('peprog', ''); return; }
+ dropAssets([...editDrop]);
+ stopPfEdit(id, true, {...d, ...patch});
+ toast('Сохранено');
+});
+
+/* lightbox */
+let lbState = null;
+function showLb(){
+ const {imgs, i, title} = lbState;
+ const im = $('#lbimg'); im.src = blobUrl(imgs[i]); im.alt = title || 'Фото';
+ $('#lbcap').textContent = imgs.length > 1 ? `${i + 1} из ${imgs.length}` : '';
+ $('#lbprev').hidden = $('#lbnext').hidden = imgs.length < 2;
+}
+function openLb(id, i){
+ const d = S.pf.get(id); if (!d) return;
+ const imgs = imgsOf(d); if (!imgs.length) return;
+ lbState = {imgs, i:Math.max(0, Math.min(i, imgs.length - 1)), title:String(d.t || '').trim(), back:document.activeElement};
+ showLb();
+ const dlg = $('#lb');
+ if (!dlg.open) { if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); }
+ $('#lbclose').focus();
+}
+const lbStep = n => { if (!lbState) return; lbState.i = (lbState.i + n + lbState.imgs.length) % lbState.imgs.length; showLb(); };
+$('#lbprev').addEventListener('click', () => lbStep(-1));
+$('#lbnext').addEventListener('click', () => lbStep(1));
+$('#lbclose').addEventListener('click', () => { const dlg = $('#lb'); if (typeof dlg.close === 'function') dlg.close(); else { dlg.removeAttribute('open'); dlg.dispatchEvent(new Event('close')); } });
+$('#lb').addEventListener('click', e => { if (e.target === $('#lb')) $('#lbclose').click(); });
+$('#lb').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') lbStep(-1); else if (e.key === 'ArrowRight') lbStep(1); });
+$('#lb').addEventListener('close', () => { const b = lbState && lbState.back; lbState = null; $('#lbimg').removeAttribute('src'); if (b && b.isConnected) b.focus(); });
+$('#lbimg').addEventListener('error', () => { if (lbState) $('#lbcap').textContent = 'Фото не загрузилось'; });
+const markBroken = e => { const t = e.target; if (t && t.tagName === 'IMG') { const w = t.closest('.cover, .th'); if (w) w.classList.add('noimg'); } };
+$('#plist').addEventListener('error', markBroken, true);
+$('#pform').addEventListener('error', markBroken, true);
+
 /* ---------- routing ---------- */
 function route(){
  const h = location.hash.slice(1);
@@ -710,11 +1163,19 @@ function route(){
  ui.tab = TABS.includes(h) ? h : 'quests';
  for (const t of TABS) $('#v-' + t).hidden = t !== ui.tab;
  document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.tab === ui.tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+ showTab();
  if (prevTab !== ui.tab) {
   const top = $('main').getBoundingClientRect().top + scrollY - ($('claude-header').offsetHeight || 0);
   if (scrollY > top) scrollTo(0, top);
  }
 }
+function showTab(){
+ const nav = $('.tabs'), cur = nav.querySelector('[aria-current]');
+ if (!cur || nav.scrollWidth <= nav.clientWidth) return;
+ const nb = nav.getBoundingClientRect(), cb = cur.getBoundingClientRect();
+ nav.scrollLeft += (cb.left + cb.width / 2) - (nb.left + nb.width / 2);
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(showTab);
 addEventListener('hashchange', route);
 
 /* ---------- pixel scene ---------- */
@@ -808,13 +1269,14 @@ function start(prev){
  $('#cf').innerHTML = '<option value="">Все форматы</option>' + Object.entries(FMT).map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
  $('#cs').innerHTML = '<option value="">Все статусы</option>' + ST.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
  $('#as').innerHTML = SECT.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
- filtersFromUi(); route(); renderHud(); renderQuests();
+ filtersFromUi(); route(); renderHud(); renderQuests(); renderPf(); renderUploadUi();
+ try { const lp = localStorage.getItem('cq.proj'); if (lp) $('#pp').value = lp; } catch (_) {}
  sceneObserver.observe($('#scene')); requestAnimationFrame(tick);
  fetch('data.json').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(d => {
   S.data = d;
   const n = d.companies.length, nc = d.companies.reduce((a, c) => a + (c.ct || []).length, 0);
   $('#clead').textContent = `${n} компаний, агентств и выставок, ${nc} контактов. Проверено ${d.updated} по официальным сайтам; у каждого контакта есть источник, а где сайт не открылся — пометка.`;
-  $('#foot').textContent = `Данные о компаниях — на ${d.updated}. Квесты и статусы писем сохраняются в этой странице.`;
+  $('#foot').textContent = `Данные о компаниях — на ${d.updated}. Квесты, статусы писем и портфолио сохраняются в этой странице.`;
   syncCompanies(); renderRivals(); renderTactics();
  }).catch(() => {
   const msg = 'Список не загрузился — обнови страницу.';
