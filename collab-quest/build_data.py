@@ -765,6 +765,88 @@ for r in rivals:
     assert all(x["u"].startswith("https://") for x in r["wk"])
 assert set(WK) <= {r["id"] for r in rivals}
 
+# Выставки, конкурсы и open call. cost: free = бесплатно, sel = отбор/приглашение, paid = платно.
+def L(l, u): return {"l": l, "u": u}
+expos = [
+ dict(id="pm-oc", n="POP MART Open Call (Европа)", where="Онлайн", when="Наборы объявляют периодически", cost="free",
+  price="Бесплатно.",
+  how="Заявка через страницу find-artist на popmart.com: персонаж, его мир, серия вариаций. Вопросы — eu.art@popmart.com. Отобранным пишут на почту, рассмотрение до ~6 месяцев.",
+  why="Самый прямой бесплатный вход в Pop Mart без выставок и связей.",
+  links=[L("Страница художников Pop Mart", "https://www.popmart.com/us/ip-artist-zone"), L("Анонс open call", "https://students.fhnw.ch/?p=23655")]),
+ dict(id="supertoys", n="Super Toys (Москва, МТС Live)", where="Россия, Москва", when="Выставка с open call для российских авторов, сезоны 2025–2026", cost="free",
+  price="Open call для авторов; условия — в объявлении организаторов (обычно бесплатно, проверь).",
+  how="Следить за анонсами Super Toys и МТС Live, подать персонажа в open call. Площадку делала галерея «Триумф».",
+  why="Крупнейшая выставка дизайнерских игрушек в России: там были Смешарики, коллаборации и российские авторы.",
+  links=[L("Snob: о выставке", "https://snob.ru/news/v-moskve-otkrylas-vystavka-dizainerskikh-igrushek-super-toys-iskusstvo-vnutri/"),
+         L("Inc.: программа и open call", "https://incrussia.ru/pnews/super-toys-iskusstvo-kollektsii-i-pop-kultura-na-odnoj-ploshhadke/")]),
+ dict(id="pts", n="POP TOY SHOW (Pop Mart)", where="Сингапур (в 2026 — единственный)", when="Август; 2026 — 21–23 августа, даты 2027 ещё не объявлены", cost="sel",
+  price="Художники — по приглашению Pop Mart; стенды — для брендов и студий.",
+  how="Открытой заявки для художников нет: Pop Mart приглашает тех, кого заметил (open call, соцсети, другие выставки). Как посетитель — прийти, познакомиться с авторами и командой.",
+  why="Выставка самого Pop Mart: компания прямо называет свои шоу местом поиска новых авторов.",
+  links=[L("Сайт шоу", "https://poptoyshow.com.sg/"), L("Time Out: шоу 2026", "https://www.timeout.com/singapore/things-to-do/pop-toy-show-singapore-2026")]),
+ dict(id="tte", n="Thailand Toy Expo", where="Таиланд, Бангкок (CentralWorld)", when="Апрель; 2026 — 2–5 апреля", cost="paid",
+  price="Стенд через агента — около 45 800 юаней за 9 м²; вход для посетителей бесплатный.",
+  how="Свой стенд — заявка через организатора или агента (данные компании, фото товара, договор, депозит). Дешевле — попасть в павильон-коллектив (например, Hong Kong Art Toy Story отбирает дизайнеров).",
+  why="Одна из главных выставок арт-тойс в Азии, туда приезжают Pop Mart, 52TOYS и сотни авторов.",
+  links=[L("Выставка на thailandexhibition", "https://www.thailandexhibition.com/en/thai-trade-show-details/thailand-toy-expo-2026/22130"),
+         L("Bangkok Post: репортаж", "https://bangkokpost.com/life/social-and-lifestyle/2994382/toy-expo-kicks-off-at-centralworld")]),
+ dict(id="wonfes-jp", n="Wonder Festival (Япония)", where="Япония, Makuhari Messe", when="Дважды в год; ближайший — 13–14 февраля 2027", cost="paid",
+  price="Стол дилера — платно, условия в entry guide на сайте; в 2027 — рекорд 2 525 дилеров.",
+  how="Заявка дилера на сайте (на японском). Для фигурок по чужим персонажам нужен разовый лицензионный допуск «当日版権»; свои персонажи — проще.",
+  why="Главная выставка гаражных китов и фигурок в мире — полезно для твоих моделей под печать.",
+  links=[L("Сайт Wonder Festival", "https://wonfes.jp/"), L("Статья о WF 2027", "https://www.haveagood-holiday.com/en/articles/wonder-festival-2027-winter-record-2525-dealers")]),
+ dict(id="wonfes-us", n="Wonder Festival US (на MomoCon)", where="США, Атланта", when="Май; 2026 — 21–24 мая, 2027 — ждать анонса", cost="paid",
+  price="Value Booth для независимых авторов — $350 за стол (2 бейджа); стенд для компаний — $1 600.",
+  how="Заявка на сайте до весны (в 2026 — до 1 апреля).",
+  why="Самый дешёвый вход на большую выставку фигурок в США для одного автора.",
+  links=[L("Заявка экспонента (2026)", "https://www.eventeny.com/events/vendor/?id=38704"), L("MomoCon", "https://www.momocon.com/")]),
+ dict(id="designercon", n="DesignerCon", where="США, Пасадена", when="Обычно ноябрь", cost="paid",
+  price="Стенды и столы — платно; цены в заявке на сайте.",
+  how="Заявка экспонента на сайте. Многие авторы стоят вдвоём-втроём на одном столе, чтобы поделить цену.",
+  why="Главная выставка дизайнерских игрушек в США: Kidrobot, Superplastic, Mighty Jaxx и сотни художников.",
+  links=[L("Сайт DesignerCon", "https://designercon.com/")]),
+ dict(id="spielwaren", n="Spielwarenmesse — StartupArea", where="Германия, Нюрнберг", when="2–6 февраля 2027", cost="paid",
+  price="Пакет в StartupArea — около 2 910 € за 6 м² со стендом; ToyAward и ToyPitch для экспонентов бесплатно.",
+  how="Для компаний не старше 5 лет: заявка на сайте. Это B2B — байеры и производители, а не коллекционеры.",
+  why="Крупнейшая выставка игрушек в мире: там встречают производителей и агентства, в том числе Happy Meal.",
+  links=[L("StartupArea", "https://www.spielwarenmesse.de/en/startup-exhibitors/"), L("Стенд и заявка", "https://spielwarenmesse.de/en/exhibit")]),
+ dict(id="toyfair-uk", n="Toy Fair (Лондон)", where="Великобритания, Olympia", when="19–21 января 2027", cost="paid",
+  price="£1 484 + НДС за 5 м² (для зарубежных — без НДС).",
+  how="Заявка экспонента на сайте; есть гид для новичков.",
+  why="Отраслевая выставка: там агентства, лицензиары и сети. Можно прийти посетителем и знакомиться.",
+  links=[L("Заявка экспонента", "https://www.toyfair.co.uk/?p=1122"), L("Гид для новых экспонентов (PDF)", "https://www.toyfair.co.uk/wp-content/uploads/2026/08/FINAL-New-Exhibitors-Guide-Toy-Fair-2027.pdf")]),
+ dict(id="artistalley", n="Artist Alley на комик-конах (США)", where="США: WonderCon, Fan Expo и др.", when="Круглый год", cost="paid",
+  price="Стол в Artist Alley — примерно $150–300; часто с отбором (juried).",
+  how="Заявка в Artist Alley на сайте конвента: портфолио + что будешь продавать.",
+  why="Недорогой способ показать фигурки и принты живой аудитории и найти фанатов.",
+  links=[L("WonderCon: экспоненты и Artist Alley", "https://www.comic-con.org/wc/industry/exhibitors/"), L("Fan Expo Anaheim: Artist Alley", "https://fanexpohq.com/fanexpoanaheim/artist-alley")]),
+ dict(id="comiccon-ru", n="Comic Con Игромир (Москва)", where="Россия, Москва", when="Конец осени — начало зимы", cost="paid",
+  price="Условия участия авторов — у организаторов (проверь, есть ли «Аллея авторов» в этом году).",
+  how="Написать организаторам или следить за набором участников в их соцсетях.",
+  why="Самый большой гик-фестиваль России: аудитория коллекционеров и издатели.",
+  links=[L("Ведомости: гик-фестивали 2026", "https://www.vedomosti.ru/gorod/culturalcity/articles/gik-festivali-rossii")]),
+ dict(id="art-russia", n="Ярмарка «Арт Россия»", where="Россия, Москва, Гостиный двор", when="Апрель", cost="paid",
+  price="Платное участие; больше 100 независимых художников и галерей.",
+  how="Заявка художника или через галерею.",
+  why="Показать арт-тойс как искусство и найти галереи и коллекционеров.",
+  links=[L("О ярмарке", "https://www.vokrugsveta.ru/company-news/yarmarka-sovremennogo-iskusstva-art-rossiya-proidet-v-gostinom-dvore-so-2-po-5-aprelya-id6895861/")]),
+ dict(id="dta", n="Designer Toy Awards (Clutter)", where="Онлайн, премия", when="Номинации обычно весной, церемония осенью", cost="free",
+  price="Номинация через Call for Entries; платы в правилах не нашли — проверь.",
+  how="Номинировать выпущенную игрушку через форму на сайте (нужна реальная выпущенная работа).",
+  why="Главная премия дизайнерских игрушек: номинация сама по себе даёт заметность.",
+  links=[L("Сайт премии", "https://www.designertoyawards.com/"), L("Правила", "https://designertoyawards.com/node/4487")]),
+ dict(id="adesign", n="A' Design Award — игрушки", where="Онлайн, конкурс", when="Приём работ круглый год", cost="paid",
+  price="Платная номинация.",
+  how="Загрузить кейс на сайте конкурса в категории «Toys, Games and Hobby Products».",
+  why="Строчка «победитель/номинант» для портфолио; подходит для концептов, а не только выпущенных игрушек.",
+  links=[L("Категория игрушек", "https://competition.adesignaward.com/award-category.php?ID=6")]),
+ dict(id="kidult", n="Kidult Toy Awards", where="Онлайн, Великобритания", when="Приём заявок раз в год", cost="sel",
+  price="Заявка по почте; сумму сбора не нашли — уточни.",
+  how="Запросить форму заявки по почте, есть категория Collectibles.",
+  why="Премия именно для взрослых коллекционных игрушек.",
+  links=[L("Анонс премии 2026", "https://www.toysnplaythings.media/entries-for-the-kidult-toy-awards-2026-now-open/")]),
+]
+
 steps = [
  dict(t="Выбери вход для каждой компании", b=[
   "Своя IP → Pop Mart, 52TOYS, TOP TOY, Kidrobot, Superplastic: им нужен персонаж с миром и серией.",
@@ -814,11 +896,12 @@ pitches = [
   "Спасибо!\n{имя} · {портфолио}")),
 ]
 
-data = dict(updated="12.12.2026", companies=companies, rivals=rivals, steps=steps, pitches=pitches)
+data = dict(updated="14.12.2026", companies=companies, rivals=rivals, steps=steps, pitches=pitches, expos=expos)
 out = pathlib.Path(__file__).with_name("data.json")
 out.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
 n_ct = sum(len(x["ct"]) for x in companies)
-print(f"companies {len(companies)}, contacts {n_ct}, rivals {len(rivals)}, steps {len(steps)} -> {out} ({out.stat().st_size} bytes)")
+assert all(l["u"].startswith("https://") for e in expos for l in e["links"]) and len({e["id"] for e in expos}) == len(expos)
+print(f"expos {len(expos)}"); print(f"companies {len(companies)}, contacts {n_ct}, rivals {len(rivals)}, steps {len(steps)} -> {out} ({out.stat().st_size} bytes)")
 ids = [x["id"] for x in companies]
 assert len(ids) == len(set(ids)), "duplicate company id"
 for x in companies:

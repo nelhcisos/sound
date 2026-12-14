@@ -17,6 +17,7 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
+[hidden]{display:none!important}
 body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.5 var(--fb);overflow-x:clip}
 a{color:#1d5fa8;text-underline-offset:3px}
 a:hover{color:var(--ink)}
@@ -141,6 +142,12 @@ main{max-width:1240px;margin:0 auto;padding:30px max(16px,4vw) 56px}
 .rv .rk{font-size:14px;color:var(--mute)}
 .rv .les{background:#e9fbf5;box-shadow:inset 4px 0 0 0 var(--grass);padding:8px 10px;font-size:16px}
 .rv .src{font-size:14px}
+.ex .rk,.rv .rk{font-size:14px;color:var(--mute)}
+.ex p{margin:8px 0}
+.ex .les{background:#e9fbf5;box-shadow:inset 4px 0 0 0 var(--grass);padding:8px 10px;font-size:16px}
+.ec-free{background:var(--grass)!important;color:#fff}
+.ec-sel{background:var(--sun)!important}
+.ec-paid{background:var(--pink)!important}
 .wk{margin-top:12px}
 .wk>b{font:12px/1.4 var(--fp);display:block;margin-bottom:6px}
 .wkl{display:flex;flex-wrap:wrap;gap:4px}
@@ -168,6 +175,7 @@ footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;pa
 .composer .row{margin-top:4px}
 .composer textarea.in{min-height:110px}
 .in.wide{width:calc(100% - 8px)}
+#pform[data-k=note] #pu,#pform[data-k=note] #pdrop{display:none}
 .kinds{border:0;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 6px}
 .kind{cursor:pointer}
 .kind input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
@@ -277,6 +285,7 @@ footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;pa
   <a href="#companies" data-tab="companies">Компании</a>
   <a href="#rivals" data-tab="rivals">Соперники</a>
   <a href="#tactics" data-tab="tactics">Тактика</a>
+  <a href="#expos" data-tab="expos">Выставки</a>
   <a href="#portfolio" data-tab="portfolio">Портфолио</a>
  </nav>
 </claude-header>
@@ -360,24 +369,30 @@ footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;pa
   </div>
   <div class="grid two" id="pitches"></div>
  </section>
+ <section class="view" id="v-expos" aria-labelledby="h-e" hidden>
+  <div class="panel box">
+   <h2 id="h-e">Выставки</h2>
+   <p class="lead">Где показать свои игрушки, чтобы заметили: выставки, open call и премии по всему миру. Бесплатные входы — open call и премии; стенд на выставке почти всегда платный.</p>
+   <div class="chips" id="ecost" role="group" aria-label="Стоимость"></div>
+  </div>
+  <div class="grid" id="elist"></div>
+ </section>
  <section class="view" id="v-portfolio" aria-labelledby="h-p" hidden>
   <div class="panel box">
    <h2 id="h-p">Портфолио</h2>
-   <p class="lead">Пометки, свои фото, референсы и ссылки к кейсам. Отметь «На разбор Claude» и напиши в чате «разбери портфолио» — я посмотрю всё отмеченное и запишу разбор прямо в карточку.</p>
+   <p class="lead">Референсы — фото и ссылки, которые нравятся. Заметки — свои мысли к кейсам. Нужен мой разбор — напиши в чат Claude (кнопка справа).</p>
    <form id="pform" class="composer" autocomplete="off" novalidate>
     <fieldset class="kinds"><legend class="sr">Тип карточки</legend>
-     <label class="kind"><input type="radio" name="pk" value="note" checked><span>Пометка</span></label>
-     <label class="kind"><input type="radio" name="pk" value="photo"><span>Моё фото</span></label>
-     <label class="kind"><input type="radio" name="pk" value="ref"><span>Референс</span></label>
-     <label class="kind"><input type="radio" name="pk" value="link"><span>Ссылка</span></label>
+     <label class="kind"><input type="radio" name="pk" value="ref" checked><span>Референс</span></label>
+     <label class="kind"><input type="radio" name="pk" value="note"><span>Заметка</span></label>
     </fieldset>
-    <div class="row">
+    <div class="row" hidden>
      <label class="sr" for="pp">Проект</label><input class="in" id="pp" list="projects" maxlength="60" placeholder="Проект: Happy Meal, Pop Mart…">
      <label class="sr" for="pt">Заголовок</label><input class="in grow" id="pt" maxlength="120" placeholder="Заголовок (необязательно)">
     </div>
     <datalist id="projects"></datalist>
     <label class="sr" for="px">Пометка</label>
-    <textarea class="in" id="px" maxlength="4000" placeholder="Что это, что нравится, что взять в кейс, вопрос ко мне…"></textarea>
+    <textarea class="in" id="px" maxlength="4000" placeholder="Подпись: что это и что нравится…"></textarea>
     <label class="sr" for="pu">Ссылка</label>
     <input class="in wide" id="pu" type="text" inputmode="url" maxlength="500" placeholder="Ссылка: https://…">
     <div class="drop" id="pdrop">
@@ -387,7 +402,7 @@ footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;pa
      <div class="thumbs" id="pthumbs"></div>
     </div>
     <div class="row">
-     <label class="tgl"><input type="checkbox" id="pq" checked><span>На разбор Claude</span></label>
+     <input type="checkbox" id="pq" hidden>
      <button class="btn sun" type="submit" id="psave">Сохранить</button>
      <span class="prog" id="pprog" role="status" aria-live="polite"></span>
     </div>
@@ -395,9 +410,9 @@ footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;pa
    <p class="note" id="pnote"></p>
   </div>
   <div class="panel box pbar">
-   <div class="chips" id="pproj" role="group" aria-label="Проект"></div>
+   <div class="chips" id="pproj" role="group" aria-label="Проект" hidden></div>
    <div class="chips" id="pkind" role="group" aria-label="Тип"></div>
-   <div class="row"><button class="chip" type="button" id="pwait" aria-pressed="false">Ждут разбора · 0</button><span class="count" id="pcount"></span></div>
+   <div class="row"><button class="chip" type="button" id="pwait" aria-pressed="false" hidden>Ждут разбора · 0</button><span class="count" id="pcount"></span></div>
   </div>
   <div class="grid pgrid" id="plist"></div>
  </section>
@@ -436,7 +451,7 @@ const KIND = {mail:'Почта', site:'Сайт', form:'Форма', jobs:'Ва�
 const CHK = {ok:'проверено на сайте', press:'из СМИ или релиза', call:'из анонса', nc:'сайт не открылся — проверь'};
 const ROUTE = [['ip','Своя IP и персонаж'],['call','Конкурс и open call'],['agency','Через агентство'],['license','Лицензия IP-владельца'],['star','Коллаб звезды или бренда'],['job','Штат компании']];
 const ROUTEN = Object.fromEntries(ROUTE);
-const TABS = ['quests','companies','rivals','tactics','portfolio'];
+const TABS = ['quests','companies','rivals','tactics','expos','portfolio'];
 
 const PAL = {k:'#2a1f3d',w:'#fffafd',s:'#e2d4f0',y:'#ffd83d',o:'#f5a623',g:'#4fb848',G:'#2f8a35',p:'#ff86b8',c:'#7ff0d2',r:'#ff6b5e',b:'#5fc1ff'};
 const SPR = {
@@ -916,6 +931,20 @@ function renderRivalCards(rv){
   ${(r.wk || []).some(w => https(w.u)) ? `<div class="wk"><b>Смотреть работы</b><div class="wkl">${r.wk.filter(w => https(w.u)).map(w => `<a class="wka" href="${esc(w.u)}" target="_blank" rel="noopener">${esc(w.l)}</a>`).join('')}</div></div>` : ''}
   ${https(r.src) ? `<p class="src"><a href="${esc(r.src)}" target="_blank" rel="noopener">Источник</a></p>` : ''}</article>`).join('');
 }
+const ECOST = {free:'Бесплатно', sel:'Отбор / приглашение', paid:'Платно'};
+function renderExpos(){
+ if (!S.data || !S.data.expos) return;
+ const ex = S.data.expos, f = ui.ecost || '';
+ $('#ecost').innerHTML = [['', 'Все'], ...Object.entries(ECOST)].map(([k, l]) => `<button class="chip" type="button" data-ec="${k}" aria-pressed="${f === k}">${l} · ${k ? ex.filter(e => e.cost === k).length : ex.length}</button>`).join('');
+ $('#elist').innerHTML = ex.filter(e => !f || e.cost === f).map(e => `<article class="card box ex">
+  <div class="ch"><h3>${esc(e.n)}</h3><span class="tag ec-${esc(e.cost)}">${esc(ECOST[e.cost] || '')}</span></div>
+  <p class="rk">${esc(e.where)} · ${esc(e.when)}</p>
+  <p><b>Сколько стоит:</b> ${esc(e.price)}</p>
+  <p><b>Как участвовать:</b> ${esc(e.how)}</p>
+  <p class="les"><b>Чем полезно:</b> ${esc(e.why)}</p>
+  ${(e.links || []).some(l => https(l.u)) ? `<div class="wkl">${e.links.filter(l => https(l.u)).map(l => `<a class="wka" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.l)}</a>`).join('')}</div>` : ''}</article>`).join('');
+}
+$('#ecost').addEventListener('click', e => { const b = e.target.closest('[data-ec]'); if (!b) return; ui.ecost = b.dataset.ec; renderExpos(); });
 function renderTactics(){
  if (!S.data) return;
  $('#steps').innerHTML = S.data.steps.map(s => `<li><i>${svg('flag')}</i><h3>${esc(s.t)}</h3><ul>${s.b.map(x => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('');
@@ -928,7 +957,8 @@ $('#pitches').addEventListener('click', e => {
 });
 
 /* ---------- portfolio ---------- */
-const PK = {note:'Пометка', photo:'Моё фото', ref:'Референс', link:'Ссылка'};
+const PK = {ref:'Референс', note:'Заметка'};
+const PKS = {ref:'Референсы', note:'Заметки'};
 const PROJ0 = ['Happy Meal', 'Pop Mart', 'Общее'];
 const IMG_OK = ['image/png','image/jpeg','image/webp','image/gif'];
 const MAX_IMG = 12;
@@ -940,11 +970,12 @@ const validId = v => typeof v === 'string' && /^[A-Za-z0-9_-]{6,80}$/.test(v);
 const blobUrl = id => '/_blob/' + encodeURIComponent(id);
 const imgsOf = d => Array.isArray(d.img) ? d.img.filter(validId).slice(0, 40) : [];
 const projOf = d => String(d.p ?? '').trim() || 'Общее';
-const kindOf = d => PK[d.k] ? d.k : 'note';
+const kindOf = d => d.k === 'note' && !(d.img && d.img.length) && !String(d.u ?? '').trim() ? 'note' : 'ref';
 const waiting = d => !!d.q && (!d.a || (Number(d.e) || 0) > (Number(d.at) || 0));
 const normUrl = v => { v = String(v || '').trim(); if (!v) return ''; if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return v; if (/^[^\s/]+\.[a-z]{2,}(\/|$)/i.test(v)) return 'https://' + v; return v; };
 const shortUrl = u => { const s = String(u).replace(/^https:\/\/(www\.)?/i, '').replace(/\/$/, ''); return s.length > 60 ? s.slice(0, 58) + '…' : s; };
-const pkVal = () => ($('#pform').querySelector('input[name="pk"]:checked') || {}).value || 'note';
+const pkVal = () => ($('#pform').querySelector('input[name="pk"]:checked') || {}).value || 'ref';
+const syncKind = () => { const k = pkVal(); $('#pform').dataset.k = k; $('#px').placeholder = k === 'note' ? 'Заметка: мысль, идея, что сделать…' : 'Подпись: что это и что нравится…'; };
 const setKind = k => { const r = $('#pform').querySelector(`input[name="pk"][value="${k}"]`); if (r) r.checked = true; };
 function projects(){
  const set = new Set(PROJ0);
@@ -1007,7 +1038,7 @@ async function uploadAll(files, progId){
 function renderUploadUi(){
  const can = !!S.assets;
  $('#ppick').hidden = !can;
- $('#phint').textContent = can ? 'или перетащи сюда, или вставь из буфера (Ctrl+V). Большие фото уменьшаются до 2400 px — для разбора этого хватает.'
+ $('#phint').textContent = can ? 'или перетащи сюда, или вставь из буфера (Ctrl+V).'
   : (!S.live && S.ready.pf ? 'Фото загружаются, когда страница открыта на claude.ai.' : assetsAsked ? 'Загружать фото может только владелец страницы.' : 'Подключаю загрузку фото…');
 }
 
@@ -1024,11 +1055,12 @@ function addPending(files){
   if (pending.length >= MAX_IMG) { toast(`В одну карточку — не больше ${MAX_IMG} фото`); break; }
   pending.push({file:f, url:URL.createObjectURL(f)});
  }
- if (!kindTouched && pkVal() === 'note') setKind('photo');
+ if (pkVal() === 'note') { setKind('ref'); syncKind(); }
  renderPending();
 }
-$('#pform').addEventListener('change', e => { if (e.target.name === 'pk') kindTouched = true; });
-$('#pu').addEventListener('input', e => { if (!kindTouched && pkVal() === 'note' && e.target.value.trim()) setKind('link'); });
+$('#pform').addEventListener('change', e => { if (e.target.name === 'pk') { kindTouched = true; syncKind(); } });
+syncKind();
+
 $('#pfile').addEventListener('change', e => { addPending(e.target.files); e.target.value = ''; });
 $('#pform').addEventListener('click', e => {
  if (e.target.closest('#ppick')) { $('#pfile').click(); return; }
@@ -1054,8 +1086,9 @@ addEventListener('drop', e => {
 $('#pform').addEventListener('submit', async e => {
  e.preventDefault();
  if (pfBusy) return;
- const k = pkVal(), p = $('#pp').value.trim() || 'Общее', t = $('#pt').value.trim(), x = $('#px').value.trim(), u = normUrl($('#pu').value), q = $('#pq').checked;
- if (!t && !x && !u && !pending.length) { toast('Добавь текст, ссылку или фото'); $('#px').focus(); return; }
+ const k = pkVal(), p = $('#pp').value.trim() || 'Общее', t = $('#pt').value.trim(), x = $('#px').value.trim(), u = k === 'note' ? '' : normUrl($('#pu').value), q = false;
+ if (k === 'note' && pending.length) { pending.forEach(x => URL.revokeObjectURL(x.url)); pending = []; renderPending(); }
+ if (!t && !x && !u && !pending.length) { toast(k === 'note' ? 'Напиши заметку' : 'Добавь фото, ссылку или подпись'); $('#px').focus(); return; }
  if (!S.db) { toast('Сохранение работает, когда страница открыта на claude.ai'); return; }
  if (pending.length && !S.assets) { toast('Загрузка фото сейчас недоступна'); return; }
  pfBusy = true; $('#psave').disabled = true;
@@ -1070,8 +1103,7 @@ $('#pform').addEventListener('submit', async e => {
  try { localStorage.setItem('cq.proj', p); } catch (_) {}
  pending.forEach(x => URL.revokeObjectURL(x.url)); pending = []; renderPending();
  $('#pt').value = ''; $('#px').value = ''; $('#pu').value = '';
- if (!kindTouched) setKind('note');
- toast(q ? 'Сохранено — ждёт разбора' : 'Сохранено');
+ toast('Сохранено');
 });
 
 /* cards */
@@ -1085,9 +1117,9 @@ function pfCard(id, d){
  const hasA = !!String(d.a ?? '').trim();
  const badge = d.q ? (waiting(d) ? `<span class="tag wait">${hasA ? 'изменено после разбора' : 'ждёт разбора'}</span>` : '<span class="tag okb">разобрано</span>') : (hasA ? '<span class="tag okb">разобрано</span>' : '');
  const ai = hasA ? `<div class="ai"><p class="aih">Разбор Claude${d.at ? ' · ' + esc(fmtDate(d.at)) : ''}</p><p class="ait">${esc(d.a)}</p></div>` : '';
- return `${cover}${minis}<div class="ch"><span class="tag">${PK[k]}</span><span class="tag">${esc(projOf(d))}</span>${badge}<span class="pdate">${esc(fmtDate(d.c))}</span></div>
+ return `${cover}${minis}<div class="ch"><span class="tag">${PK[k]}</span>${projOf(d) !== 'Общее' ? `<span class="tag">${esc(projOf(d))}</span>` : ''}<span class="pdate">${esc(fmtDate(d.c))}</span></div>
   ${title ? `<h3>${esc(title)}</h3>` : ''}${d.x ? `<p class="ptext">${esc(d.x)}</p>` : ''}${link}${ai}
-  <div class="pact"><button class="btn qbtn" type="button" data-pa="q" aria-pressed="${d.q ? 'true' : 'false'}">На разбор</button><span class="sp"></span>
+  <div class="pact"><span class="sp"></span>
   <button class="btn ic" type="button" data-pa="edit" aria-label="Изменить${title ? ': ' + esc(title) : ''}">${svg('pen')}</button><button class="btn ic" type="button" data-pa="del" aria-label="Удалить${title ? ': ' + esc(title) : ''}">${svg('del')}</button></div>`;
 }
 function syncChips(box, items, attr){
@@ -1104,7 +1136,7 @@ function syncChips(box, items, attr){
 function renderPfBar(){
  const all = [...S.pf.values()], projs = projects();
  syncChips($('#pproj'), [{key:'', label:'Все проекты', on:!pui.p}].concat(projs.map(p => ({key:p, label:p, n:all.filter(d => projOf(d) === p).length, on:pui.p === p}))), 'pfp');
- syncChips($('#pkind'), [{key:'', label:'Все типы', on:!pui.k}].concat(Object.entries(PK).map(([k, l]) => ({key:k, label:l, n:all.filter(d => kindOf(d) === k).length, on:pui.k === k}))), 'pfk');
+ syncChips($('#pkind'), [{key:'', label:'Все', on:!pui.k}].concat(Object.entries(PKS).map(([k, l]) => ({key:k, label:l, n:all.filter(d => kindOf(d) === k).length, on:pui.k === k}))), 'pfk');
  const w = $('#pwait'), txt = `Ждут разбора · ${all.filter(waiting).length}`;
  if (w.textContent !== txt) w.textContent = txt;
  w.setAttribute('aria-pressed', String(pui.wait));
@@ -1135,7 +1167,7 @@ function renderPf(){
  for (const [id, el] of pfCache) if (!seen.has(id)) { el.node.remove(); pfCache.delete(id); if (pfEditing === id) pfEditing = ''; }
  const shown = items.filter(([, d]) => (!pui.p || projOf(d) === pui.p) && (!pui.k || kindOf(d) === pui.k) && (!pui.wait || waiting(d)));
  if (!items.length) list.innerHTML = !S.ready.pf ? '<p class="loading">Загружаю карточки…</p>'
-  : `<div class="empty"><i>${svg('box')}</i><p>${S.live ? 'Здесь пока пусто. Добавь первую пометку, фото, референс или ссылку — и отметь «На разбор Claude», если нужен мой разбор.' : 'Карточки появятся, когда страница откроется на claude.ai.'}</p></div>`;
+  : `<div class="empty"><i>${svg('box')}</i><p>${S.live ? 'Здесь пока пусто. Добавь первый референс или заметку.' : 'Карточки появятся, когда страница откроется на claude.ai.'}</p></div>`;
  else if (!shown.length) list.innerHTML = '<p class="empty">Под эти фильтры ничего нет.</p>';
  else placeChildren(list, shown.map(([id]) => pfCache.get(id).node));
  $('#pcount').textContent = !items.length ? '' : shown.length === items.length ? `Карточек: ${items.length}` : `Показано ${shown.length} из ${items.length}`;
@@ -1395,7 +1427,7 @@ function start(prev){
   const n = d.companies.length, nc = d.companies.reduce((a, c) => a + (c.ct || []).length, 0);
   $('#clead').textContent = `${n} компаний, агентств и выставок, ${nc} контактов. Проверено ${d.updated} по официальным сайтам; у каждого контакта есть источник, а где сайт не открылся — пометка.`;
   $('#foot').textContent = `Данные о компаниях — на ${d.updated}. Квесты, статусы писем и портфолио сохраняются в этой странице.`;
-  syncCompanies(); renderRivals(); renderTactics();
+  syncCompanies(); renderRivals(); renderTactics(); renderExpos();
  }).catch(() => {
   const msg = 'Список не загрузился — обнови страницу.';
   $('#clead').textContent = msg; $('#rlist').textContent = msg; $('#steps').textContent = msg;
