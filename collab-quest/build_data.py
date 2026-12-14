@@ -888,11 +888,11 @@ expos = [
 ]
 
 steps = [
- dict(t="Формат: удалённо, на ключевые встречи — приезжаешь", b=[
+ dict(t="Роль и формат: айдентика коллабораций, удалённо", b=[
+  "Роль: senior-дизайнер айдентики, специализация — коллаборации. Ты делаешь идентику коллаба целиком: логотип коллаба, упаковку, серию игрушек, визуал — и от своей IP (Ortho Pop), и в агентстве для чужих брендов. Первые цели — брендинговые агентства (JKR, Turner Duckworth, Chase, Boxer) и команды коллабораций (tms, Pop Mart, Superplastic).",
   "Пиши всем, в том числе на штатные вакансии с пометкой hybrid или «в офисе». В отклике сразу предлагай свой формат: работаешь удалённо из {город} ({часовой пояс}), на старт проекта и ключевые встречи приезжаешь — США, Европа, Азия. Кто-то откажет, кто-то согласится на удалёнку или контракт.",
   "Как дизайнеры работают удалённо: фриланс-пул агентства (агентство держит список проверенных людей и зовёт их на проекты); контракт на несколько месяцев с продлением или переходом в штат (contract-to-hire); удалённый штат. Входят туда через рекомендации, рекрутёров и сообщения креативным директорам.",
   "Оформление удалёнки: договор подряда с оплатой по инвойсу или EOR-сервис (Deel, Remote) — способ выбирает компания. Заранее проверь, как тебе смогут платить из твоей страны.",
-  "Роль — по реальному опыту. Дизайн игрушки (3D-скульпт, литьё, стандарты EN71/ASTM) → tms Global Product Design. Упаковка, POP, печатные игрушки → Boxer (Happy Meal) и брендинговые агентства: JKR, Turner Duckworth, Chase.",
   "Деньги нужны сейчас — параллельно держи быстрый трек: удалённый фриланс и контракты (шаг 5). Вакансий tms по игрушкам — единицы в год: из четырёх найденных три уже закрыты."]),
  dict(t="Путь А (главный): работа в агентстве или студии", b=[
   "Happy Meal: tms — дизайн и производство игрушек; Boxer — всё печатное (упаковка, POP, плюш). Burger King: BarkleyOKRP — реклама. FMCG-бренды: JKR, Turner Duckworth, Chase, FutureBrand.",
@@ -929,36 +929,36 @@ steps = [
 
 pitches = [
  dict(id="apply-en", t="1. Отклик на вакансию (англ.)", b=(
-  "Subject: {Role} — {Your name}, {packaging / brand / character} designer, 8+ years\n\n"
+  "Subject: {Role} — {Your name}, brand identity designer, 8+ years\n\n"
   "Hi {Name},\n\n"
-  "I'm applying for the {Role} role at {Agency}. I'm a {packaging / brand / character} designer with 8+ years of experience, including agency work for international brands such as {Brand 1} and {Brand 2}.\n\n"
+  "I'm applying for the {Role} role at {Agency}. I'm a brand identity designer with 8+ years of experience, including agency work for international brands such as {Brand 1} and {Brand 2}. I specialize in brand collaborations: the full identity of a collab, from the logo lockup to packaging, collectible toys and key visuals.\n\n"
   "What I'd bring to your team:\n"
   "• {real result 1: what you designed, for whom, where it launched}\n"
   "• {real result 2}\n"
-  "• Collectibles and kids' products: {one line about your concept case: sketches → 3D → printed prototype}\n\n"
+  "• Collabs and collectibles: {one line about your case: identity → packaging → toys → printed prototype}\n\n"
   "Portfolio: {link} · CV attached.\n"
   "I work remotely from {city} ({time zone}) and travel for kick-offs and key meetings. If the role is office-based or hybrid, I'd be glad to discuss a remote or contract setup.\n\n"
   "I'd be glad to talk.\n\n"
   "Best regards,\n{Your name} · {LinkedIn}")),
  dict(id="linkedin-en", t="2. LinkedIn: креативному директору (англ., до 300 знаков)", b=(
-  "Hi {Name}, I'm a {packaging / character} designer (8+ yrs, agency side, international brands). Your team's {project, e.g. Lil McDonald's} is a big inspiration. "
-  "If you need a designer for toys or packaging (remote; full-time, contract or freelance), here's my portfolio: {link}. Thank you!")),
+  "Hi {Name}, I'm a brand identity designer for collabs (8+ yrs, agency side, global brands). Love your team's {project, e.g. Lil McDonald's}. "
+  "If you need help with collab identities, packaging or toys (remote: full-time, contract or freelance), here's my portfolio: {link}. Thanks!")),
  dict(id="recruiter-en", t="3. Рекрутёру (англ.)", b=(
-  "Subject: {Packaging / character} designer, 8+ years — toys, collectibles, kids' packaging (remote)\n\n"
+  "Subject: Senior brand identity designer, 8+ years — collabs, packaging, collectibles (remote)\n\n"
   "Hi {Name},\n\n"
-  "I'm a {packaging / brand / character} designer with 8+ years of experience on the agency side ({Brand 1}, {Brand 2}). "
-  "I'm looking for {senior designer / design lead} roles in toys, collectibles and kids' packaging — remote: full-time, contract or freelance. I'm based in {city} ({time zone}) and travel for kick-offs and key meetings.\n\n"
+  "I'm a brand identity designer with 8+ years of experience on the agency side ({Brand 1}, {Brand 2}), focused on brand collaborations. "
+  "I'm looking for senior brand / identity designer roles in collaborations, packaging and collectibles — remote: full-time, contract or freelance. I'm based in {city} ({time zone}) and travel for kick-offs and key meetings.\n\n"
   "Portfolio: {link} · CV attached.\n\n"
   "Could we have a short call about the roles you're working on?\n\n"
   "Best regards,\n{Your name} · {LinkedIn}")),
  dict(id="apply-ru", t="4. Отклик в российское агентство", b=(
-  "Тема: {вакансия} — {имя}, дизайнер {упаковки / брендинга / персонажей}, опыт 8+ лет\n\n"
+  "Тема: {вакансия} — {имя}, дизайнер айдентики, опыт 8+ лет\n\n"
   "Здравствуйте, {имя}!\n\n"
-  "Откликаюсь на вакансию {вакансия} в {агентство}. Я дизайнер {упаковки / брендинга / персонажей} с опытом больше 8 лет, работа в агентстве с международными брендами ({бренд 1}, {бренд 2}).\n\n"
+  "Откликаюсь на вакансию {вакансия} в {агентство}. Я дизайнер айдентики с опытом больше 8 лет, работа в агентстве с международными брендами ({бренд 1}, {бренд 2}). Специализация — коллаборации: идентика коллаба целиком, от логотипа до упаковки и игрушек.\n\n"
   "Что могу дать вашей команде:\n"
   "• {реальный результат 1}\n"
   "• {реальный результат 2}\n"
-  "• Коллекционные игрушки и детская упаковка: {ссылка на кейс}\n\n"
+  "• Коллаборации и коллекционные серии: {ссылка на кейс}\n\n"
   "Портфолио: {ссылка} · резюме во вложении.\n"
   "Работаю удалённо из {город} ({часовой пояс}); на старт проекта и ключевые встречи могу приехать.\n\n"
   "Удобно ли созвониться на 15 минут? Тестовое задание тоже подходит.\n\n"

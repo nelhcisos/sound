@@ -2861,12 +2861,12 @@
 ],
 "steps": [
 {
-"t": "Формат: удалённо, на ключевые встречи — приезжаешь",
+"t": "Роль и формат: айдентика коллабораций, удалённо",
 "b": [
+"Роль: senior-дизайнер айдентики, специализация — коллаборации. Ты делаешь идентику коллаба целиком: логотип коллаба, упаковку, серию игрушек, визуал — и от своей IP (Ortho Pop), и в агентстве для чужих брендов. Первые цели — брендинговые агентства (JKR, Turner Duckworth, Chase, Boxer) и команды коллабораций (tms, Pop Mart, Superplastic).",
 "Пиши всем, в том числе на штатные вакансии с пометкой hybrid или «в офисе». В отклике сразу предлагай свой формат: работаешь удалённо из {город} ({часовой пояс}), на старт проекта и ключевые встречи приезжаешь — США, Европа, Азия. Кто-то откажет, кто-то согласится на удалёнку или контракт.",
 "Как дизайнеры работают удалённо: фриланс-пул агентства (агентство держит список проверенных людей и зовёт их на проекты); контракт на несколько месяцев с продлением или переходом в штат (contract-to-hire); удалённый штат. Входят туда через рекомендации, рекрутёров и сообщения креативным директорам.",
 "Оформление удалёнки: договор подряда с оплатой по инвойсу или EOR-сервис (Deel, Remote) — способ выбирает компания. Заранее проверь, как тебе смогут платить из твоей страны.",
-"Роль — по реальному опыту. Дизайн игрушки (3D-скульпт, литьё, стандарты EN71/ASTM) → tms Global Product Design. Упаковка, POP, печатные игрушки → Boxer (Happy Meal) и брендинговые агентства: JKR, Turner Duckworth, Chase.",
 "Деньги нужны сейчас — параллельно держи быстрый трек: удалённый фриланс и контракты (шаг 5). Вакансий tms по игрушкам — единицы в год: из четырёх найденных три уже закрыты."
 ]
 },
@@ -2934,22 +2934,22 @@
 {
 "id": "apply-en",
 "t": "1. Отклик на вакансию (англ.)",
-"b": "Subject: {Role} — {Your name}, {packaging / brand / character} designer, 8+ years\n\nHi {Name},\n\nI'm applying for the {Role} role at {Agency}. I'm a {packaging / brand / character} designer with 8+ years of experience, including agency work for international brands such as {Brand 1} and {Brand 2}.\n\nWhat I'd bring to your team:\n• {real result 1: what you designed, for whom, where it launched}\n• {real result 2}\n• Collectibles and kids' products: {one line about your concept case: sketches → 3D → printed prototype}\n\nPortfolio: {link} · CV attached.\nI work remotely from {city} ({time zone}) and travel for kick-offs and key meetings. If the role is office-based or hybrid, I'd be glad to discuss a remote or contract setup.\n\nI'd be glad to talk.\n\nBest regards,\n{Your name} · {LinkedIn}"
+"b": "Subject: {Role} — {Your name}, brand identity designer, 8+ years\n\nHi {Name},\n\nI'm applying for the {Role} role at {Agency}. I'm a brand identity designer with 8+ years of experience, including agency work for international brands such as {Brand 1} and {Brand 2}. I specialize in brand collaborations: the full identity of a collab, from the logo lockup to packaging, collectible toys and key visuals.\n\nWhat I'd bring to your team:\n• {real result 1: what you designed, for whom, where it launched}\n• {real result 2}\n• Collabs and collectibles: {one line about your case: identity → packaging → toys → printed prototype}\n\nPortfolio: {link} · CV attached.\nI work remotely from {city} ({time zone}) and travel for kick-offs and key meetings. If the role is office-based or hybrid, I'd be glad to discuss a remote or contract setup.\n\nI'd be glad to talk.\n\nBest regards,\n{Your name} · {LinkedIn}"
 },
 {
 "id": "linkedin-en",
 "t": "2. LinkedIn: креативному директору (англ., до 300 знаков)",
-"b": "Hi {Name}, I'm a {packaging / character} designer (8+ yrs, agency side, international brands). Your team's {project, e.g. Lil McDonald's} is a big inspiration. If you need a designer for toys or packaging (remote; full-time, contract or freelance), here's my portfolio: {link}. Thank you!"
+"b": "Hi {Name}, I'm a brand identity designer for collabs (8+ yrs, agency side, global brands). Love your team's {project, e.g. Lil McDonald's}. If you need help with collab identities, packaging or toys (remote: full-time, contract or freelance), here's my portfolio: {link}. Thanks!"
 },
 {
 "id": "recruiter-en",
 "t": "3. Рекрутёру (англ.)",
-"b": "Subject: {Packaging / character} designer, 8+ years — toys, collectibles, kids' packaging (remote)\n\nHi {Name},\n\nI'm a {packaging / brand / character} designer with 8+ years of experience on the agency side ({Brand 1}, {Brand 2}). I'm looking for {senior designer / design lead} roles in toys, collectibles and kids' packaging — remote: full-time, contract or freelance. I'm based in {city} ({time zone}) and travel for kick-offs and key meetings.\n\nPortfolio: {link} · CV attached.\n\nCould we have a short call about the roles you're working on?\n\nBest regards,\n{Your name} · {LinkedIn}"
+"b": "Subject: Senior brand identity designer, 8+ years — collabs, packaging, collectibles (remote)\n\nHi {Name},\n\nI'm a brand identity designer with 8+ years of experience on the agency side ({Brand 1}, {Brand 2}), focused on brand collaborations. I'm looking for senior brand / identity designer roles in collaborations, packaging and collectibles — remote: full-time, contract or freelance. I'm based in {city} ({time zone}) and travel for kick-offs and key meetings.\n\nPortfolio: {link} · CV attached.\n\nCould we have a short call about the roles you're working on?\n\nBest regards,\n{Your name} · {LinkedIn}"
 },
 {
 "id": "apply-ru",
 "t": "4. Отклик в российское агентство",
-"b": "Тема: {вакансия} — {имя}, дизайнер {упаковки / брендинга / персонажей}, опыт 8+ лет\n\nЗдравствуйте, {имя}!\n\nОткликаюсь на вакансию {вакансия} в {агентство}. Я дизайнер {упаковки / брендинга / персонажей} с опытом больше 8 лет, работа в агентстве с международными брендами ({бренд 1}, {бренд 2}).\n\nЧто могу дать вашей команде:\n• {реальный результат 1}\n• {реальный результат 2}\n• Коллекционные игрушки и детская упаковка: {ссылка на кейс}\n\nПортфолио: {ссылка} · резюме во вложении.\nРаботаю удалённо из {город} ({часовой пояс}); на старт проекта и ключевые встречи могу приехать.\n\nУдобно ли созвониться на 15 минут? Тестовое задание тоже подходит.\n\nС уважением,\n{имя} · {телефон / Telegram}"
+"b": "Тема: {вакансия} — {имя}, дизайнер айдентики, опыт 8+ лет\n\nЗдравствуйте, {имя}!\n\nОткликаюсь на вакансию {вакансия} в {агентство}. Я дизайнер айдентики с опытом больше 8 лет, работа в агентстве с международными брендами ({бренд 1}, {бренд 2}). Специализация — коллаборации: идентика коллаба целиком, от логотипа до упаковки и игрушек.\n\nЧто могу дать вашей команде:\n• {реальный результат 1}\n• {реальный результат 2}\n• Коллаборации и коллекционные серии: {ссылка на кейс}\n\nПортфолио: {ссылка} · резюме во вложении.\nРаботаю удалённо из {город} ({часовой пояс}); на старт проекта и ключевые встречи могу приехать.\n\nУдобно ли созвониться на 15 минут? Тестовое задание тоже подходит.\n\nС уважением,\n{имя} · {телефон / Telegram}"
 }
 ],
 "expos": [
