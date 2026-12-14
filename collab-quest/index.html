@@ -210,6 +210,29 @@ footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;pa
 .pedit{display:grid;gap:4px}
 .pedit .row{margin-top:0}
 #lb{border:0;padding:14px;max-width:min(96vw,1100px);max-height:94vh;background:var(--pearl);color:var(--ink);box-shadow:var(--bd),8px 8px 0 0 var(--shade)}
+#cbtn{position:absolute;right:max(16px,4vw);top:18px;z-index:5;width:64px;height:64px;padding:6px;border:0;cursor:pointer;background:var(--pearl);box-shadow:var(--bd),inset -4px -4px 0 0 var(--pearl3),6px 6px 0 0 var(--shade);display:grid;place-items:center}
+#cbtn svg{width:40px;height:40px;display:block;animation:cbob 1.6s steps(2) infinite}
+#cbtn b{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font:11px/1 var(--fp);background:var(--ink);color:var(--pearl);padding:4px 6px;white-space:nowrap}
+#cbtn.float{position:fixed;top:auto;bottom:18px;right:18px;z-index:30}
+#cbtn.float b{display:none}
+#cbtn i{position:absolute;top:-6px;right:-6px;width:14px;height:14px;background:var(--pink);box-shadow:0 0 0 3px var(--ink)}
+@keyframes cbob{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){#cbtn svg{animation:none}}
+#chat{border:0;padding:0;width:min(96vw,520px);max-height:min(88vh,720px);background:var(--pearl);color:var(--ink);box-shadow:var(--bd),8px 8px 0 0 var(--shade)}
+#chat[open]{display:flex;flex-direction:column}
+#chat::backdrop{background:rgba(42,31,61,.55)}
+.chh{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--pearl2);box-shadow:0 4px 0 0 var(--ink)}
+.chh svg{width:28px;height:28px}
+.chh h2{font-size:14px;flex:1}
+#chlog{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:12px;min-height:120px}
+.msg{max-width:86%;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.msg.me{align-self:flex-end;background:var(--sky2);box-shadow:var(--bd)}
+.msg.cl{align-self:flex-start;background:#fff;box-shadow:var(--bd),inset 4px 0 0 0 #d97757}
+.msg small{display:block;font:11px/1.4 var(--fp);color:var(--mute);margin-bottom:4px}
+.chempty{color:var(--mute);margin:auto 0;text-align:center}
+#chst{margin:0;padding:0 14px;min-height:1.5em;font-size:15px;color:var(--mute)}
+.chf{display:grid;grid-template-columns:1fr auto;gap:6px;padding:8px 10px 12px;align-items:end}
+#chin{min-height:64px;max-height:30vh;resize:vertical;width:100%;box-sizing:border-box}
 #lb::backdrop{background:rgba(42,31,61,.7)}
 #lbimg{display:block;max-width:100%;max-height:calc(94vh - 120px);margin:0 auto;object-fit:contain;background:var(--pearl2)}
 .lbbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin-top:10px}
@@ -230,6 +253,9 @@ footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;pa
  .chip{flex:none}
  .hero{height:auto;display:flex;flex-direction:column}
  #scene{position:relative;height:190px}
+ #cbtn{top:12px;right:12px;width:56px;height:56px}
+ #cbtn svg{width:34px;height:34px}
+ #chat{width:100vw;max-width:100vw;max-height:92vh;margin:auto 0 0}
  .hud{position:relative;left:auto;bottom:auto;width:auto;margin:-14px 16px 22px;padding:16px}
  .bar{grid-template-columns:1fr 2.4em}
  .bar .bt{grid-column:1/3;grid-row:2}
@@ -251,6 +277,7 @@ footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;pa
 
 <header class="hero">
  <canvas id="scene" aria-hidden="true"></canvas>
+ <button type="button" id="cbtn" aria-label="Написать Claude" title="Написать Claude"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#d97757" d="M7 1h2v5H7zM7 10h2v5H7zM1 7h5v2H1zM10 7h5v2h-5zM3 3h2v2H3zM5 5h2v2H5zM11 3h2v2h-2zM9 5h2v2H9zM3 11h2v2H3zM5 9h2v2H5zM11 11h2v2h-2zM9 9h2v2H9zM6 6h4v4H6z"/><path fill="#a8492c" d="M7 5h2v1H7zM7 10h2v1H7zM6 9h4v1H6z"/></svg><b>Claude</b><i hidden></i></button>
  <div class="hud box">
   <h1>Коллаб-квест</h1>
   <p class="sub">Квесты, портфолио, компании с контактами, соперники и тактика — в одном журнале.</p>
@@ -372,6 +399,12 @@ footer p{max-width:1240px;margin:0 auto;background:var(--pearl);display:table;pa
 
 <footer><p id="foot">Контакты проверены по официальным сайтам. Квесты и статусы сохраняются в этой странице.</p></footer>
 <div id="toast" class="box" role="status" aria-live="polite" hidden></div>
+<dialog id="chat" aria-labelledby="chtitle">
+ <div class="chh"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#d97757" d="M7 1h2v5H7zM7 10h2v5H7zM1 7h5v2H1zM10 7h5v2h-5zM3 3h2v2H3zM5 5h2v2H5zM11 3h2v2h-2zM9 5h2v2H9zM3 11h2v2H3zM5 9h2v2H5zM11 11h2v2h-2zM9 9h2v2H9zM6 6h4v4H6z"/><path fill="#a8492c" d="M7 5h2v1H7zM7 10h2v1H7zM6 9h4v1H6z"/></svg><h2 id="chtitle">Claude</h2><button class="btn mini" type="button" id="chclose">Закрыть</button></div>
+ <div id="chlog" aria-live="polite"></div>
+ <p id="chst"></p>
+ <form class="chf" id="chform"><textarea class="in" id="chin" rows="3" placeholder="Задание или правка для Claude…" aria-label="Сообщение для Claude" maxlength="3500"></textarea><button class="btn sun" type="submit" id="chsend">Отправить</button></form>
+</dialog>
 <dialog id="lb" aria-label="Просмотр фото">
  <img id="lbimg" alt="">
  <div class="lbbar"><button class="btn" type="button" id="lbprev">Назад</button><span id="lbcap"></span><button class="btn" type="button" id="lbnext">Дальше</button><button class="btn sun" type="button" id="lbclose">Закрыть</button></div>
@@ -487,10 +520,88 @@ function connect(){
   clearTimeout(slow);
   if (!d) { off('Галочки и статусы сейчас не сохраняются — открой страницу на claude.ai, войдя в аккаунт.'); return; }
   S.db = d; S.live = true; setNote('qnote', '');
-  listen('quests'); listen('status'); listen('mine'); listen('pf');
+  listen('quests'); listen('status'); listen('mine'); listen('pf'); chatListen();
  }, () => { clearTimeout(slow); off('Хранилище не подключилось — обнови страницу позже.'); });
+ Promise.resolve(cl.use('comments')).then(c => { S.cm = c || null; CH.asked = true; chatUi(); }, () => { S.cm = null; CH.asked = true; chatUi(); });
  Promise.resolve(cl.use('assets')).then(a => { S.assets = a || null; assetsAsked = true; renderUploadUi(); if (S.pf.size) { for (const el of pfCache.values()) el.sig = ''; renderPf(); } }, () => { assetsAsked = true; renderUploadUi(); });
 }
+
+/* ---------- Мини-чат с Claude ---------- */
+const CH = {msgs:[], thread:null, busy:false, seen:0, asked:false};
+function chStatus(t){ $('#chst').textContent = t || ''; }
+function chatUi(){
+ if (!$('#chat').open) return;
+ if (!window.claude || typeof window.claude.use !== 'function') chStatus('Чат работает, когда страница открыта на claude.ai.');
+ else if (!S.cm && !CH.asked) chStatus('Подключаюсь к Claude…');
+ else if (!S.cm) chStatus('Отправка Claude недоступна в этом окне — открой страницу на claude.ai в своём аккаунте.');
+}
+function chatListen(tries = 0){
+ S.db.collection('chat').onSnapshot(snap => {
+  const a = []; for (const d of snap.docs) { const v = d.data(); if (v && typeof v.t === 'string') a.push({id:d.id, ...v}); }
+  a.sort((x, y) => (x.at || 0) - (y.at || 0));
+  CH.msgs = a;
+  for (let i = a.length - 1; i >= 0; i--) if (a[i].who === 'me' && a[i].th) { CH.thread = CH.thread || a[i].th; break; }
+  chatRender();
+ }, err => { if (!HARD.includes(err && err.code) && tries < 2) setTimeout(() => chatListen(tries + 1), 3000); });
+}
+const chTime = t => t ? new Date(t).toLocaleString('ru-RU', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
+function chatRender(){
+ const log = $('#chlog'), atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+ log.textContent = '';
+ if (!CH.msgs.length) { const p = document.createElement('p'); p.className = 'chempty'; p.textContent = 'Пиши задания и правки — они придут Claude в чат, ответ появится здесь.'; log.append(p); }
+ for (const m of CH.msgs) {
+  const d = document.createElement('div'); d.className = 'msg ' + (m.who === 'claude' ? 'cl' : 'me');
+  const sm = document.createElement('small'); sm.textContent = (m.who === 'claude' ? 'Claude' : 'Я') + ' · ' + chTime(m.at);
+  d.append(sm, document.createTextNode(m.t)); log.append(d);
+ }
+ if (atEnd || !$('#chat').open) log.scrollTop = log.scrollHeight;
+ const last = CH.msgs[CH.msgs.length - 1];
+ $('#cbtn i').hidden = !(last && last.who === 'claude' && (last.at || 0) > CH.seen && !$('#chat').open);
+ if ($('#chat').open && last) CH.seen = last.at || 0;
+}
+const CHERR = {
+ consent_required:'Нужно разрешить странице писать от твоего имени — нажми «Отправить» ещё раз и подтверди.',
+ forbidden:'Из этого окна писать Claude нельзя.', rate_limited:'Слишком часто — подожди минуту.',
+ claude_unavailable:'Claude сейчас не на связи — сообщение не отправлено, текст сохранён.',
+ thread_limit:'В приложении закончилось место под переписки — сообщение не отправлено.',
+ invalid:'Текст не подошёл (слишком длинный или со странными символами).'
+};
+const CHCAN = {writers_only:'Писать Claude может только владелец страницы.', no_session:'Чат с Claude сейчас закрыт — открой его в Claude, и отправь снова. Текст сохранён.', off:'Отправка Claude здесь недоступна.'};
+async function chSend(ev){
+ ev.preventDefault();
+ const t = $('#chin').value.trim();
+ if (!t || CH.busy) return;
+ if (!S.cm) { chatUi(); return; }
+ CH.busy = true; $('#chsend').disabled = true; chStatus('Отправляю…');
+ try {
+  const can = await S.cm.canSendToClaude();
+  if (can !== 'available') { chStatus(CHCAN[can] || CHCAN.off); return; }
+  let r = null;
+  if (CH.thread) {
+   try { r = await S.cm.sendToClaude({threadId: CH.thread, text: t}); }
+   catch (e) { if (!(e && (e.code === 'reply_limit' || e.code === 'not_found'))) throw e; CH.thread = null; }
+  }
+  if (!r) { const anchor = await S.cm.anchorFor($('#scene')); r = await S.cm.sendToClaude({anchor, text: t}); }
+  CH.thread = r.threadId;
+  $('#chin').value = '';
+  chStatus('Отправлено — Claude ответит здесь.');
+  if (S.db) {
+   const id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+   try { await S.db.doc('chat/' + id).set({who:'me', t, at: Date.now(), th: r.threadId}); }
+   catch (e) { chStatus('Отправлено Claude, но в журнал чата не записалось.'); }
+  }
+ } catch (e) {
+  chStatus(CHERR[e && e.code] || 'Не отправилось — попробуй ещё раз. Текст сохранён.');
+ } finally { CH.busy = false; $('#chsend').disabled = false; }
+}
+$('#cbtn').addEventListener('click', () => { const d = $('#chat'); d.showModal(); chatUi(); chatRender(); $('#chlog').scrollTop = $('#chlog').scrollHeight; $('#chin').focus(); });
+$('#chclose').addEventListener('click', () => $('#chat').close());
+$('#chat').addEventListener('close', () => { chatRender(); $('#cbtn').focus({preventScroll:true}); });
+$('#chat').addEventListener('click', e => { if (e.target === $('#chat')) $('#chat').close(); });
+$('#chform').addEventListener('submit', chSend);
+$('#chin').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('#chform').requestSubmit(); });
+if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => $('#cbtn').classList.toggle('float', !en.isIntersecting), {threshold:0}).observe($('#scene'));
+chatRender();
 
 /* ---------- HUD ---------- */
 function renderHud(){
