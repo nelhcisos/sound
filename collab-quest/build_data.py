@@ -53,7 +53,7 @@ dict(id="mcd-us", n="McDonald's США", t=1, s="food", m="world", c="США", v
  fmt=["project", "collab"],
  role="Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
  who="Cactus Plant Flea Market (2022), Kerwin Frost (2023), глобальная Lil McDonald's (tms, Boxer).",
- how="Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's).",
+ how="Важно: пресс-служба — для журналистов, дизайнеров через неё не нанимают. Игрушки и коллаборации Happy Meal делает агентство tms (вместе с Boxer) — главный путь туда: вакансия или inventor relations. Сюда — только как дополнение: короткое письмо с готовым концептом для этой страны.",
  ct=[c("mail", "press@us.mcd.com", "Корпоративная пресс-служба", "https://corporate.mcdonalds.com/corpmcd/contact.html")]),
 
 dict(id="mcd-uk", n="McDonald's Великобритания", t=1, s="food", m="world", c="Великобритания", vs="",
@@ -61,7 +61,7 @@ dict(id="mcd-uk", n="McDonald's Великобритания", t=1, s="food", m=
  fmt=["project", "collab"],
  role="Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
  who="Местные Happy Meal с британскими IP; Boxer Brand Design (Лондон) — Lil McDonald's.",
- how="Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's).",
+ how="Важно: пресс-служба — для журналистов, дизайнеров через неё не нанимают. Игрушки и коллаборации Happy Meal делает агентство tms (вместе с Boxer) — главный путь туда: вакансия или inventor relations. Сюда — только как дополнение: короткое письмо с готовым концептом для этой страны.",
  ct=[c("mail", "pressoffice@uk.mcd.com", "Пресс-офис, тел. 0203 892 1000", "https://www.mcdonalds.com/gb/en-gb/newsroom.html", "press")]),
 
 dict(id="mcd-de", n="McDonald's Германия", t=1, s="food", m="world", c="Германия", vs="",
@@ -69,7 +69,7 @@ dict(id="mcd-de", n="McDonald's Германия", t=1, s="food", m="world", c="
  fmt=["project", "collab"],
  role="Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
  who="Локальные Happy Meal-коллекции с лицензиями.",
- how="Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's).",
+ how="Важно: пресс-служба — для журналистов, дизайнеров через неё не нанимают. Игрушки и коллаборации Happy Meal делает агентство tms (вместе с Boxer) — главный путь туда: вакансия или inventor relations. Сюда — только как дополнение: короткое письмо с готовым концептом для этой страны.",
  ct=[c("mail", "presse@mcdonalds.de", "Пресс-служба, тел. 089/78594-519", "https://www.mcdonalds.com/de/de-de/GermanyNewsroom/Pressekontakt.html"), c("mail", "service@mcdonalds.de", "Сервис для гостей (запасной)", "https://www.mcdonalds.com/de/de-de/GermanyNewsroom/Pressekontakt.html")]),
 
 dict(id="mcd-fr", n="McDonald's Франция", t=1, s="food", m="world", c="Франция", vs="",
@@ -77,7 +77,7 @@ dict(id="mcd-fr", n="McDonald's Франция", t=1, s="food", m="world", c="Ф
  fmt=["project", "collab"],
  role="Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
  who="Пресс-релизы McDonald's France ведёт PR-агентство Plead.",
- how="Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's). Отдельной почты пресс-службы на сайте нет: в релизах указаны сотрудники агентства Plead (адреса 2019–2023, могли устареть).",
+ how="Важно: пресс-служба — для журналистов, дизайнеров через неё не нанимают. Игрушки и коллаборации Happy Meal делает агентство tms (вместе с Boxer) — главный путь туда: вакансия или inventor relations. Сюда — только как дополнение: короткое письмо с готовым концептом для этой страны. Отдельной почты пресс-службы на сайте нет: в релизах указаны сотрудники агентства Plead (адреса 2019–2023, могли устареть).",
  ct=[c("site", "https://www.plead.fr/", "PR-агентство Plead (ведёт прессу McDonald's France)", "https://eu-assets.contentstack.com/v3/assets/blt5004e64d3579c43f/bltbed7553ff8dc5f2a/686285cc7ff9d883e0d358ec/CP_Croquez_Le_Monde.pdf", "press")]),
 
 dict(id="mcd-ca", n="McDonald's Канада", t=1, s="food", m="world", c="Канада", vs="",
@@ -85,7 +85,7 @@ dict(id="mcd-ca", n="McDonald's Канада", t=1, s="food", m="world", c="Ка
  fmt=["project", "collab"],
  role="Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
  who="Локальные Happy Meal; отдел Corporate Relations.",
- how="Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's).",
+ how="Важно: пресс-служба — для журналистов, дизайнеров через неё не нанимают. Игрушки и коллаборации Happy Meal делает агентство tms (вместе с Boxer) — главный путь туда: вакансия или inventor relations. Сюда — только как дополнение: короткое письмо с готовым концептом для этой страны.",
  ct=[c("mail", "media.relations@ca.mcd.com", "Media Relations (пн–пт, 9–17 EST)", "https://www.mcdonalds.com/ca/en-ca/newsroom/media-contacts.html", "press")]),
 
 dict(id="mcd-au", n="McDonald's Австралия (Macca's)", t=1, s="food", m="world", c="Австралия", vs="",
@@ -93,7 +93,7 @@ dict(id="mcd-au", n="McDonald's Австралия (Macca's)", t=1, s="food", m=
  fmt=["project", "collab"],
  role="Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
  who="Прессу ведёт агентство Mango Communications.",
- how="Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's). Своей медиа-почты у Macca's нет: релизы направляют в агентство Mango (данные 2023 года).",
+ how="Важно: пресс-служба — для журналистов, дизайнеров через неё не нанимают. Игрушки и коллаборации Happy Meal делает агентство tms (вместе с Boxer) — главный путь туда: вакансия или inventor relations. Сюда — только как дополнение: короткое письмо с готовым концептом для этой страны. Своей медиа-почты у Macca's нет: релизы направляют в агентство Mango (данные 2023 года).",
  ct=[c("site", "https://www.thisismango.com.au/", "PR-агентство Mango (ведёт прессу Macca's)", "https://mcdonalds.com.au/sites/mcdonalds.com.au/files/Maccas%20Cheesy%20range%20is%20back%20by%20popular%20demand_1.pdf", "press")]),
 
 dict(id="mcd-nz", n="McDonald's Новая Зеландия", t=1, s="food", m="world", c="Новая Зеландия", vs="",
@@ -101,7 +101,7 @@ dict(id="mcd-nz", n="McDonald's Новая Зеландия", t=1, s="food", m="
  fmt=["project", "collab"],
  role="Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
  who="Локальные Happy Meal.",
- how="Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's).",
+ how="Важно: пресс-служба — для журналистов, дизайнеров через неё не нанимают. Игрушки и коллаборации Happy Meal делает агентство tms (вместе с Boxer) — главный путь туда: вакансия или inventor relations. Сюда — только как дополнение: короткое письмо с готовым концептом для этой страны.",
  ct=[c("mail", "Media@nz.mcd.com", "Медиа-запросы, тел. (09) 539 4300", "https://www.mcdonalds.com/nz/en-nz/news-competitions/news/media.html")]),
 
 dict(id="mcd-jp", n="McDonald's Япония", t=1, s="food", m="world", c="Япония", vs="",
@@ -109,7 +109,7 @@ dict(id="mcd-jp", n="McDonald's Япония", t=1, s="food", m="world", c="Яп
  fmt=["project", "collab"],
  role="Персональное письмо с концептом коллекции Happy Meal для этой страны: игрушки, коробка, промо.",
  who="Коллаборации с крупнейшими японскими IP (Sanrio, Pokémon, Doraemon).",
- how="Пиши персонально: упомяни последние Happy Meal этой страны и покажи кейс новой коллекции (игрушки + коробка + digital). Пресс-служба передаёт предложения в маркетинг; параллельно — агентства tms и Boxer (карточка McDonald's). Почты нет — только форма для СМИ на сайте; письмо лучше на японском + английский.",
+ how="Важно: пресс-служба — для журналистов, дизайнеров через неё не нанимают. Игрушки и коллаборации Happy Meal делает агентство tms (вместе с Boxer) — главный путь туда: вакансия или inventor relations. Сюда — только как дополнение: короткое письмо с готовым концептом для этой страны. Почты нет — только форма для СМИ на сайте; письмо лучше на японском + английский.",
  ct=[c("form", "https://www.mcdonalds.co.jp/company/news/", "Пресс-центр: «取材・お問い合わせフォーム» (форма для СМИ)", "https://www2.jpx.co.jp/disc/27020/140120250605582286.pdf", "press")]),
 
 dict(id="vkusnoitochka", n="Вкусно — и точка", t=1, s="food", m="ru", c="Россия", vs="",
@@ -339,14 +339,36 @@ dict(id="konfitrade", n="Конфитрейд (SweetBox)", t=2, s="sweets", m="r
 
 # ───────────── фастфуд и кафе ─────────────
 dict(id="tms", n="tms", t=3, s="agency", m="world", c="Великобритания / мир", vs="",
- what="Ведущее агентство Happy Meal: стратегия, ритейл и digital, разработка и производство игрушек. В 2025 вело глобальный запуск Lil McDonald's.",
+ what="Главное агентство Happy Meal в мире (раньше называлось The Marketing Store): стратегия, дизайн и производство игрушек, отвечает за закупку и выпуск игрушек Happy Meal. Миньоны «Гадкий я 4» (2024), «Minecraft в кино» (2025), Lil McDonald's (2025), Squishmallows, Pet Simulator.",
  fmt=["project", "job"],
  role="Внешний автор концептов игрушек (inventor relations) или дизайнер в штате.",
  who="Boxer Brand Design (их дизайн-подразделение), сеть изобретателей и дизайнеров.",
  how="В форме на сайте выбери причину New Business или Careers; в письме — концепт игрушки с игровой механикой и коробкой.",
  ct=[c("mail", "tmsmarketing@tmsw.com", "Общая почта (если форма не работает)", "https://www.tmsw.com/contact-us/"),
      c("form", "https://www.tmsw.com/contact-us/", "Форма: New Business / Careers", "https://www.tmsw.com/contact-us/"),
-     c("jobs", "https://careers.morganstreet.com/tms", "Вакансии tms", "https://www.tmsw.com/")]),
+     c("jobs", "https://careers.morganstreet.com/tms", "Вакансии tms", "https://www.tmsw.com/"),
+     c("jobs", "https://builtin.com/company/tms", "Вакансии tms: Toy Designer, Junior Toy Designer (Лондон, Чикаго)", "https://builtin.com/company/tms", "press"),
+     c("site", "https://www.tmsw.com/?p=5794", "Кейс: Миньоны «Гадкий я 4» × Happy Meal", "https://www.tmsw.com/?p=5794"),
+     c("site", "https://www.tmsw.com/trending/tms-and-mcdonalds-enter-the-world-of-a-minecraft-movie-for-its-latest-global-campaign", "Кейс: Minecraft × Happy Meal", "https://www.tmsw.com/trending/tms-and-mcdonalds-enter-the-world-of-a-minecraft-movie-for-its-latest-global-campaign")]),
+
+dict(id="barkleyokrp", n="BarkleyOKRP (Burger King)", t=3, s="agency", m="world", c="США, Чикаго", vs="",
+ what="Креативное агентство Burger King в США: реклама коллаборации со «Спанч Бобом» (2025) — ролики, упаковка, детский набор с игрушками. Кто делает сами игрушки BK к фильмам (Черепашки-ниндзя, «Мандалорец и Грогу», «Щенячий патруль», 2026) — не раскрыто.",
+ fmt=["job", "project"],
+ role="Дизайнер, арт-директор по кампаниям фастфуда и коллаборациям с фильмами.",
+ who="Burger King (креативное агентство с 2022 — OKRP, теперь BarkleyOKRP).",
+ how="Вакансии на их Greenhouse; в портфолио — кейс коллаборации бренда с фильмом.",
+ ct=[c("jobs", "https://job-boards.greenhouse.io/barkleyokrp", "Вакансии BarkleyOKRP", "https://job-boards.greenhouse.io/barkleyokrp/jobs/6112659004"),
+     c("site", "https://www.aaaa.org/agency-profile/a4O5Y000001ukfk/barkleyokrp-chicago", "Профиль офиса в Чикаго (тел. 312-226-6144)", "https://www.aaaa.org/agency-profile/a4O5Y000001ukfk/barkleyokrp-chicago", "press"),
+     c("site", "https://www.marketingdive.com/news/burger-kings-cmo-on-how-a-spongebob-collab-cuts-across-generations/806434/", "Кейс: Burger King × «Спанч Боб»", "https://www.marketingdive.com/news/burger-kings-cmo-on-how-a-spongebob-collab-cuts-across-generations/806434/", "press")]),
+
+dict(id="rore", n="ГК «Родная речь» (RORE)", t=3, s="agency", m="ru", c="Россия", vs="",
+ what="Группа рекламных и брендинговых агентств; делала логотип и фирменный стиль «Вкусно — и точка».",
+ fmt=["job"],
+ role="Дизайнер, младший арт-директор, коммуникационный дизайнер.",
+ who="«Вкусно — и точка» (айдентика и упаковка).",
+ how="Вакансии на hh.ru и Хабр Карьере; тестовое задание почти всегда.",
+ ct=[c("jobs", "https://career.habr.com/companies/roregroup", "Хабр Карьера", "https://career.habr.com/companies/roregroup", "press"),
+     c("jobs", "https://hh.ru/vacancy/135944702", "Вакансия Junior Art Director (hh.ru)", "https://hh.ru/vacancy/135944702", "press")]),
 
 dict(id="boxer", n="Boxer Brand Design", t=3, s="agency", m="world", c="Великобритания", vs="",
  what="Дизайн-подразделение tms: нарисовало всю коллекцию Lil McDonald's Happy Meal (2025).",
@@ -848,6 +870,11 @@ expos = [
 ]
 
 steps = [
+ dict(t="Главное: пиши в агентства, а не в бренды", b=[
+  "Игрушки и коллаборации с фильмами делают агентства: Happy Meal → tms (с Boxer), Burger King → BarkleyOKRP (реклама), «Вкусно — и точка» → «Родная речь» (айдентика).",
+  "Студия фильма продаёт лицензию → сеть нанимает агентство → агентство придумывает и производит игрушки и упаковку. Дизайнеры работают в агентстве.",
+  "Путь дизайнера: концепт-кейс на Behance (с подписью «Concept / unofficial») → отклик на вакансию агентства → тестовое задание.",
+  "Пресс-службы брендов — для журналистов; туда писать только как дополнение."]),
  dict(t="Выбери вход для каждой компании", b=[
   "Своя IP → Pop Mart, 52TOYS, TOP TOY, Kidrobot, Superplastic: им нужен персонаж с миром и серией.",
   "Проект через агентство → Happy Meal (tms, Boxer), M&M's (JKR, BBDO), Nesquik (Chase, FutureBrand).",
