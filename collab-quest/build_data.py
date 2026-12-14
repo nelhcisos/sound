@@ -888,10 +888,12 @@ expos = [
 ]
 
 steps = [
- dict(t="Сначала реши две вещи — от них зависит всё", b=[
-  "Где можешь работать официально. Штатные места в tms и Boxer — гибрид в Лондоне, Чикаго и других офисах; о визе в вакансиях ни слова. Нет права на работу в стране — западные агентства реальны как фриланс или контракт на удалёнке.",
-  "Какая роль совпадает с реальным опытом. Дизайн игрушки (3D-скульпт, литьё, стандарты EN71/ASTM) → tms Global Product Design. Упаковка, POP, печатные игрушки → Boxer (Happy Meal) и брендинговые агентства: JKR, Turner Duckworth, Chase.",
-  "Нужны деньги сейчас — параллельно держи быстрый трек: фриланс и вакансии там, где можешь работать официально. Вакансий tms по игрушкам — единицы в год: из четырёх найденных три уже закрыты."]),
+ dict(t="Формат: удалённо, на ключевые встречи — приезжаешь", b=[
+  "Пиши всем, в том числе на штатные вакансии с пометкой hybrid или «в офисе». В отклике сразу предлагай свой формат: работаешь удалённо из {город} ({часовой пояс}), на старт проекта и ключевые встречи приезжаешь — США, Европа, Азия. Кто-то откажет, кто-то согласится на удалёнку или контракт.",
+  "Как дизайнеры работают удалённо: фриланс-пул агентства (агентство держит список проверенных людей и зовёт их на проекты); контракт на несколько месяцев с продлением или переходом в штат (contract-to-hire); удалённый штат. Входят туда через рекомендации, рекрутёров и сообщения креативным директорам.",
+  "Оформление удалёнки: договор подряда с оплатой по инвойсу или EOR-сервис (Deel, Remote) — способ выбирает компания. Заранее проверь, как тебе смогут платить из твоей страны.",
+  "Роль — по реальному опыту. Дизайн игрушки (3D-скульпт, литьё, стандарты EN71/ASTM) → tms Global Product Design. Упаковка, POP, печатные игрушки → Boxer (Happy Meal) и брендинговые агентства: JKR, Turner Duckworth, Chase.",
+  "Деньги нужны сейчас — параллельно держи быстрый трек: удалённый фриланс и контракты (шаг 5). Вакансий tms по игрушкам — единицы в год: из четырёх найденных три уже закрыты."]),
  dict(t="Путь А (главный): работа в агентстве или студии", b=[
   "Happy Meal: tms — дизайн и производство игрушек; Boxer — всё печатное (упаковка, POP, плюш). Burger King: BarkleyOKRP — реклама. FMCG-бренды: JKR, Turner Duckworth, Chase, FutureBrand.",
   "Ещё озёра: компании игрушек и коллекционных фигурок (Pop Mart, 52TOYS, Mighty Jaxx, Superplastic, Kidrobot) и внутренние дизайн-команды брендов (Яндекс, Mars, Google).",
@@ -909,7 +911,9 @@ steps = [
   "tms: careers.morganstreet.com/tms, агрегаторы BuiltIn и Flexa, LinkedIn (фильтр по компании).",
   "Рекрутёры индустрии игрушек: Nigel Wright (UK/США), ToyJobs (США); вакансии в журнале Toy World. Контакты — во вкладке «Компании».",
   "LinkedIn: креативные и дизайн-директора нужных команд — короткое сообщение со ссылкой (шаблон ниже).",
-  "Фриланс: заказы на дизайн игрушек и детской упаковки — примерно $40–60 в час. Upwork не работает в России с 2022 года."]),
+  "Фриланс-пул агентства: напиши креативному директору или тому, кто ведёт фрилансеров (resource / talent manager): «если нужен дизайнер на проект — работаю удалённо». Напомни бывшим коллегам и клиентам, что берёшь проекты: рекомендации — частый вход.",
+  "Удалённые и контрактные вакансии по игрушкам и упаковке в 2026 году были у Youtooz, Flybar, на DynamicsATS и Virtual Vocations; часть — только для отдельных стран, смотри условия. Ищи: remote / contract / freelance + toy packaging / collectibles.",
+  "Ставка фрилансера в упаковке — примерно $24–62 в час (ZipRecruiter); с опытом 8+ лет целься в верх диапазона. Upwork не работает в России с 2022 года."]),
  dict(t="Ритм", b=[
   "10–15 откликов в неделю: вакансии + сообщения директорам + рекрутёры.",
   "Одно напоминание через 7–10 дней, максимум два.",
@@ -933,17 +937,17 @@ pitches = [
   "• {real result 2}\n"
   "• Collectibles and kids' products: {one line about your concept case: sketches → 3D → printed prototype}\n\n"
   "Portfolio: {link} · CV attached.\n"
-  "I'm based in {city, time zone} and {have the right to work in … / can work remotely or on contract}.\n\n"
+  "I work remotely from {city} ({time zone}) and travel for kick-offs and key meetings. If the role is office-based or hybrid, I'd be glad to discuss a remote or contract setup.\n\n"
   "I'd be glad to talk.\n\n"
   "Best regards,\n{Your name} · {LinkedIn}")),
  dict(id="linkedin-en", t="2. LinkedIn: креативному директору (англ., до 300 знаков)", b=(
   "Hi {Name}, I'm a {packaging / character} designer (8+ yrs, agency side, international brands). Your team's {project, e.g. Lil McDonald's} is a big inspiration. "
-  "If you need a designer for toys or packaging — full-time or freelance — here's my portfolio: {link}. Thank you!")),
+  "If you need a designer for toys or packaging (remote; full-time, contract or freelance), here's my portfolio: {link}. Thank you!")),
  dict(id="recruiter-en", t="3. Рекрутёру (англ.)", b=(
-  "Subject: {Packaging / character} designer, 8+ years — toys, collectibles, kids' packaging\n\n"
+  "Subject: {Packaging / character} designer, 8+ years — toys, collectibles, kids' packaging (remote)\n\n"
   "Hi {Name},\n\n"
   "I'm a {packaging / brand / character} designer with 8+ years of experience on the agency side ({Brand 1}, {Brand 2}). "
-  "I'm looking for {senior designer / design lead} roles in toys, collectibles and kids' packaging — full-time or contract, {location / remote}.\n\n"
+  "I'm looking for {senior designer / design lead} roles in toys, collectibles and kids' packaging — remote: full-time, contract or freelance. I'm based in {city} ({time zone}) and travel for kick-offs and key meetings.\n\n"
   "Portfolio: {link} · CV attached.\n\n"
   "Could we have a short call about the roles you're working on?\n\n"
   "Best regards,\n{Your name} · {LinkedIn}")),
@@ -955,7 +959,8 @@ pitches = [
   "• {реальный результат 1}\n"
   "• {реальный результат 2}\n"
   "• Коллекционные игрушки и детская упаковка: {ссылка на кейс}\n\n"
-  "Портфолио: {ссылка} · резюме во вложении.\n\n"
+  "Портфолио: {ссылка} · резюме во вложении.\n"
+  "Работаю удалённо из {город} ({часовой пояс}); на старт проекта и ключевые встречи могу приехать.\n\n"
   "Удобно ли созвониться на 15 минут? Тестовое задание тоже подходит.\n\n"
   "С уважением,\n{имя} · {телефон / Telegram}")),
 ]
