@@ -722,6 +722,49 @@ rivals = [
   src="https://us.mightyjaxx.com/careers"),
 ]
 
+# Работы соперников: проверенные страницы с фото + готовые поиски картинок.
+from urllib.parse import quote_plus
+def pin(q): return ("Pinterest: " + q, "https://www.pinterest.com/search/pins/?q=" + quote_plus(q))
+def yim(q): return ("Картинки Яндекса: " + q, "https://yandex.ru/images/search?text=" + quote_plus(q))
+WK = {
+ "pm-artists": [("Kasing Lung — Instagram @kasinglung", "https://www.instagram.com/kasinglung/"),
+   ("Kasing Lung — страница в Kaikai Kiki", "https://www.kaikaikiki.com/en/artists/kasing-lung/"),
+   ("Kenny Wong (Molly) — каталог фигурок", "https://trampt.com/artist/kenny-wong-kRGddovg-c0LJG"),
+   ("Skullpanda (Xiong Miao) — каталог фигурок", "https://trampt.com/artists/14602/skullpanda/items"),
+   pin("Labubu The Monsters Kasing Lung"), pin("Skullpanda Pop Mart"), pin("Hirono Pop Mart Lang"),
+   pin("Dimoo Pop Mart"), pin("Molly Kenny Wong Pop Mart"), pin("Peach Riot Pop Mart"), pin("Azura Pop Mart")],
+ "pm-opencall": [("Художники Pop Mart — IP Artist Zone", "https://www.popmart.com/us/ip-artist-zone"), pin("Pop Mart new artist series 2026")],
+ "52-ip": [pin("52TOYS blind box"), pin("52TOYS Panda Roll"), yim("52TOYS фигурки")],
+ "tms-inv": [("Сайт tms", "https://www.tmsw.com/"), pin("Happy Meal toys tms")],
+ "lil-mcd": [("Кейс tms: Lil McDonald's", "https://www.tmsw.com/trending/tms-launches-the-global-lil-mcdonalds-happy-meal-at-mcdonalds/"),
+   ("Boxer Brand Design — работы", "https://www.boxerbranddesign.com/"), pin("Lil McDonald's Happy Meal 2025")],
+ "cpfm": [("The Dieline: коробка и фигурки", "https://thedieline.com/cactus-plant-flea-market-and-mcdonalds-team-up-to-repackage-the-happy-meal-but-for-adults-only/"),
+   ("Кейс агентства Wieden+Kennedy", "https://www.wk.com/work/mcdonalds-cactus-plant-flea-market"), pin("Cactus Plant Flea Market McDonald's box")],
+ "kerwin": [("McDonald's: Kerwin Frost Box", "https://corporate.mcdonalds.com/corpmcd/our-stories/article/step-into-frostway-thekerwinfrostbox-mcdonalds.html"),
+   ("Highsnobiety: фигурки McNugget Buddies", "https://www.highsnobiety.com/p/mcdonalds-adult-happy-meal-kerwin-frost"), pin("Kerwin Frost McNugget Buddies")],
+ "td-hm": [("Turner Duckworth — работы", "https://turnerduckworth.com/"), pin("Turner Duckworth Happy Meal")],
+ "jkr-mms": [("Design Week: ребрендинг M&M's", "https://www.designweek.co.uk/issues/17-23-january-2022/mms-update/"), pin("JKR M&M's rebrand 2022")],
+ "mms-collabs": [pin("M&M's limited edition packaging collab"), pin("M&M's Marvel 2026 packs")],
+ "nesquik-ag": [("FutureBrand: кролик Квики", "https://creativepool.com/futurebrand/news/a-new-age-for-nesquiks-iconic-mascot--behindthebrand.28744"), pin("Nesquik packaging redesign Quicky")],
+ "rodnaya": [("Skillbox: упаковка «Вкусно — и точка»", "https://skillbox.ru/media/design/kompaniya-vkusno-i-tochka-obnovila-dizayn-upakovki/"), yim("Вкусно и точка упаковка дизайн")],
+ "kidz-ip": [yim("Кидз Комбо игрушки коллекция"), yim("Вкусно и точка Помогучики игрушки")],
+ "rostics-ip": [yim("Rostic's игрушки Чебурашка коллекция"), yim("Ростикс игрушки Смешарики")],
+ "riki-bb": [yim("Смешарики blind box фигурки 2026"), pin("Smeshariki blind box")],
+ "labubu-chl": [yim("Чистая линия пломбир Лабубу упаковка")],
+ "kiberderevnya": [("Хабр: Станция «Кибердеревня»", "https://habr.com/en/news/763876"), yim("Яндекс Станция Кибердеревня")],
+ "lavka100": [("Skillbox: упаковка «Лавка 100»", "https://skillbox.ru/media/design/dizayn-dlya-yandeks-lavki-razrabotala-neyroset-shedevrum/"), yim("Лавка 100 упаковка")],
+ "superplastic-c": [("Superplastic — о компании и коллабы", "https://superplastic.co/pages/about"), pin("Superplastic Janky Guggimon"), pin("SuperGucci Superplastic")],
+ "konfitrade-c": [yim("SweetBox мармелад с игрушкой"), yim("Крафтеры Конфитрейд")],
+ "teremok-rm": [yim("Теремок Русский музей десерты сказки Пушкина")],
+ "f-un": [("Finding Unicorn — каталог фигурок", "https://www.trampt.com/manufacturer/f-un-finding-unicorn-cJaX-g-CiX5I88"), pin("Finding Unicorn Molinta"), pin("ZhiZhi Finding Unicorn")],
+ "doodlers": [("Архив Google Doodles", "https://doodles.google/"), pin("Google Doodle illustration")],
+ "mj-roles": [("Mighty Jaxx — магазин", "https://us.mightyjaxx.com/"), pin("Mighty Jaxx art toy")],
+}
+for r in rivals:
+    r["wk"] = [{"l": l, "u": u} for l, u in WK.get(r["id"], [])]
+    assert all(x["u"].startswith("https://") for x in r["wk"])
+assert set(WK) <= {r["id"] for r in rivals}
+
 steps = [
  dict(t="Выбери вход для каждой компании", b=[
   "Своя IP → Pop Mart, 52TOYS, TOP TOY, Kidrobot, Superplastic: им нужен персонаж с миром и серией.",

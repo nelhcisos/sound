@@ -141,6 +141,12 @@ main{max-width:1240px;margin:0 auto;padding:30px max(16px,4vw) 56px}
 .rv .rk{font-size:14px;color:var(--mute)}
 .rv .les{background:#e9fbf5;box-shadow:inset 4px 0 0 0 var(--grass);padding:8px 10px;font-size:16px}
 .rv .src{font-size:14px}
+.wk{margin-top:12px}
+.wk>b{font:12px/1.4 var(--fp);display:block;margin-bottom:6px}
+.wkl{display:flex;flex-wrap:wrap;gap:4px}
+.wka{display:inline-flex;align-items:center;min-height:40px;padding:6px 10px;margin:4px;font:600 15px/1.25 var(--fb);color:var(--ink);text-decoration:none;background:#fff;box-shadow:var(--bd),inset -3px -3px 0 0 var(--pearl3);overflow-wrap:anywhere}
+.wka:hover{background:var(--sun)}
+.wka::after{content:"↗";margin-left:6px;color:var(--mute)}
 
 .path{list-style:none;margin:16px 0 0;padding:0}
 .path>li{display:grid;grid-template-columns:40px 1fr;gap:4px 16px;padding-bottom:22px;position:relative}
@@ -907,6 +913,7 @@ function renderRivalCards(rv){
  $('#rlist').innerHTML = rv.filter(r => !ui.route || r.r === ui.route).map(r => `<article class="card box rv">
   <div class="ch"><h3>${esc(r.n)}</h3><span class="tag">${esc(r.k)}</span><span class="tag">${esc(ROUTEN[r.r] || '')}</span></div>
   <p class="rk">С кем: ${esc(r.w)}</p><p>${esc(r.did)}</p><p class="les"><b>Урок для тебя:</b> ${esc(r.les)}</p>
+  ${(r.wk || []).some(w => https(w.u)) ? `<div class="wk"><b>Смотреть работы</b><div class="wkl">${r.wk.filter(w => https(w.u)).map(w => `<a class="wka" href="${esc(w.u)}" target="_blank" rel="noopener">${esc(w.l)}</a>`).join('')}</div></div>` : ''}
   ${https(r.src) ? `<p class="src"><a href="${esc(r.src)}" target="_blank" rel="noopener">Источник</a></p>` : ''}</article>`).join('');
 }
 function renderTactics(){

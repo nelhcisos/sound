@@ -2177,7 +2177,53 @@
 "r": "ip",
 "did": "Kenny Wong — Molly, Kasing Lung — The Monsters (Labubu), Xiongmiao — Skullpanda, Ayan Deng — Dimoo, Lang — Hirono, Libby Frame — Peach Riot, Pucky, Two Clouds — Azura.",
 "les": "Pop Mart подписывает автора с готовым персонажем и миром. Твой кейс — персонаж с характером, историей и серией вариаций.",
-"src": "https://www.popmart.com/us/ip-artist-zone"
+"src": "https://www.popmart.com/us/ip-artist-zone",
+"wk": [
+{
+"l": "Kasing Lung — Instagram @kasinglung",
+"u": "https://www.instagram.com/kasinglung/"
+},
+{
+"l": "Kasing Lung — страница в Kaikai Kiki",
+"u": "https://www.kaikaikiki.com/en/artists/kasing-lung/"
+},
+{
+"l": "Kenny Wong (Molly) — каталог фигурок",
+"u": "https://trampt.com/artist/kenny-wong-kRGddovg-c0LJG"
+},
+{
+"l": "Skullpanda (Xiong Miao) — каталог фигурок",
+"u": "https://trampt.com/artists/14602/skullpanda/items"
+},
+{
+"l": "Pinterest: Labubu The Monsters Kasing Lung",
+"u": "https://www.pinterest.com/search/pins/?q=Labubu+The+Monsters+Kasing+Lung"
+},
+{
+"l": "Pinterest: Skullpanda Pop Mart",
+"u": "https://www.pinterest.com/search/pins/?q=Skullpanda+Pop+Mart"
+},
+{
+"l": "Pinterest: Hirono Pop Mart Lang",
+"u": "https://www.pinterest.com/search/pins/?q=Hirono+Pop+Mart+Lang"
+},
+{
+"l": "Pinterest: Dimoo Pop Mart",
+"u": "https://www.pinterest.com/search/pins/?q=Dimoo+Pop+Mart"
+},
+{
+"l": "Pinterest: Molly Kenny Wong Pop Mart",
+"u": "https://www.pinterest.com/search/pins/?q=Molly+Kenny+Wong+Pop+Mart"
+},
+{
+"l": "Pinterest: Peach Riot Pop Mart",
+"u": "https://www.pinterest.com/search/pins/?q=Peach+Riot+Pop+Mart"
+},
+{
+"l": "Pinterest: Azura Pop Mart",
+"u": "https://www.pinterest.com/search/pins/?q=Azura+Pop+Mart"
+}
+]
 },
 {
 "id": "pm-opencall",
@@ -2187,7 +2233,17 @@
 "r": "call",
 "did": "Набор новых художников в Европе (2026): заявка через страницу find-artist на popmart.com, вопросы — eu.art@popmart.com; отобранным пишут на почту, рассмотрение до ~6 месяцев.",
 "les": "Самый прямой вход без связей. Держи PDF персонажа готовым к следующему набору.",
-"src": "https://students.fhnw.ch/?p=23655"
+"src": "https://students.fhnw.ch/?p=23655",
+"wk": [
+{
+"l": "Художники Pop Mart — IP Artist Zone",
+"u": "https://www.popmart.com/us/ip-artist-zone"
+},
+{
+"l": "Pinterest: Pop Mart new artist series 2026",
+"u": "https://www.pinterest.com/search/pins/?q=Pop+Mart+new+artist+series+2026"
+}
+]
 },
 {
 "id": "52-ip",
@@ -2197,7 +2253,21 @@
 "r": "ip",
 "did": "«Двойное колесо»: собственные IP + лицензии (Disney Princess, Tom and Jerry, Harry Potter, Crayon Shin-chan).",
 "les": "Им нужны и авторские серии, и дизайнеры под лицензии — два входа сразу.",
-"src": "https://www.prnewswire.com/news-releases/52toys-aims-to-be-the-first-brand-of-collectible-toys-in-china-301468410.html"
+"src": "https://www.prnewswire.com/news-releases/52toys-aims-to-be-the-first-brand-of-collectible-toys-in-china-301468410.html",
+"wk": [
+{
+"l": "Pinterest: 52TOYS blind box",
+"u": "https://www.pinterest.com/search/pins/?q=52TOYS+blind+box"
+},
+{
+"l": "Pinterest: 52TOYS Panda Roll",
+"u": "https://www.pinterest.com/search/pins/?q=52TOYS+Panda+Roll"
+},
+{
+"l": "Картинки Яндекса: 52TOYS фигурки",
+"u": "https://yandex.ru/images/search?text=52TOYS+%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%BA%D0%B8"
+}
+]
 },
 {
 "id": "tms-inv",
@@ -2207,7 +2277,17 @@
 "r": "agency",
 "did": "В tms есть руководитель inventor relations: агентство само ищет внешних изобретателей, дизайнеров, инженеров и разработчиков игр и заключает контракт, защищающий автора и идею.",
 "les": "Игрушку Happy Meal продают агентству, а не McDonald's. Цель — попасть в сеть авторов tms с концептом игрушки с механикой.",
-"src": "https://www.thedrum.com/opinion/2024/03/08/what-does-head-inventor-relations-really-do-tms-s-andrew-hajithemistou-explains"
+"src": "https://www.thedrum.com/opinion/2024/03/08/what-does-head-inventor-relations-really-do-tms-s-andrew-hajithemistou-explains",
+"wk": [
+{
+"l": "Сайт tms",
+"u": "https://www.tmsw.com/"
+},
+{
+"l": "Pinterest: Happy Meal toys tms",
+"u": "https://www.pinterest.com/search/pins/?q=Happy+Meal+toys+tms"
+}
+]
 },
 {
 "id": "lil-mcd",
@@ -2217,7 +2297,21 @@
 "r": "agency",
 "did": "Глобальный запуск: коробка в виде ресторана McDonald's с местами для игрушек, 21 игрушка в США, мобильная игра. Ведущее агентство — tms, коллекцию нарисовала Boxer Brand Design.",
 "les": "Эталон для твоего кейса: игрушки, коробка, ритейл и digital — одна история.",
-"src": "https://www.tmsw.com/trending/tms-launches-the-global-lil-mcdonalds-happy-meal-at-mcdonalds/"
+"src": "https://www.tmsw.com/trending/tms-launches-the-global-lil-mcdonalds-happy-meal-at-mcdonalds/",
+"wk": [
+{
+"l": "Кейс tms: Lil McDonald's",
+"u": "https://www.tmsw.com/trending/tms-launches-the-global-lil-mcdonalds-happy-meal-at-mcdonalds/"
+},
+{
+"l": "Boxer Brand Design — работы",
+"u": "https://www.boxerbranddesign.com/"
+},
+{
+"l": "Pinterest: Lil McDonald's Happy Meal 2025",
+"u": "https://www.pinterest.com/search/pins/?q=Lil+McDonald%27s+Happy+Meal+2025"
+}
+]
 },
 {
 "id": "cpfm",
@@ -2227,7 +2321,21 @@
 "r": "star",
 "did": "Первый «взрослый Happy Meal» с коллекционными фигурками от стритвир-бренда; спрос перегрузил часть ресторанов.",
 "les": "Работают ностальгия и взрослые коллекционеры — твой концепт может быть «Happy Meal для взрослых».",
-"src": "https://corporate.mcdonalds.com/corpmcd/en-us/our-stories/article/ourstories.cactus-plant-market.html"
+"src": "https://corporate.mcdonalds.com/corpmcd/en-us/our-stories/article/ourstories.cactus-plant-market.html",
+"wk": [
+{
+"l": "The Dieline: коробка и фигурки",
+"u": "https://thedieline.com/cactus-plant-flea-market-and-mcdonalds-team-up-to-repackage-the-happy-meal-but-for-adults-only/"
+},
+{
+"l": "Кейс агентства Wieden+Kennedy",
+"u": "https://www.wk.com/work/mcdonalds-cactus-plant-flea-market"
+},
+{
+"l": "Pinterest: Cactus Plant Flea Market McDonald's box",
+"u": "https://www.pinterest.com/search/pins/?q=Cactus+Plant+Flea+Market+McDonald%27s+box"
+}
+]
 },
 {
 "id": "kerwin",
@@ -2237,7 +2345,21 @@
 "r": "star",
 "did": "Художник и диджей из Гарлема нарисовал 6 McNugget Buddies; известен в стритвире и с детства фанат McDonald's.",
 "les": "Бренд берёт автора с аудиторией и узнаваемым стилем — растить аудиторию тоже часть пути.",
-"src": "https://www.marketingdive.com/news/mcdonalds-mcnugget-buddy-return-kerwin-frost-nostalgia-campaign/701002"
+"src": "https://www.marketingdive.com/news/mcdonalds-mcnugget-buddy-return-kerwin-frost-nostalgia-campaign/701002",
+"wk": [
+{
+"l": "McDonald's: Kerwin Frost Box",
+"u": "https://corporate.mcdonalds.com/corpmcd/our-stories/article/step-into-frostway-thekerwinfrostbox-mcdonalds.html"
+},
+{
+"l": "Highsnobiety: фигурки McNugget Buddies",
+"u": "https://www.highsnobiety.com/p/mcdonalds-adult-happy-meal-kerwin-frost"
+},
+{
+"l": "Pinterest: Kerwin Frost McNugget Buddies",
+"u": "https://www.pinterest.com/search/pins/?q=Kerwin+Frost+McNugget+Buddies"
+}
+]
 },
 {
 "id": "td-hm",
@@ -2247,7 +2369,17 @@
 "r": "agency",
 "did": "Кампания, где в центре — коробка Happy Meal; давнее партнёрство с McDonald's.",
 "les": "Упаковку и кампании Happy Meal делают брендинговые агентства — их вакансии тоже вход.",
-"src": "https://gdusa.com/turner-duckworth-honors-the-happy-meal/"
+"src": "https://gdusa.com/turner-duckworth-honors-the-happy-meal/",
+"wk": [
+{
+"l": "Turner Duckworth — работы",
+"u": "https://turnerduckworth.com/"
+},
+{
+"l": "Pinterest: Turner Duckworth Happy Meal",
+"u": "https://www.pinterest.com/search/pins/?q=Turner+Duckworth+Happy+Meal"
+}
+]
 },
 {
 "id": "jkr-mms",
@@ -2257,7 +2389,17 @@
 "r": "agency",
 "did": "JKR — ребрендинг 2022 и первый собственный шрифт M&M's (с Monotype); BBDO — обновление персонажей.",
 "les": "Персонажей и упаковку больших брендов обновляют агентства — кейс M&M's в портфолио пригодится для них.",
-"src": "https://www.designweek.co.uk/issues/17-23-january-2022/mms-update/"
+"src": "https://www.designweek.co.uk/issues/17-23-january-2022/mms-update/",
+"wk": [
+{
+"l": "Design Week: ребрендинг M&M's",
+"u": "https://www.designweek.co.uk/issues/17-23-january-2022/mms-update/"
+},
+{
+"l": "Pinterest: JKR M&M's rebrand 2022",
+"u": "https://www.pinterest.com/search/pins/?q=JKR+M%26M%27s+rebrand+2022"
+}
+]
 },
 {
 "id": "mms-collabs",
@@ -2267,7 +2409,17 @@
 "r": "star",
 "did": "Паки с обложками альбомов Kacey Musgraves, H.E.R., Rosalía и David Bowie (2022); Lil Nas X; Marvel (2026: 7 коллекционных паков, 65 рынков); NYX; «Практическая магия 2»; Warner Bros. («Эльф»).",
 "les": "Формула M&M's — персонажи в чужой роли (супергерои, ведьмы, рождественское кино). Сделай такой кейс сам.",
-"src": "https://www.foodnavigator.com/Article/2026/09/03/mars-mms-brings-practical-magic-2-to-confectionery-amid-collaboration-boom/"
+"src": "https://www.foodnavigator.com/Article/2026/09/03/mars-mms-brings-practical-magic-2-to-confectionery-amid-collaboration-boom/",
+"wk": [
+{
+"l": "Pinterest: M&M's limited edition packaging collab",
+"u": "https://www.pinterest.com/search/pins/?q=M%26M%27s+limited+edition+packaging+collab"
+},
+{
+"l": "Pinterest: M&M's Marvel 2026 packs",
+"u": "https://www.pinterest.com/search/pins/?q=M%26M%27s+Marvel+2026+packs"
+}
+]
 },
 {
 "id": "nesquik-ag",
@@ -2277,7 +2429,17 @@
 "r": "agency",
 "did": "FutureBrand переосмыслил кролика Квики и упаковку; Chase Design Group с командой Nestlé Design — линейка напитков; The Edison Agency — батончики.",
 "les": "Пачка Nesquik — агентская работа. Кейс «новая пачка + персонаж + игрушка внутри» показывай таким агентствам.",
-"src": "https://creativepool.com/futurebrand/news/a-new-age-for-nesquiks-iconic-mascot--behindthebrand.28744"
+"src": "https://creativepool.com/futurebrand/news/a-new-age-for-nesquiks-iconic-mascot--behindthebrand.28744",
+"wk": [
+{
+"l": "FutureBrand: кролик Квики",
+"u": "https://creativepool.com/futurebrand/news/a-new-age-for-nesquiks-iconic-mascot--behindthebrand.28744"
+},
+{
+"l": "Pinterest: Nesquik packaging redesign Quicky",
+"u": "https://www.pinterest.com/search/pins/?q=Nesquik+packaging+redesign+Quicky"
+}
+]
 },
 {
 "id": "rodnaya",
@@ -2287,7 +2449,17 @@
 "r": "agency",
 "did": "Логотип и фирменный стиль сети; рекламу делали Leo Burnett Москва, медиа — Starcom.",
 "les": "Большие российские запуски ведут брендинговые группы — их вакансии и тендерные команды тоже вход.",
-"src": "https://skillbox.ru/media/design/kompaniya-vkusno-i-tochka-obnovila-dizayn-upakovki/"
+"src": "https://skillbox.ru/media/design/kompaniya-vkusno-i-tochka-obnovila-dizayn-upakovki/",
+"wk": [
+{
+"l": "Skillbox: упаковка «Вкусно — и точка»",
+"u": "https://skillbox.ru/media/design/kompaniya-vkusno-i-tochka-obnovila-dizayn-upakovki/"
+},
+{
+"l": "Картинки Яндекса: Вкусно и точка упаковка дизайн",
+"u": "https://yandex.ru/images/search?text=%D0%92%D0%BA%D1%83%D1%81%D0%BD%D0%BE+%D0%B8+%D1%82%D0%BE%D1%87%D0%BA%D0%B0+%D1%83%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%BA%D0%B0+%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD"
+}
+]
 },
 {
 "id": "kidz-ip",
@@ -2297,7 +2469,17 @@
 "r": "license",
 "did": "Смешарики, Чебурашка 2, Ам Ням, Турбозавры, Okko, СберПрайм (сентябрь 2026), Яндекс Еда «Помогучики» (ноябрь 2026), брелоки «Леди Баг и Супер-Кот».",
 "les": "Сеть берёт IP с аудиторией или бренд-партнёра. Своей IP — через студию или партнёра, либо предложи концепт коллекции.",
-"src": "https://new-retail.ru/novosti/retail/vkusno_i_tochka_i_yandeks_eda_zapuskayut_kollektsiyu_igrushek_pomoguchiki/"
+"src": "https://new-retail.ru/novosti/retail/vkusno_i_tochka_i_yandeks_eda_zapuskayut_kollektsiyu_igrushek_pomoguchiki/",
+"wk": [
+{
+"l": "Картинки Яндекса: Кидз Комбо игрушки коллекция",
+"u": "https://yandex.ru/images/search?text=%D0%9A%D0%B8%D0%B4%D0%B7+%D0%9A%D0%BE%D0%BC%D0%B1%D0%BE+%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%BA%D0%B8+%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D1%8F"
+},
+{
+"l": "Картинки Яндекса: Вкусно и точка Помогучики игрушки",
+"u": "https://yandex.ru/images/search?text=%D0%92%D0%BA%D1%83%D1%81%D0%BD%D0%BE+%D0%B8+%D1%82%D0%BE%D1%87%D0%BA%D0%B0+%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D1%83%D1%87%D0%B8%D0%BA%D0%B8+%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%BA%D0%B8"
+}
+]
 },
 {
 "id": "rostics-ip",
@@ -2307,7 +2489,17 @@
 "r": "license",
 "did": "Чебурашка (декабрь 2026, 10 игрушек), космическая коллекция (февраль 2026), Смешарики (декабрь 2025), светящиеся Фиксики (сентябрь 2025), 12 фигурок «Союзмультфильма», Ми-ми-мишки.",
 "les": "Тот же путь, что у «Вкусно — и точка»: IP-владелец + сеть. Студии — твои посредники.",
-"src": "https://www.sostav.ru/publication/rostic-s-vypustil-kombo-s-personazhami-soyuzmultfilma-85245.html"
+"src": "https://www.sostav.ru/publication/rostic-s-vypustil-kombo-s-personazhami-soyuzmultfilma-85245.html",
+"wk": [
+{
+"l": "Картинки Яндекса: Rostic's игрушки Чебурашка коллекция",
+"u": "https://yandex.ru/images/search?text=Rostic%27s+%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%BA%D0%B8+%D0%A7%D0%B5%D0%B1%D1%83%D1%80%D0%B0%D1%88%D0%BA%D0%B0+%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D1%8F"
+},
+{
+"l": "Картинки Яндекса: Ростикс игрушки Смешарики",
+"u": "https://yandex.ru/images/search?text=%D0%A0%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D1%81+%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%BA%D0%B8+%D0%A1%D0%BC%D0%B5%D1%88%D0%B0%D1%80%D0%B8%D0%BA%D0%B8"
+}
+]
 },
 {
 "id": "riki-bb",
@@ -2317,7 +2509,17 @@
 "r": "license",
 "did": "Первая в России лимитированная серия фигурок в blind box (август 2026), к фильму «Смешарики сквозь вселенные».",
 "les": "Российские IP-владельцы вышли в арт-тойс — им нужны дизайнеры серий и упаковки.",
-"src": "https://news.ru/society/v-rossii-predstavyat-limitirovannuyu-seriyu-figurok-smesharikov-v-blind-box"
+"src": "https://news.ru/society/v-rossii-predstavyat-limitirovannuyu-seriyu-figurok-smesharikov-v-blind-box",
+"wk": [
+{
+"l": "Картинки Яндекса: Смешарики blind box фигурки 2026",
+"u": "https://yandex.ru/images/search?text=%D0%A1%D0%BC%D0%B5%D1%88%D0%B0%D1%80%D0%B8%D0%BA%D0%B8+blind+box+%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%BA%D0%B8+2026"
+},
+{
+"l": "Pinterest: Smeshariki blind box",
+"u": "https://www.pinterest.com/search/pins/?q=Smeshariki+blind+box"
+}
+]
 },
 {
 "id": "labubu-chl",
@@ -2327,7 +2529,13 @@
 "r": "license",
 "did": "Летом 2025 «Чистая линия» выпустила пломбир с Лабубу на упаковке.",
 "les": "Бренд быстро ловит тренды — предложи готовую лимитку со своим персонажем.",
-"src": "https://media.halvacard.ru/food/morozenoe-67"
+"src": "https://media.halvacard.ru/food/morozenoe-67",
+"wk": [
+{
+"l": "Картинки Яндекса: Чистая линия пломбир Лабубу упаковка",
+"u": "https://yandex.ru/images/search?text=%D0%A7%D0%B8%D1%81%D1%82%D0%B0%D1%8F+%D0%BB%D0%B8%D0%BD%D0%B8%D1%8F+%D0%BF%D0%BB%D0%BE%D0%BC%D0%B1%D0%B8%D1%80+%D0%9B%D0%B0%D0%B1%D1%83%D0%B1%D1%83+%D1%83%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%BA%D0%B0"
+}
+]
 },
 {
 "id": "kiberderevnya",
@@ -2337,7 +2545,17 @@
 "r": "star",
 "did": "Лимитированная Яндекс Станция 2 (1000 штук): оформление — Плюс Студия и авторы Birchpunk.",
 "les": "Яндекс коллабится с авторами со своей вселенной и аудиторией.",
-"src": "https://habr.com/en/news/763876"
+"src": "https://habr.com/en/news/763876",
+"wk": [
+{
+"l": "Хабр: Станция «Кибердеревня»",
+"u": "https://habr.com/en/news/763876"
+},
+{
+"l": "Картинки Яндекса: Яндекс Станция Кибердеревня",
+"u": "https://yandex.ru/images/search?text=%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81+%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F+%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D1%8F"
+}
+]
 },
 {
 "id": "lavka100",
@@ -2347,7 +2565,17 @@
 "r": "job",
 "did": "Упаковку премиальной марки (2024) сделали через нейросеть YandexART; продвижением собственных марок Лавки и Маркета занимается общая команда.",
 "les": "Собственные марки — постоянный поток упаковки; вход — вакансии в эту команду.",
-"src": "https://skillbox.ru/media/design/dizayn-dlya-yandeks-lavki-razrabotala-neyroset-shedevrum/"
+"src": "https://skillbox.ru/media/design/dizayn-dlya-yandeks-lavki-razrabotala-neyroset-shedevrum/",
+"wk": [
+{
+"l": "Skillbox: упаковка «Лавка 100»",
+"u": "https://skillbox.ru/media/design/dizayn-dlya-yandeks-lavki-razrabotala-neyroset-shedevrum/"
+},
+{
+"l": "Картинки Яндекса: Лавка 100 упаковка",
+"u": "https://yandex.ru/images/search?text=%D0%9B%D0%B0%D0%B2%D0%BA%D0%B0+100+%D1%83%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%BA%D0%B0"
+}
+]
 },
 {
 "id": "superplastic-c",
@@ -2357,7 +2585,21 @@
 "r": "star",
 "did": "Gucci (SUPERGUCCI), Fortnite, Post Malone, KidSuper, J Balvin, Mercedes-Benz, Tommy Hilfiger и другие; права на персонажей остаются у компании.",
 "les": "Коллаб = бренд или автор со своей аудиторией.",
-"src": "https://superplastic.co/pages/about"
+"src": "https://superplastic.co/pages/about",
+"wk": [
+{
+"l": "Superplastic — о компании и коллабы",
+"u": "https://superplastic.co/pages/about"
+},
+{
+"l": "Pinterest: Superplastic Janky Guggimon",
+"u": "https://www.pinterest.com/search/pins/?q=Superplastic+Janky+Guggimon"
+},
+{
+"l": "Pinterest: SuperGucci Superplastic",
+"u": "https://www.pinterest.com/search/pins/?q=SuperGucci+Superplastic"
+}
+]
 },
 {
 "id": "konfitrade-c",
@@ -2367,7 +2609,17 @@
 "r": "license",
 "did": "SweetBox — мармелад с игрушкой по лицензиям (Щенячий патруль, Маша и Медведь, Тачки, «Ум и Хрум»); «Крафтеры» — бренд с популярными летсплейщиками.",
 "les": "Формат «сладость + игрушка + вкладыш с историей» — твой. Производители всё время ищут новые коллекции.",
-"src": "https://respawn.media/gaming/x5t72-konfitreid-i-topovye-letspleishchiki-zapustili-brend-kraftery"
+"src": "https://respawn.media/gaming/x5t72-konfitreid-i-topovye-letspleishchiki-zapustili-brend-kraftery",
+"wk": [
+{
+"l": "Картинки Яндекса: SweetBox мармелад с игрушкой",
+"u": "https://yandex.ru/images/search?text=SweetBox+%D0%BC%D0%B0%D1%80%D0%BC%D0%B5%D0%BB%D0%B0%D0%B4+%D1%81+%D0%B8%D0%B3%D1%80%D1%83%D1%88%D0%BA%D0%BE%D0%B9"
+},
+{
+"l": "Картинки Яндекса: Крафтеры Конфитрейд",
+"u": "https://yandex.ru/images/search?text=%D0%9A%D1%80%D0%B0%D1%84%D1%82%D0%B5%D1%80%D1%8B+%D0%9A%D0%BE%D0%BD%D1%84%D0%B8%D1%82%D1%80%D0%B5%D0%B9%D0%B4"
+}
+]
 },
 {
 "id": "teremok-rm",
@@ -2377,7 +2629,13 @@
 "r": "license",
 "did": "Коллекция десертов по сказкам Пушкина.",
 "les": "Культурный коллаб с историей — тоже «цельный проект».",
-"src": "https://new-retail.ru/novosti/retail/teremok_sovmestno_s_russkim_muzeem_sozdali_kollektsiyu_desertov_po_skazkam_pushkina/"
+"src": "https://new-retail.ru/novosti/retail/teremok_sovmestno_s_russkim_muzeem_sozdali_kollektsiyu_desertov_po_skazkam_pushkina/",
+"wk": [
+{
+"l": "Картинки Яндекса: Теремок Русский музей десерты сказки Пушкина",
+"u": "https://yandex.ru/images/search?text=%D0%A2%D0%B5%D1%80%D0%B5%D0%BC%D0%BE%D0%BA+%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9+%D0%BC%D1%83%D0%B7%D0%B5%D0%B9+%D0%B4%D0%B5%D1%81%D0%B5%D1%80%D1%82%D1%8B+%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B8+%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%B0"
+}
+]
 },
 {
 "id": "f-un",
@@ -2387,7 +2645,21 @@
 "r": "ip",
 "did": "Kasing Lung, Lang, Ayan Deng, ZhiZhi, zZoton (Molinta) и другие.",
 "les": "Одни и те же авторы работают с разными производителями — своя IP переносима.",
-"src": "https://www.trampt.com/manufacturer/f-un-finding-unicorn-cJaX-g-CiX5I88"
+"src": "https://www.trampt.com/manufacturer/f-un-finding-unicorn-cJaX-g-CiX5I88",
+"wk": [
+{
+"l": "Finding Unicorn — каталог фигурок",
+"u": "https://www.trampt.com/manufacturer/f-un-finding-unicorn-cJaX-g-CiX5I88"
+},
+{
+"l": "Pinterest: Finding Unicorn Molinta",
+"u": "https://www.pinterest.com/search/pins/?q=Finding+Unicorn+Molinta"
+},
+{
+"l": "Pinterest: ZhiZhi Finding Unicorn",
+"u": "https://www.pinterest.com/search/pins/?q=ZhiZhi+Finding+Unicorn"
+}
+]
 },
 {
 "id": "doodlers",
@@ -2397,7 +2669,17 @@
 "r": "job",
 "did": "Дудлы рисует штатная команда иллюстраторов; каждый год приходят тысячи идей.",
 "les": "Вход — вакансия иллюстратора; идею отправить можно, но ответят не всем.",
-"src": "https://doodles.google/about/"
+"src": "https://doodles.google/about/",
+"wk": [
+{
+"l": "Архив Google Doodles",
+"u": "https://doodles.google/"
+},
+{
+"l": "Pinterest: Google Doodle illustration",
+"u": "https://www.pinterest.com/search/pins/?q=Google+Doodle+illustration"
+}
+]
 },
 {
 "id": "mj-roles",
@@ -2407,7 +2689,17 @@
 "r": "job",
 "did": "Concept Artist, 3D Artist, стажёр Licensing & Artist Relations (на момент проверки).",
 "les": "Какие навыки нужны в арт-тойс: концепт, 3D и понимание лицензий.",
-"src": "https://us.mightyjaxx.com/careers"
+"src": "https://us.mightyjaxx.com/careers",
+"wk": [
+{
+"l": "Mighty Jaxx — магазин",
+"u": "https://us.mightyjaxx.com/"
+},
+{
+"l": "Pinterest: Mighty Jaxx art toy",
+"u": "https://www.pinterest.com/search/pins/?q=Mighty+Jaxx+art+toy"
+}
+]
 }
 ],
 "steps": [
