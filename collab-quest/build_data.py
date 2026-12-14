@@ -361,6 +361,24 @@ dict(id="barkleyokrp", n="BarkleyOKRP (Burger King)", t=3, s="agency", m="world"
      c("site", "https://www.aaaa.org/agency-profile/a4O5Y000001ukfk/barkleyokrp-chicago", "Профиль офиса в Чикаго (тел. 312-226-6144)", "https://www.aaaa.org/agency-profile/a4O5Y000001ukfk/barkleyokrp-chicago", "press"),
      c("site", "https://www.marketingdive.com/news/burger-kings-cmo-on-how-a-spongebob-collab-cuts-across-generations/806434/", "Кейс: Burger King × «Спанч Боб»", "https://www.marketingdive.com/news/burger-kings-cmo-on-how-a-spongebob-collab-cuts-across-generations/806434/", "press")]),
 
+dict(id="nigelwright", n="Nigel Wright — рекрутёр (игрушки и детские товары)", t=3, s="agency", m="world", c="Великобритания / США", vs="",
+ what="Кадровое агентство с отдельной практикой Toys & Children's Goods: подбирает людей в производителей и сети игрушек.",
+ fmt=["job"],
+ role="Через них — вакансии в компаниях игрушек и коллекционных товаров, включая закрытые.",
+ who="Производители и ритейлеры игрушек и детских товаров (среди отзывов — коллекционный бренд Enesco).",
+ how="Отправить CV и ссылку на портфолио через страницу практики; написать, какую роль ищешь и где можешь работать.",
+ ct=[c("site", "https://www.nigelwright.com/uk/toys-and-childrens-goods-recruitment-agency", "Практика Toys & Children's Goods (UK)", "https://www.nigelwright.com/uk/toys-and-childrens-goods-recruitment-agency"),
+     c("site", "https://www.nigelwright.com/us/children-toy-executive-search-firm", "Поиск в индустрии игрушек (США)", "https://www.nigelwright.com/us/children-toy-executive-search-firm")]),
+
+dict(id="toyjobs", n="ToyJobs — рекрутёр индустрии игрушек", t=3, s="agency", m="world", c="США", vs="",
+ what="Рекрутёр индустрии игрушек с 1981 года, член Toy Association; закрывает роли среднего и старшего уровня, включая разработку продукта.",
+ fmt=["job"],
+ role="Senior/mid-level роли в компаниях игрушек США.",
+ who="Компании игрушек США.",
+ how="Короткое письмо основателю: роль, опыт, ссылка на портфолио; вакансии они также публикуют в LinkedIn-группе Toy, Game and Play Innovators.",
+ ct=[c("mail", "tom@toyjobs.com", "Tom Keoughan, основатель", "https://dev.toyassociation.org/ta/resources/industry-resources/toys/resources/industry-resources.aspx", "press"),
+     c("site", "https://www.toyjobs.com/", "Сайт ToyJobs", "https://dev.toyassociation.org/ta/resources/industry-resources/toys/resources/industry-resources.aspx", "press")]),
+
 dict(id="rore", n="ГК «Родная речь» (RORE)", t=3, s="agency", m="ru", c="Россия", vs="",
  what="Группа рекламных и брендинговых агентств; делала логотип и фирменный стиль «Вкусно — и точка».",
  fmt=["job"],
@@ -370,12 +388,12 @@ dict(id="rore", n="ГК «Родная речь» (RORE)", t=3, s="agency", m="r
  ct=[c("jobs", "https://career.habr.com/companies/roregroup", "Хабр Карьера", "https://career.habr.com/companies/roregroup", "press"),
      c("jobs", "https://hh.ru/vacancy/135944702", "Вакансия Junior Art Director (hh.ru)", "https://hh.ru/vacancy/135944702", "press")]),
 
-dict(id="boxer", n="Boxer Brand Design", t=3, s="agency", m="world", c="Великобритания", vs="",
- what="Дизайн-подразделение tms: нарисовало всю коллекцию Lil McDonald's Happy Meal (2025).",
+dict(id="boxer", n="Boxer Brand Design", t=3, s="agency", m="world", c="США (Чикаго) / Великобритания (Бирмингем)", vs="",
+ what="Дизайн-агентство внутри tms. Команда Happy Meal делает всё печатное: упаковку, POP (материалы в ресторане), печатные и плюшевые игрушки; нарисовала коллекцию Lil McDonald's (2025). Креативный директор команды пришла стажёром на Happy Meal и выросла за 13 лет.",
  fmt=["job", "project"],
- role="Дизайнер упаковки и игрушек, фриланс.",
- who="McDonald's (Happy Meal).",
- how="Портфолио с кейсом Happy Meal + короткое письмо.",
+ role="Дизайнер упаковки и POP, графический дизайнер Happy Meal — штат или фриланс.",
+ who="McDonald's (Happy Meal, McCafé).",
+ how="Своей страницы вакансий нет — вакансии публикует tms (careers.morganstreet.com/tms, BuiltIn Chicago). Отклик: короткое сопроводительное + CV + портфолио.",
  ct=[c("mail", "hello@boxerbranddesign.com", "Общая почта", "https://www.boxerbranddesign.com/")]),
 
 dict(id="turnerduckworth", n="Turner Duckworth", t=3, s="agency", m="world", c="США / Великобритания", vs="",
@@ -870,57 +888,76 @@ expos = [
 ]
 
 steps = [
- dict(t="Главное: пиши в агентства, а не в бренды", b=[
-  "Игрушки и коллаборации с фильмами делают агентства: Happy Meal → tms (с Boxer), Burger King → BarkleyOKRP (реклама), «Вкусно — и точка» → «Родная речь» (айдентика).",
-  "Студия фильма продаёт лицензию → сеть нанимает агентство → агентство придумывает и производит игрушки и упаковку. Дизайнеры работают в агентстве.",
-  "Путь дизайнера: концепт-кейс на Behance (с подписью «Concept / unofficial») → отклик на вакансию агентства → тестовое задание.",
-  "Пресс-службы брендов — для журналистов; туда писать только как дополнение."]),
- dict(t="Выбери вход для каждой компании", b=[
-  "Своя IP → Pop Mart, 52TOYS, TOP TOY, Kidrobot, Superplastic: им нужен персонаж с миром и серией.",
-  "Проект через агентство → Happy Meal (tms, Boxer), M&M's (JKR, BBDO), Nesquik (Chase, FutureBrand).",
-  "Вакансия → Яндекс, Сбер, VK, Google, Mars, Pop Mart, Mighty Jaxx.",
-  "Конкурс и open call → Pop Mart Europe, LEGO Ideas, идеи для Google Doodles."]),
- dict(t="Собери два цельных кейса", b=[
-  "Happy Meal: идея и мир → 6–8 игрушек с игровой механикой → коробка и вкладыш → digital и промо в ресторане → ключевой визуал рекламы → заметки о производстве (материалы, безопасность 3+).",
-  "Pop Mart: библия персонажа (имя, характер, мир) → серия из 12 фигур + секретная → коробка, карточка, витрина → запуск и соцсети.",
-  "Покажи процесс: скетч → 3D → напечатанный прототип. Физический прототип выделит тебя среди тех, у кого только рендеры."]),
- dict(t="Оформи портфолио на английском", b=[
-  "Behance или сайт + PDF до 10 МБ + ролик на 20–30 секунд.",
-  "Каждый кейс: задача → инсайт → идея → продукт → упаковка → запуск.",
-  "В названии кейса — бренд: «Happy Meal: …», «POP MART: …» — так его найдут."]),
- dict(t="Пиши коротко и точно", b=[
-  "Кто ты (1 строка) → что предлагаешь именно им (1–2 строки, с названием их линейки) → 3 страницы по ссылке → просьба о 15-минутном созвоне.",
-  "Без вложений больше 10 МБ; ссылка открыта без входа.",
-  "Шаблоны ниже — копируй и меняй."]),
- dict(t="Держи ритм и веди статусы", b=[
-  "10 писем в неделю, повтор через 7–10 дней, не больше двух напоминаний.",
-  "Статус и заметку ставь в карточке компании — счётчик отправленных наверху."]),
- dict(t="Иди туда, где ищут авторов", b=[
-  "Licensing Expo (Лас-Вегас), Brand Licensing Europe (Лондон), Kids Russia & Licensing World Russia (Москва), Thailand Toy Expo, DesignerCon.",
-  "LinkedIn: роли Licensing Manager, Brand Partnerships, Artist Relations, Creative и Art Director."]),
- dict(t="Береги идею", b=[
-  "Опубликуй кейс с датой (Behance) до рассылки.",
-  "Показывай концепт, а не исходники; NDA — на этапе созвона.",
-  "tms пишет, что защищает идею автора контрактом — спрашивай о таком у агентств."]),
+ dict(t="Сначала реши две вещи — от них зависит всё", b=[
+  "Где можешь работать официально. Штатные места в tms и Boxer — гибрид в Лондоне, Чикаго и других офисах; о визе в вакансиях ни слова. Нет права на работу в стране — западные агентства реальны как фриланс или контракт на удалёнке.",
+  "Какая роль совпадает с реальным опытом. Дизайн игрушки (3D-скульпт, литьё, стандарты EN71/ASTM) → tms Global Product Design. Упаковка, POP, печатные игрушки → Boxer (Happy Meal) и брендинговые агентства: JKR, Turner Duckworth, Chase.",
+  "Нужны деньги сейчас — параллельно держи быстрый трек: фриланс и вакансии там, где можешь работать официально. Вакансий tms по игрушкам — единицы в год: из четырёх найденных три уже закрыты."]),
+ dict(t="Путь А (главный): работа в агентстве или студии", b=[
+  "Happy Meal: tms — дизайн и производство игрушек; Boxer — всё печатное (упаковка, POP, плюш). Burger King: BarkleyOKRP — реклама. FMCG-бренды: JKR, Turner Duckworth, Chase, FutureBrand.",
+  "Ещё озёра: компании игрушек и коллекционных фигурок (Pop Mart, 52TOYS, Mighty Jaxx, Superplastic, Kidrobot) и внутренние дизайн-команды брендов (Яндекс, Mars, Google).",
+  "Отклик = короткое сопроводительное + CV + ссылка на портфолио. Так прямо написано в вакансии tms."]),
+ dict(t="Портфолио: сначала реальное, потом концепты", b=[
+  "Первые 3–5 работ — реальные проекты за 8 лет: бренд, твоя роль, результат. Проверь NDA, при необходимости скрой названия.",
+  "Потом 2–3 концепт-кейса под нишу (Happy Meal, коллекционная серия) с подписью «Concept / unofficial project, not affiliated with …».",
+  "Что ищет tms (из вакансий): collectible thinking, культурный контекст, скетчи и ранняя визуализация, 3D (ZBrush, Blender, Fusion 360), литьё и себестоимость, EN71/ASTM, экологичные материалы.",
+  "Картинки из нейросети — только подача. Основа кейса — твои скетчи, 3D и прототип: на собеседовании спросят процесс."]),
+ dict(t="Концепт-кейс — по правилам настоящего бренда", b=[
+  "С 2025 года игрушки Happy Meal делают из возобновляемых, переработанных или сертифицированных материалов (цель McDonald's — на 90% меньше нового пластика). Глянцевый ПВХ-винил уместен только во взрослой коллекционной серии.",
+  "Взрослые коллекционные боксы у McDonald's уже были: Cactus Plant Flea Market (2022), Kerwin Frost (2023). Кейс для взрослых коллекционеров — проверенный формат.",
+  "Детская безопасность — святое: никаких намёков, что игрушку можно съесть или проглотить."]),
+ dict(t="Где искать вакансии и людей", b=[
+  "tms: careers.morganstreet.com/tms, агрегаторы BuiltIn и Flexa, LinkedIn (фильтр по компании).",
+  "Рекрутёры индустрии игрушек: Nigel Wright (UK/США), ToyJobs (США); вакансии в журнале Toy World. Контакты — во вкладке «Компании».",
+  "LinkedIn: креативные и дизайн-директора нужных команд — короткое сообщение со ссылкой (шаблон ниже).",
+  "Фриланс: заказы на дизайн игрушек и детской упаковки — примерно $40–60 в час. Upwork не работает в России с 2022 года."]),
+ dict(t="Ритм", b=[
+  "10–15 откликов в неделю: вакансии + сообщения директорам + рекрутёры.",
+  "Одно напоминание через 7–10 дней, максимум два.",
+  "Статус и заметку ставь в карточке компании."]),
+ dict(t="Путь Б (параллельно, долгий): своя IP", b=[
+  "Pop Mart open call, выставки и премии — вкладка «Выставки».",
+  "Готовую игрушку с механикой можно предложить tms как внешний автор (inventor relations) — это контракт на идею, не работа.",
+  "Не смешивай: в агентство — отклик на работу, в Pop Mart — заявка автора."]),
+ dict(t="Не сейчас: пресс-службы и письма брендам", b=[
+  "Пресс-службы McDonald's, Додо и других брендов отвечают журналистам; дизайнеров через них не нанимают.",
+  "Писать бренду напрямую имеет смысл позже — как автору своей IP с аудиторией."]),
 ]
 
 pitches = [
- dict(id="en", t="Письмо на английском", b=(
-  "Subject: Collab idea for {Brand}: {Project} — character series + packaging\n\n"
-  "Hi {Name / team},\n\n"
-  "I'm {Your name}, a character and packaging designer. I create whole product worlds: the toy, the packaging and the story around them.\n\n"
-  "I've prepared a concept for {Brand}: {one line about the idea}. It includes {N} figures, packaging and a launch idea.\n\n"
-  "Three pages here: {link}. The prototypes are 3D-printed, so I can show them on a call.\n\n"
-  "Would you be open to a 15-minute call, or could you point me to the right person?\n\n"
-  "Thank you,\n{Your name} · {portfolio link}")),
- dict(id="ru", t="Письмо на русском", b=(
-  "Тема: Идея коллаборации для {бренд}: {проект} — серия персонажей и упаковка\n\n"
-  "Здравствуйте!\n\n"
-  "Меня зовут {имя}, я дизайнер персонажей и упаковки — придумываю продукт целиком: игрушку, упаковку и историю вокруг.\n\n"
-  "Для {бренд} у меня есть концепт: {одна строка об идее}. В нём {N} фигурок, упаковка и идея запуска.\n\n"
-  "Три страницы по ссылке: {ссылка}. Прототипы напечатаны на 3D-принтере — могу показать на созвоне.\n\n"
-  "Удобно ли созвониться на 15 минут или подскажете, кому написать?\n\n"
-  "Спасибо!\n{имя} · {портфолио}")),
+ dict(id="apply-en", t="1. Отклик на вакансию (англ.)", b=(
+  "Subject: {Role} — {Your name}, {packaging / brand / character} designer, 8+ years\n\n"
+  "Hi {Name},\n\n"
+  "I'm applying for the {Role} role at {Agency}. I'm a {packaging / brand / character} designer with 8+ years of experience, including agency work for international brands such as {Brand 1} and {Brand 2}.\n\n"
+  "What I'd bring to your team:\n"
+  "• {real result 1: what you designed, for whom, where it launched}\n"
+  "• {real result 2}\n"
+  "• Collectibles and kids' products: {one line about your concept case: sketches → 3D → printed prototype}\n\n"
+  "Portfolio: {link} · CV attached.\n"
+  "I'm based in {city, time zone} and {have the right to work in … / can work remotely or on contract}.\n\n"
+  "I'd be glad to talk.\n\n"
+  "Best regards,\n{Your name} · {LinkedIn}")),
+ dict(id="linkedin-en", t="2. LinkedIn: креативному директору (англ., до 300 знаков)", b=(
+  "Hi {Name}, I'm a {packaging / character} designer (8+ yrs, agency side, international brands). Your team's {project, e.g. Lil McDonald's} is a big inspiration. "
+  "If you need a designer for toys or packaging — full-time or freelance — here's my portfolio: {link}. Thank you!")),
+ dict(id="recruiter-en", t="3. Рекрутёру (англ.)", b=(
+  "Subject: {Packaging / character} designer, 8+ years — toys, collectibles, kids' packaging\n\n"
+  "Hi {Name},\n\n"
+  "I'm a {packaging / brand / character} designer with 8+ years of experience on the agency side ({Brand 1}, {Brand 2}). "
+  "I'm looking for {senior designer / design lead} roles in toys, collectibles and kids' packaging — full-time or contract, {location / remote}.\n\n"
+  "Portfolio: {link} · CV attached.\n\n"
+  "Could we have a short call about the roles you're working on?\n\n"
+  "Best regards,\n{Your name} · {LinkedIn}")),
+ dict(id="apply-ru", t="4. Отклик в российское агентство", b=(
+  "Тема: {вакансия} — {имя}, дизайнер {упаковки / брендинга / персонажей}, опыт 8+ лет\n\n"
+  "Здравствуйте, {имя}!\n\n"
+  "Откликаюсь на вакансию {вакансия} в {агентство}. Я дизайнер {упаковки / брендинга / персонажей} с опытом больше 8 лет, работа в агентстве с международными брендами ({бренд 1}, {бренд 2}).\n\n"
+  "Что могу дать вашей команде:\n"
+  "• {реальный результат 1}\n"
+  "• {реальный результат 2}\n"
+  "• Коллекционные игрушки и детская упаковка: {ссылка на кейс}\n\n"
+  "Портфолио: {ссылка} · резюме во вложении.\n\n"
+  "Удобно ли созвониться на 15 минут? Тестовое задание тоже подходит.\n\n"
+  "С уважением,\n{имя} · {телефон / Telegram}")),
 ]
 
 data = dict(updated="14.12.2026", companies=companies, rivals=rivals, steps=steps, pitches=pitches, expos=expos)
