@@ -7,12 +7,12 @@
 <meta name="claude:search" content="Пиксельное мини-приложение в стиле 32-битных игр: журнал квестов с галочками, доска портфолио с пометками, фото, референсами и ссылками, база компаний для коллабораций с контактами и статусами писем, разбор конкурентов и тактика. Похоже на игровой журнал заданий, мудборд и мини-CRM для дизайнера игрушек и упаковки. Pixel art quest log, moodboard and outreach tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
  --sky:#8fd6ff;--sky2:#c9ecff;--ink:#2a1f3d;--mute:#5d5175;--pearl:#fffafd;--pearl2:#f4ecfa;--pearl3:#e2d4f0;
  --grass:#4fb848;--grass2:#2f8a35;--sun:#ffd83d;--sun2:#f5a623;--pink:#ff86b8;--mint:#7ff0d2;--coral:#ff6b5e;--shade:rgba(42,31,61,.28);
- --fp:"Press Start 2P","Courier New",monospace;--fb:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+ --fp:"Unbounded","Arial Black",system-ui,sans-serif;--fb:"Nunito","Trebuchet MS",system-ui,sans-serif;
  --bd:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -21,7 +21,7 @@ html{scroll-padding-top:80px}
 body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.5 var(--fb);overflow-x:clip}
 a{color:#1d5fa8;text-underline-offset:3px}
 a:hover{color:var(--ink)}
-h1,h2,h3{font-family:var(--fp);font-weight:400;margin:0}
+h1,h2,h3{font-family:var(--fp);font-weight:700;margin:0;letter-spacing:-.01em}
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:4px dashed var(--sun2);outline-offset:5px}
@@ -42,7 +42,7 @@ select.in{appearance:none;padding-right:38px;background:#fff url("data:image/svg
 textarea.in{width:calc(100% - 8px);min-height:64px;resize:vertical;font-size:16px}
 
 claude-header{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;padding:8px max(16px,4vw);background:var(--pearl);position:sticky;top:0;z-index:20;box-shadow:0 4px 0 0 var(--ink);
- --claude-color:var(--ink);--claude-background:var(--pearl);--claude-radius:0;--claude-height:44px;--claude-font-family:"Pixelify Sans",sans-serif}
+ --claude-color:var(--ink);--claude-background:var(--pearl);--claude-radius:0;--claude-height:44px;--claude-font-family:"Nunito",sans-serif}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:13px/1 var(--fp);min-height:44px}
 .logo i{width:30px;height:30px;display:block}
 .tabs{display:flex;flex-wrap:wrap;gap:2px 6px;flex:1}
