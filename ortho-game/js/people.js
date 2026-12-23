@@ -53,7 +53,7 @@ function makePerson(o = {}) {
   if (P.mask) { q.sph(.158, P.mask === true ? "#f4fbff" : P.mask, 0, .155, .165, { sy: .74, sz: .74, n: 22 }); for (const s of [-1, 1]) { q.cap(.006, .17, "#ffffff", s * .215, .215, .14, { rz: s * .9, ry: s * .7 }); } for (const y of [.13, .16, .19]) q.box(.16, .006, .01, "#dbe9f2", 0, y, .28, { r: .003 }); }
   else { q.tor(.036, .0085, "#a63b34", 0, .185, .259, { arc: Math.PI, rz: Math.PI, sy: .75 }); q.sph(.017, P.skin, 0, .222, .272, { n: 10 }); }
   head.add(q.build());
-  head.position.set(0, lie ? .16 : by + .45, lie ? -.42 : 0);
+  head.position.set(0, lie ? .16 : by + .45, lie ? -.42 : 0); const headY = head.position.y;
   if (lie) head.rotation.x = -1.02;
   body.add(head); root.add(body);
   // мягкая тень-пятно
@@ -66,7 +66,7 @@ function makePerson(o = {}) {
       const u = root.userData;
       if (u.walk) { body.position.y = Math.abs(Math.sin(ph * 9)) * .035; body.rotation.z = Math.sin(ph * 9) * .035; armL.rotation.x = Math.sin(ph * 9) * .5; armR.rotation.x = -Math.sin(ph * 9) * .5; }
       else { body.position.y = 0; body.rotation.z = 0; body.scale.y = 1 + Math.sin(ph * 2) * .006; if (!sit && !lie) { armL.rotation.x = -.1 + Math.sin(ph * 1.3) * .04; armR.rotation.x = u.talk > 0 ? -1 + Math.sin(ph * 6) * .16 : -.1 - Math.sin(ph * 1.3) * .04; } }
-      if (u.talk > 0) { u.talk -= dt; head.position.y += (Math.sin(ph * 13) * .004); }
+      if (u.talk > 0) { u.talk -= dt; head.position.y = headY + Math.sin(ph * 13) * .012; }
       if (lie) { head.rotation.z = Math.sin(ph * .8) * .03; return; }
       const dx = eye.x - root.position.x, dz = eye.z - root.position.z, d = Math.hypot(dx, dz);
       let a = Math.atan2(dx, dz) - root.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a));

@@ -74,7 +74,7 @@ const World = {
       c.fillStyle = "#8ecfa8"; c.beginPath(); c.moveTo(0, H * .6); spline(c, [[0, H * .52], [W * .2, H * .42], [W * .42, H * .53], [W * .66, H * .4], [W, H * .52]]); c.lineTo(W, H * .7); c.lineTo(0, H * .7); c.fill();
       g = c.createLinearGradient(0, H * .58, 0, H * .8); g.addColorStop(0, "#a9e2f5"); g.addColorStop(1, "#49b3df"); c.fillStyle = g; c.fillRect(0, H * .58, W, H * .24);
       c.fillStyle = "rgba(255,255,255,.5)"; for (let i = 0; i < 26; i++) c.fillRect(Math.random() * W, H * (.6 + Math.random() * .18), 30 + Math.random() * 60, 2);
-      c.fillStyle = "#58bd63"; c.beginPath(); c.moveTo(0, H); spline(c, [[0, H * .78], [W * .3, H * .74], [W * .6, H * .81], [W, H * .73]]); c.lineTo(W, H); c.fill();
+      c.fillStyle = "#58bd63"; c.beginPath(); c.moveTo(0, H); spline(c, [[0, H * .78], [W * .3, H * .74], [W * .6, H * .81], [W, H * .73]]); c.lineTo(W, H); c.lineTo(0, H); c.fill();
       for (let i = 0; i < 150; i++) { const x = Math.random() * W, y = H * (.84 + Math.random() * .16); c.strokeStyle = "#3f9e4c"; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 3, y - 13); c.stroke(); if (i % 2) { c.fillStyle = "#ffd23d"; c.beginPath(); c.arc(x + 3, y - 14, 5, 0, 7); c.fill(); } }
     });
     const b = new Builder(); b.push(x, y, z, ry); for (const s of [-1, 1]) { b.box(.09, hh + .18, .09, "#ffffff", s * (w / 2 + .04), 0, .02, { r: .03 }); b.box(w + .18, .09, .09, "#ffffff", 0, s * (hh / 2 + .04), .02, { r: .03 }); }
@@ -167,7 +167,7 @@ const World = {
     // 3D-принтер и модели
     b.push(-3.05, .91, 5.65, Math.PI); b.box(.5, .14, .46, C.ink, 0, .07, 0, { r: .04, s: 2 }); b.box(.44, .4, .4, "#ff9d2e", 0, .35, 0, { r: .04, m: "glass", s: 2 }); b.box(.08, .46, .08, C.steel, 0, .37, -.16, { m: "metal" }); b.box(.24, .03, .24, C.steel, 0, .42, 0, { m: "metal" }); for (let i = 0; i < 9; i++) { const a = Math.PI * (i + .5) / 9; b.box(.024, .035, .022, "#f7c78b", Math.cos(a) * .08, .385, Math.sin(a) * .08 - .03, { r: .008 }); } b.pop();
     for (let m = 0; m < 4; m++) { b.push(-3.75 - (m % 2) * .28, .91 + Math.floor(m / 2) * .075, 5.62, Math.PI + m * .1); b.box(.22, .04, .17, "#f5efe0", 0, .02, 0, { r: .02, m: "matte" }); for (let i = 0; i < 10; i++) { const a = Math.PI * (i + .5) / 10; b.box(.02, .03, .018, "#fffaf0", Math.cos(a) * .08, .05, Math.sin(a) * .08 - .04, { r: .007 }); } b.pop(); }
-    // полки, стол в центре с каппами
+    // полки, стол в центре с капами
     for (let r = 0; r < 2; r++) { b.box(2.2, .04, .24, C.white, -3.4, 1.62 + r * .42, 5.93, { r: .015 }); for (let i = 0; i < 9; i++) b.push(-4.3 + i * .22, 1.64 + r * .42, 5.92, Math.PI), b.box(.17, .14 + (i * 7 % 4) * .03, .16, [C.sky, C.coral, "#ffffff", C.lilac, C.sun][(i + r * 2) % 5], 0, .08, 0, { r: .02 }), b.pop(); }
     b.lathe([[0, 0], [.34, 0], [.34, .04], [.06, .08], [.06, .68], [.62, .72], [.64, .76], [.62, .78], [0, .78]], C.white, -3.6, 0, 3.4); this.solid(-3.6, 3.4, 1.05, 1.05);
     b.push(-3.6, .79, 3.4, -.5); for (let m = 0; m < 3; m++) { const pts = []; for (let i = 0; i <= 14; i++) { const a = Math.PI * i / 14; pts.push([Math.cos(a) * .12 - .24 + m * .26, .035, Math.sin(a) * .14 - .05 + (m % 2) * .08]); } b.tube(pts, .028, "#bfeaff", { m: "glass", seg: 26 }); b.tube(pts, .012, "#ffffff", { m: "glass", seg: 26 }); } b.pop();
@@ -176,7 +176,7 @@ const World = {
     this.hot({ id: "bench", room: R, at: [-5, 1.1, 5.6], size: [1.25, .75, .6], label: "Стол гибки: МПД и петли", view: [-5, 4.45] });
     this.hot({ id: "maestro", room: R, at: [-7.1, 1.2, 5.6], size: [1.0, .75, .6], label: "Компьютер: Maestro 3D", view: [-7.0, 4.65] });
     this.hot({ id: "printer", room: R, at: [-3.05, 1.2, 5.6], size: [.65, .65, .6], label: "3D-принтер", view: [-3.05, 4.55] });
-    this.hot({ id: "aligners", room: R, at: [-3.6, .85, 3.4], size: [1.1, .4, 1.1], label: "Каппы на столе", view: [-4.6, 2.6] });
+    this.hot({ id: "aligners", room: R, at: [-3.6, .85, 3.4], size: [1.1, .4, 1.1], label: "Капы на столе", view: [-4.6, 2.6] });
     this.hot({ id: "pasha", room: R, person: "pasha", at: [-6.4, .85, 3.9], size: [.7, 1.6, .7], label: "Техник Паша", view: [-5.4, 3.1] });
   },
   gnath() {
@@ -216,7 +216,7 @@ const World = {
     this.windowView(2.6, 1.4, 8.92, 1.8, 3.5, -Math.PI / 2); this.sign("Кабинет ортодонта", C.coral, 8.92, 2.1, -3.1, -Math.PI / 2, 3);
     this.poster(1.5, 1, 4.08, 1.95, -3.4, Math.PI / 2, (c, W, H) => { c.fillStyle = C.sun; c.fillRect(0, 0, W, H); c.fillStyle = C.ink; c.textAlign = "left"; c.font = `800 ${W * .078}px Unbounded, sans-serif`; c.fillText("Сначала сустав,", W * .07, H * .22); c.fillText("потом зубы", W * .07, H * .38); c.lineWidth = 13; c.lineCap = "round"; c.strokeStyle = C.coral; const cv = condCurve("recip"); c.beginPath(); cv.open.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](W * .14 + x * W * .058, H * .5 + y * H * .038)); c.stroke(); c.strokeStyle = C.cobalt; c.beginPath(); cv.close.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](W * .14 + x * W * .058, H * .5 + y * H * .038)); c.stroke(); });
     const add = (id, o, x, z, ry) => { const p = this.people[id] = makePerson(o); p.position.set(x, 0, z); p.rotation.y = ry; this.scene.add(p); return p; };
-    add("yulia", { name: "Юля", hair: "#f0c36a", style: "bob", top: "#ff5b4a", pants: "#34406e" }, 7.9, -3.1, -Math.PI / 2); this.solid(7.9, -3.1, .5, .5);
+    add("yulia", { name: "Юля", hair: "#f0c36a", style: "bob", top: "#ff5b4a", pants: "#34406e" }, 7.9, -3.45, -Math.PI / 2 + .25).position.y = .3; this.solid(7.9, -3.1, .5, .5);
     add("lina", { name: "Лина", hair: "#2b1d2f", style: "bob", top: "#2f5bff", coat: "#ffffff", pants: "#7fc4ee", shoe: "#ffc53d", skin: "#e8b48c" }, 5.35, 2.6, .9); this.solid(5.35, 2.6, .45, .45);
     add("veraSit", { name: "Вера", hair: "#8d3f2c", style: "long", top: "#ffc53d", pants: "#34406e", shoe: "#ff5b4a", pose: "sit" }, 8.3, 3.1, -Math.PI / 2);
     this.hot({ id: "veraSit", room: R, person: "veraSit", at: [8.3, .8, 3.1], size: [.8, 1.3, .7], label: "Вера, пациентка", view: [6.9, 2.45] });
