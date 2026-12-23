@@ -126,7 +126,7 @@ const Library = {
   links() { return LINK_GROUPS.flatMap(([t, ids]) => [h("h3", t), UI.links(ids)]); },
   rep() {
     const S = Save.d.q, bad = Object.keys(S).filter(id => !S[id].ok && Quiz.bank[id]).map(id => Quiz.bank[id]), st = Save.d.stats, tot = st.ok + st.no;
-    const names = { base: "Основы окклюзии", cond: "Кондилография", pos: "Позиционирование", ceph: "ТРГ", mpd: "МПД", align: "Элайнеры", tools: "Инструменты" };
+    const names = { base: "Основы окклюзии", cond: "Кондилография", pos: "Позиционирование", mri: "МРТ сустава", ceph: "ТРГ", mpd: "МПД", align: "Элайнеры", tools: "Инструменты" };
     const rows = Object.keys(names).map(t => { const all = Quiz.byTopic[t], ok = all.filter(q => (S[q.id] || {}).ok).length; return h("div.bar", h("span", names[t]), h("i", h("u", { style: { width: ok / all.length * 100 + "%" } })), h("em", `${ok}/${all.length}`)); });
     return [h("h3", tot ? `Верных ответов: ${Math.round(st.ok / tot * 100)}% из ${tot}` : "Пока нет ответов"), ...rows, bad.length ? h("div.row", UI.btn(`Повторить ошибки: ${bad.length}`, () => this.drill(bad), "main")) : h("p.hint", tot ? "Ошибок в запасе нет. Поговори с коллегами, у них есть новые вопросы." : "Ответь на вопросы коллег в клинике, и здесь появится твой прогресс.")];
   },

@@ -7,12 +7,13 @@ const ROOMS = {
   lab: { x0: -8, x1: -2, z0: 1.1, z1: 6.1, wall: "#ffc53d", name: "Лаборатория" },
   gnath: { x0: -2, x1: 4, z0: 1.1, z1: 6.1, wall: "#ff8b74", name: "Кабинет гнатолога" },
   hall: { x0: -8, x1: 4, z0: -1.1, z1: 1.1, wall: "#fdfdfb", name: "Коридор" },
+  mri: { x0: -14, x1: -8, z0: -3.2, z1: 2.4, wall: "#5cc79a", name: "Рентген и МРТ" },
   lobby: { x0: 4, x1: 9, z0: -6.5, z1: 6.1, wall: "#ff5b4a", name: "Ресепшн" },
 };
 const DOORS = [ // проёмы: ось, координата стены, центр, ширина, комнаты
   { ax: "x", at: -1.1, c: -4.6, w: 1.5, a: "office", b: "hall" }, { ax: "x", at: -1.1, c: 1.2, w: 1.5, a: "diag", b: "hall" },
   { ax: "x", at: 1.1, c: -5, w: 1.5, a: "lab", b: "hall" }, { ax: "x", at: 1.1, c: 1, w: 1.5, a: "gnath", b: "hall" },
-  { ax: "z", at: 4, c: 0, w: 2.2, a: "hall", b: "lobby" },
+  { ax: "z", at: 4, c: 0, w: 2.2, a: "hall", b: "lobby" }, { ax: "z", at: -8, c: 0, w: 1.5, a: "mri", b: "hall" },
 ];
 const World = {
   hots: [], solids: [], people: {}, spin: [],
@@ -24,10 +25,10 @@ const World = {
   build(scene) {
     this.scene = scene;
     for (const k in ROOMS) this.shell(k, ROOMS[k]);
-    this.doors(); this.lobby(); this.office(); this.diag(); this.lab(); this.gnath();
+    this.doors(); this.lobby(); this.office(); this.diag(); this.lab(); this.gnath(); this.mri();
   },
   shell(k, r) {
-    const b = new Builder(), w = r.x1 - r.x0, d = r.z1 - r.z0, cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2, T = .06, H = 3, dark = new THREE.Color(r.wall).multiplyScalar(.86), UP = { office: "#e4f4fc", diag: "#e3e4fb", lab: "#fff3d2", gnath: "#ffe9e2", hall: "#fff8f0", lobby: "#fff0e8" }[k];
+    const b = new Builder(), w = r.x1 - r.x0, d = r.z1 - r.z0, cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2, T = .06, H = 3, dark = new THREE.Color(r.wall).multiplyScalar(.86), UP = { office: "#e4f4fc", diag: "#e3e4fb", lab: "#fff3d2", gnath: "#ffe9e2", mri: "#e6f7ee", hall: "#fff8f0", lobby: "#fff0e8" }[k];
     const side = (ax, at, a0, a1, inward) => {
       const gaps = DOORS.filter(q => q.ax === ax && Math.abs(q.at - at) < .01 && (q.a === k || q.b === k)).map(q => [q.c - q.w / 2, q.c + q.w / 2]).sort((p, q) => p[0] - q[0]);
       const seg = (s0, s1, y0, y1, col, t = T, off = 0) => { if (s1 - s0 < .01) return; const m = (s0 + s1) / 2, p = at + inward * (t / 2 + off); ax === "x" ? b.slab(s1 - s0, y1 - y0, t, col, m, (y0 + y1) / 2, p) : b.slab(t, y1 - y0, s1 - s0, col, p, (y0 + y1) / 2, m); };
@@ -40,12 +41,12 @@ const World = {
     };
     side("x", r.z0, r.x0, r.x1, 1); side("x", r.z1, r.x0, r.x1, -1); side("z", r.x0, r.z0, r.z1, 1); side("z", r.x1, r.z0, r.z1, -1);
     // потолок и лампы
-    b.add(rboxGeo(w, .05, d, .01, 1), { diag: "#e9eafb", office: "#f1f7fb" }[k] || "#fbf4ee", cx, H + .02, cz, { m: "glow" });
+    b.add(rboxGeo(w, .05, d, .01, 1), { diag: "#e9eafb", office: "#f1f7fb", mri: "#eef8f2" }[k] || "#fbf4ee", cx, H + .02, cz, { m: "glow" });
     const nx = Math.max(1, Math.round(w / 2.7)), nz = Math.max(1, Math.round(d / 2.6));
     for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const x = r.x0 + w * (i + .5) / nx, z = r.z0 + d * (j + .5) / nz; b.box(1.2, .06, .34, "#eef2f6", x, H - .02, z, { r: .03 }); b.box(1.1, .02, .26, k === "diag" ? "#cfd8ff" : "#ffffff", x, H - .055, z, { r: .01, m: "glow" }); }
     this.scene.add(b.build());
     // пол-терраццо
-    const base = { office: "#f3efe6", diag: "#cfd0ee", lab: "#f5eee0", gnath: "#f6e7df", hall: "#f7f3ea", lobby: "#f7f3ea" }[k];
+    const base = { office: "#f3efe6", diag: "#cfd0ee", lab: "#f5eee0", gnath: "#f6e7df", mri: "#e9f3ec", hall: "#f7f3ea", lobby: "#f7f3ea" }[k];
     const tex = canvasTex(512, 512, (c, W) => { c.fillStyle = base; c.fillRect(0, 0, W, W); for (let i = 0; i < 420; i++) { c.fillStyle = pick(["#ff5b4a", "#ffc53d", "#7ccdf0", "#17203a", "#ffffff", "#a995f5", "#d9c7ad", "#d9c7ad"]); c.globalAlpha = .28 + Math.random() * .5; const x = Math.random() * W, y = Math.random() * W, s = 2 + Math.random() * 8, a = Math.random() * 6; c.beginPath(); for (let q = 0; q < 5; q++) { const t = a + q * 1.256, rr = s * (.55 + Math.random() * .5); c.lineTo(x + Math.cos(t) * rr, y + Math.sin(t) * rr); } c.fill(); } }, { repeat: [w / 2.2, d / 2.2] });
     const f = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: tex, roughness: .32, envMap: MAT.vinyl.envMap, envMapIntensity: .45 }));
     f.rotation.x = -Math.PI / 2; f.position.set(cx, 0, cz); f.receiveShadow = true; this.scene.add(f);
@@ -63,7 +64,7 @@ const World = {
     }
     this.scene.add(b.build());
     this.sign("Твой кабинет", "#1f86b8", -4.6, 2.62, -1.02, 0); this.sign("Диагностика", "#4a4fb0", 1.2, 2.62, -1.02, 0);
-    this.sign("Лаборатория", "#c98500", -5, 2.62, 1.02, Math.PI); this.sign("Гнатолог", "#d9553d", 1, 2.62, 1.02, Math.PI);
+    this.sign("Лаборатория", "#c98500", -5, 2.62, 1.02, Math.PI); this.sign("Гнатолог", "#d9553d", 1, 2.62, 1.02, Math.PI); this.sign("Рентген и МРТ", "#1f8a5b", -7.92, 2.62, 0, Math.PI / 2);
   },
   poster(w, hh, x, y, z, ry, draw) { const b = new Builder(); b.push(x, y, z, ry); b.box(w + .08, hh + .08, .035, "#ffffff", 0, 0, -.022, { r: .015 }); b.pop(); this.scene.add(b.build(), plane(w, hh, canvasTex(Math.round(w * 460), Math.round(hh * 460), draw), x, y, z, ry, { lit: true })); },
   windowView(w, hh, x, y, z, ry) {

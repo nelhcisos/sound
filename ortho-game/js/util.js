@@ -47,12 +47,13 @@ const icon = (n, s = 22) => { const w = h("span.ico"); w.innerHTML = `<svg viewB
 
 // ---------- Сохранение ----------
 const SAVE_KEY = "ortho-3d-v1";
-const freshSave = () => ({ v: 1, step: 0, q: {}, br: null, thp: null, ceph: null, lig: "#ff5b4a", loop: null, stats: { ok: 0, no: 0 }, seen: {}, mute: false, aligner: null, pts: 0 });
+const freshSave = () => ({ v: 1, story: 13, step: 0, q: {}, br: null, thp: null, ceph: null, lig: "#ff5b4a", loop: null, stats: { ok: 0, no: 0 }, seen: {}, mute: false, aligner: null, pts: 0 });
 const Save = {
   d: freshSave(),
   load(extra) {
     let s = null;
     try { s = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); } catch (e) { /* нет хранилища */ }
+    for (const o of [s, extra]) if (o && o.v === 1 && !o.story) { o.story = 13; if (o.step >= 2) o.step++; } // добавился этап МРТ
     if (extra && extra.v === 1 && (!s || extra.step >= s.step)) s = extra;
     if (s && s.v === 1) this.d = Object.assign(freshSave(), s);
   },

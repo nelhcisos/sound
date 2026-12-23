@@ -48,7 +48,7 @@ class Builder {
   sph(r, c, x, y, z, o = {}) { const n = o.n || 18; return this.add(flat("sph" + [r, n], () => new THREE.SphereGeometry(r, n, Math.ceil(n * .7))), c, x, y, z, o); }
   cap(r, len, c, x, y, z, o = {}) { return this.add(flat("cap" + [r, len], () => new THREE.CapsuleGeometry(r, len, 5, 12)), c, x, y, z, o); }
   tor(R, r, c, x, y, z, o = {}) { const a = o.arc || Math.PI * 2; return this.add(flat("tor" + [R, r, a], () => new THREE.TorusGeometry(R, r, 8, 28, a)), c, x, y, z, o); }
-  lathe(pts, c, x, y, z, o = {}) { return this.add(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 24).toNonIndexed(), c, x, y, z, o); }
+  lathe(pts, c, x, y, z, o = {}) { return this.add(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), o.n || 24).toNonIndexed(), c, x, y, z, o); }
   tube(pts, r, c, o = {}) { const cu = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), !!o.closed, "catmullrom", o.t ?? .5); return this.add(new THREE.TubeGeometry(cu, o.seg || pts.length * 6, r, o.n || 8, !!o.closed).toNonIndexed(), c, 0, 0, 0, o); }
   build(o = {}) {
     const g = new THREE.Group();
