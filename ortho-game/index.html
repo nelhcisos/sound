@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет ортодонта</title>
+<meta name="claude:search" content="Обучающая 3D-игра от первого лица про ортодонтическую клинику. Одну пациентку ведут от диагностики до ретейнера: кондилография, ТРГ с точками и углами, высота брекетов, три дуги и гибка МПД. По клинике можно ходить, брать инструменты и отвечать на вопросы коллег по лекциям.">
+<meta name="theme-color" content="#7ccdf0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="titled">
+<canvas id="view" aria-label="Клиника от первого лица"></canvas>
+<div id="fade"></div><div id="flash"></div>
+<div id="hud">
+  <button id="task" type="button" aria-label="Подойти к заданию"></button>
+  <nav aria-label="Меню игры"><button id="lib" class="round" type="button" aria-label="Лекции и материалы"></button><button id="mute" class="round" type="button" aria-label="Звук"></button><button id="menu" class="round" type="button" aria-label="Пауза"></button></nav>
+  <button id="tip" type="button" hidden></button>
+  <div id="joy" aria-hidden="true"><i id="knob"></i></div>
+</div>
+<div id="layer"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<p id="load">Открываем клинику…</p>
+<script src="lib/three.min.js"></script>
+<script src="js/util.js"></script>
+<script src="js/lectures.js"></script>
+<script src="js/content.js"></script>
+<script src="js/build.js"></script>
+<script src="js/people.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/cephdraw.js"></script>
+<script src="js/ceph.js"></script>
+<script src="js/cond.js"></script>
+<script src="js/mouth.js"></script>
+<script src="js/brackets.js"></script>
+<script src="js/bend.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/world.js"></script>
+<script src="js/story.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
