@@ -75,12 +75,12 @@ const Mouth = {
     const R = N / 2, K = 12, Q = this.pal[j].geometry.attributes.position; for (let i = 0; i <= R; i++) for (let k = 0; k <= K; k++) { const a = i * M + 9, b = (N - i) * M + 9, f = k / K, dome = Math.sin(f * Math.PI) ** .7 * (up > 0 ? 6.5 : -3) * Math.min(1, (R - i) / 14); Q.setXYZ(i * (K + 1) + k, lerp(P.getX(a), P.getX(b), f), lerp(P.getY(a), P.getY(b), f) + dome - up * .4, lerp(P.getZ(a), P.getZ(b), f)); } Q.needsUpdate = true; this.pal[j].geometry.computeVertexNormals();
   },
   mkPal(j) { const R = 55, K = 12, g = new THREE.BufferGeometry(), idx = []; for (let i = 0; i < R; i++) for (let k = 0; k < K; k++) { const a = i * (K + 1) + k; idx.push(a, a + 1, a + K + 1, a + 1, a + K + 2, a + K + 1); } g.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array((R + 1) * (K + 1) * 3), 3)); g.setIndex(idx); const m = new THREE.Mesh(g, this.mPal); m.frustumCulled = false; this[j].add(m); return m; },
-  set(st) { // {t:{11:{l,e,r,t,m}}, jaw:{y,z}, ground}
+  set(st) { // {t:{11:{l,e,r,t,m,v}}, jaw:{y,z}, ground}; v — наклон наружу, градусы
     this.state = st;
     for (const k in this.teeth) {
-      const t = this.teeth[k], o = Object.assign({ l: 0, e: 0, r: 0, t: 0, m: 0 }, st.t[k]); t.st = o; const c = this.arch[t.jaw](t.s - t.sg * o.m), up = t.jaw === "up";
+      const t = this.teeth[k], o = Object.assign({ l: 0, e: 0, r: 0, t: 0, m: 0, v: 0 }, st.t[k]); t.st = o; const c = this.arch[t.jaw](t.s - t.sg * o.m), up = t.jaw === "up";
       const off = -t.d * .5 + o.l + .2; t.g.position.set(c.x + c.nx * off, this.baseY(t) + (up ? -o.e : o.e), c.z + c.nz * off);
-      t.g.rotation.set(0, Math.atan2(c.nx, c.nz) + o.r * RAD * -t.sg, (up ? 1 : -1) * t.sg * o.t * RAD, "YXZ");
+      t.g.rotation.set((up ? -1 : 1) * o.v * RAD, Math.atan2(c.nx, c.nz) + o.r * RAD * -t.sg, (up ? 1 : -1) * t.sg * o.t * RAD, "YXZ");
       if (t.n === 3 && t.jaw === "up") t.m.geometry = crownGeo("c", t.w, t.h, t.d, !!st.ground);
     }
     this.jaw.y = st.jaw ? st.jaw.y : 0; this.jaw.z = st.jaw ? st.jaw.z : 0; this.lo.position.set(0, -26 + this.jaw.y, 92 + this.jaw.z);
