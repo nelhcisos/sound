@@ -20,8 +20,7 @@ function cephMeasure(p) {
   const proj = q => q[0] * dn[0] + q[1] * dn[1];
   const SNA = angBetween(vec(p.N, p.S), vec(p.N, p.A)), SNB = angBetween(vec(p.N, p.S), vec(p.N, p.B));
   const MP = angBetween(fh, vec(p.Me, p.Go));
-  const pp = vec(p.ANS, p.PNS), cross = fh[0] * pp[1] - fh[1] * pp[0], PPa = angBetween(fh, pp) * (cross < 0 ? 1 : -1) * -1; // + если нёбная плоскость опущена спереди
-  const ppFH = -PPa;
+  const pp = vec(p.ANS, p.PNS), ppFH = angBetween(fh, pp) * (proj(p.ANS) >= proj(p.PNS) ? 1 : -1); // + если нёбная плоскость спереди опущена, − если поднята
   const ODI = angBetween(vec(p.B, p.A), vec(p.Me, p.Go)) + ppFH, APDI = angBetween(vec(p.A, p.B), pp);
   const LF = (proj(p.Me) - proj(p.ANS)) / (proj(p.Me) - proj(p.N)) * 100;
   return { SNA, SNB, ANB: SNA - SNB, MP, LF, ODI, APDI };
